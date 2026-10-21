@@ -1,0 +1,1523 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+.anat-banner{position:relative;display:block;width:100%;height:clamp(190px,27vw,320px);
+margin:0 0 28px;overflow:hidden;background:#1f130a;isolation:isolate}
+.anat-banner img{border:0;max-width:none}
+.anat-banner .anat-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+filter:blur(1.5px) saturate(.8) brightness(.46)}
+.anat-banner .anat-fg{position:absolute;top:0;bottom:0;right:clamp(14px,7vw,110px);height:100%;width:auto;
+max-width:52%;object-fit:contain;box-shadow:0 0 48px rgba(0,0,0,.55)}
+.anat-banner .anat-shade{position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(20,11,4,.8),rgba(20,11,4,.16) 58%),
+linear-gradient(0deg,rgba(20,11,4,.5),transparent 42%)}
+.anat-banner .anat-home{position:absolute;z-index:2;left:clamp(16px,4.5vw,52px);top:50%;transform:translateY(-50%);
+font:700 clamp(2rem,4.8vw,3.5rem)/1 Constantia,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+color:#fbf2e3;text-decoration:none;text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.anat-banner .anat-home span{color:#e8b27a;font-weight:400}
+.anat-banner .anat-home:hover{color:#e8b27a}
+.anat-banner .anat-cap{position:absolute;z-index:2;right:14px;bottom:9px;margin:0;max-width:62%;text-align:right;
+font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacing:.04em;color:rgba(247,236,218,.7)}
+@media (max-width:640px){
+.anat-banner{height:clamp(150px,42vw,210px)}
+.anat-banner .anat-fg{max-width:60%;right:10px}
+.anat-banner .anat-home{font-size:1.75rem;left:15px}
+.anat-banner .anat-cap{display:none}}
+@media print{.anat-banner{display:none}}
+</style>
+<div class="anat-banner">
+  <img class="anat-bg" src="assets/banner-bg.jpg" alt="" aria-hidden="true">
+  <img class="anat-fg" src="assets/banner/the-correlationist-moment.jpg" alt="Georges de La Tour, The Magdalen with the Smoking Flame, c. 1640">
+  <div class="anat-shade"></div>
+  <a class="anat-home" href="./" title="Anatomy — all conversations">Anatomy</a>
+  <p class="anat-cap">Georges de La Tour, The Magdalen with the Smoking Flame, c. 1640</p>
+</div>
+<meta charset="utf-8">
+<title>The Correlationist Moment</title>
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c;
+      --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26;
+      --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524;
+      --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21;
+      --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c;
+      --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26;
+      --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524;
+      --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21;
+      --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title .eyebrow{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br);margin-bottom:20px}
+  .title h1{font-size:2.8rem;line-height:1.1;margin:0 0 13px;font-weight:600;letter-spacing:-.03em}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0}
+
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:26px;font:14.8px/1.85 var(--sans)}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+
+  .pt{margin:96px 0 10px;padding:34px 36px;border-radius:16px;background:var(--panel);
+    border:1px solid var(--rule);border-top:6px solid var(--pl);scroll-margin-top:16px}
+  .pt .k{font:700 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--pl);margin-bottom:16px}
+  .pt h2{font-size:2rem;line-height:1.14;margin:0 0 12px;font-weight:600;letter-spacing:-.028em;border:none;padding:0}
+  .pt p{margin:0 0 11px;font-size:16.2px;color:var(--ink-2);line-height:1.6}
+  .pt p:last-child{margin:0}
+  .pt .q{margin:14px 0 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+    font:400 15.4px/1.58 var(--sans);color:var(--ink-2)}
+
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.vl{color:var(--vl)} h3.kh{color:var(--kh)}
+  h3.wf{color:var(--wf)} h3.bs{color:var(--bs)} h3.fi{color:var(--fi)} h3.ir{color:var(--ir)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  .gk{font-style:italic;color:var(--br)}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--rule);border-radius:10px}
+  .card.br{border-left-color:var(--br)} .card.vl{border-left-color:var(--vl)} .card.kh{border-left-color:var(--kh)}
+  .card.wf{border-left-color:var(--wf)} .card.bs{border-left-color:var(--bs)} .card.fi{border-left-color:var(--fi)}
+  .card.ir{border-left-color:var(--ir)}
+  .card.key{border:2px solid var(--pl);border-left-width:5px;border-left-color:var(--pl);background:var(--pl-bg)}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+  .card.br .tag{color:var(--br)} .card.vl .tag{color:var(--vl)} .card.kh .tag{color:var(--kh)}
+  .card.wf .tag{color:var(--wf)} .card.bs .tag{color:var(--bs)} .card.fi .tag{color:var(--fi)}
+  .card.ir .tag{color:var(--ir)}
+  .card.key .tag{color:var(--pl)}
+  .card .h{font:600 16.6px/1.34 var(--sans);letter-spacing:-.013em;margin-bottom:7px}
+  .card p{font-size:15.7px;margin:0 0 10px;color:var(--ink-2)}
+  .card p:last-child{margin:0}
+
+  .tx{margin:10px 0;padding:12px 16px;background:var(--bs-bg);border-left:3px solid var(--bs);border-radius:0 7px 7px 0}
+  .tx .tn{display:inline-block;font:700 10.5px/1 var(--mono);background:var(--bs);color:#fff;
+    padding:3px 6px;border-radius:3px;margin-bottom:7px;letter-spacing:.04em}
+  .tx .q{font-size:15.2px;line-height:1.56;margin:0 0 7px;font-style:italic}
+  .tx .src{font:400 12.2px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{font:400 14.3px/1.56 var(--sans);color:var(--ink-2);margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.07)}
+  @media (prefers-color-scheme: dark){ .tx .why{border-top-color:rgba(255,255,255,.09)} }
+
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:#fff;padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+
+  blockquote{margin:11px 0;padding:12px 17px;border-radius:0 8px 8px 0;font-size:15.3px;line-height:1.58;font-style:italic}
+  blockquote.br{background:var(--br-bg);border-left:3px solid var(--br)}
+  blockquote.vl{background:var(--vl-bg);border-left:3px solid var(--vl)}
+  blockquote.kh{background:var(--kh-bg);border-left:3px solid var(--kh)}
+  blockquote.wf{background:var(--wf-bg);border-left:3px solid var(--wf)}
+  blockquote.bs{background:var(--bs-bg);border-left:3px solid var(--bs)}
+  blockquote.fi{background:var(--fi-bg);border-left:3px solid var(--fi)}
+  blockquote.ir{background:var(--ir-bg);border-left:3px solid var(--ir)}
+  blockquote cite{display:block;margin-top:8px;font:400 12.2px/1.45 var(--sans);color:var(--ink-3);font-style:normal}
+
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  @media(max-width:700px){
+    table{font-size:12.7px;table-layout:fixed}
+    th,td{padding-right:8px;overflow-wrap:anywhere}
+    .pg{white-space:normal}
+  }
+  .yes{color:var(--fi);font-weight:700} .no{color:var(--neg);font-weight:700} .part{color:var(--pl);font-weight:700}
+
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:#fff;border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .d{font:400 15.2px/1.6 var(--sans);color:var(--ink-2)}
+  .lk.gold{border:2px solid var(--pl);background:var(--pl-bg)} .lk.gold::before{background:var(--pl)}
+
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.warn{background:var(--neg-bg);border-color:transparent} .box.warn h4{color:var(--neg)}
+
+  .bleed{width:min(1180px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}
+
+  .prob{border:2.5px solid var(--ink-2);border-radius:6px;padding:20px 24px;background:var(--panel)}
+  .prob .k{font:700 10.6px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin-bottom:14px}
+  .prob .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:700px){.prob .two{grid-template-columns:1fr}}
+  .prob .p{padding:13px 16px;background:var(--rule-2);border-radius:8px}
+  .prob .p .h{font:600 14.8px/1.3 var(--sans);margin-bottom:6px}
+  .prob .p .d{font:400 13.9px/1.52 var(--sans);color:var(--ink-2)}
+  .prob .tie{margin-top:14px;text-align:center;font:400 13.9px/1.5 var(--sans);color:var(--ink-2)}
+
+  .dn{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+  .dn .ln{width:3px;height:20px;background:var(--ink-3);opacity:.55}
+  .dn .hd{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--ink-3);opacity:.6}
+  .dn .lb{font:600 10.6px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:6px 0}
+
+  .corr,.fix{margin:22px 0;padding:19px 24px;border-radius:12px;background:var(--neg-bg)}
+  .corr h4,.fix h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--neg)}
+  .corr ol{margin:0;padding-left:20px;font-size:15.3px;color:var(--ink-2)}
+  .corr li{margin-bottom:10px} .corr li:last-child{margin-bottom:0}
+  .fix p{margin:0 0 9px;font-size:15.3px;color:var(--ink-2)} .fix p:last-child{margin:0}
+  .strike{text-decoration:line-through;text-decoration-color:var(--neg);text-decoration-thickness:2px;opacity:.68}
+
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  @media(max-width:760px){.lanes{grid-template-columns:1fr}}
+  .lane .hd{font:700 10.6px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+    padding:11px 14px;border-radius:8px;text-align:center;margin-bottom:14px}
+  .lane.a .hd{background:var(--kh-bg);color:var(--kh)}
+  .lane.b .hd{background:var(--vl-bg);color:var(--vl)}
+  .nd{position:relative;padding:15px 18px 15px 54px;background:var(--panel);
+    border:1px solid var(--rule);border-radius:11px}
+  .nd .num{position:absolute;left:15px;top:14px;width:26px;height:26px;border-radius:50%;
+    color:#fff;font:700 12.5px/26px var(--sans);text-align:center}
+  .lane.a .nd .num{background:var(--kh)} .lane.b .nd .num{background:var(--vl)}
+  .nd .t{font:600 15.2px/1.34 var(--sans);letter-spacing:-.012em;margin-bottom:5px}
+  .nd .d{font:400 14.3px/1.55 var(--sans);color:var(--ink-2)}
+  .nd.seed{border-style:dashed}
+  .nd.hot{border:2px solid var(--pl);background:var(--pl-bg)}
+  .arw{display:flex;flex-direction:column;align-items:center;padding:7px 0}
+  .arw .ln{width:2px;height:14px;background:var(--ink-3);opacity:.5}
+  .arw .lb{font:600 10.6px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-3);padding:5px 9px;background:var(--bg);border-radius:5px}
+  .arw .hd2{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;
+    border-top:8px solid var(--ink-3);opacity:.6}
+  .merge{margin-top:22px;display:flex;justify-content:center}
+  .merge .m{font:600 10.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .term{margin:16px 0 0;padding:30px 32px;border-radius:16px;background:var(--pl-bg);
+    border:3px solid var(--pl);text-align:center}
+  .term .k{font:700 10.6px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pl);margin-bottom:14px}
+  .term .big{font:600 1.2rem/1.46 Charter,Georgia,serif;letter-spacing:-.015em;margin:0 0 10px}
+  .term p{font:400 15px/1.58 var(--sans);color:var(--ink-2);margin:0}
+
+  .grad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;clear:both}
+  @media(max-width:820px){.grad{grid-template-columns:1fr}}
+  .gc{padding:17px 19px;border-radius:11px;background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--rule)}
+  .gc.s1{border-top-color:var(--fi)} .gc.s2{border-top-color:var(--pl)} .gc.s3{border-top-color:var(--neg)}
+  .gc .h{font:700 14.6px/1.3 var(--sans);margin-bottom:4px}
+  .gc.s1 .h{color:var(--fi)} .gc.s2 .h{color:var(--pl)} .gc.s3 .h{color:var(--neg)}
+  .gc .sub{font:600 10.4px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+  .gc .d{font:400 13.9px/1.55 var(--sans);color:var(--ink-2)}
+
+  .layers{counter-reset:L;margin:20px 0}
+  .ly{counter-increment:L;position:relative;padding:15px 19px 15px 60px;margin-bottom:10px;border-radius:10px}
+  .ly::before{content:"L" counter(L);position:absolute;left:16px;top:14px;width:32px;height:26px;
+    border-radius:5px;font:700 12px/26px var(--mono);text-align:center;color:#fff}
+  .ly.obs{background:var(--fi-bg)} .ly.obs::before{background:var(--fi)}
+  .ly.thy{background:var(--neg-bg)} .ly.thy::before{background:var(--neg)}
+  .ly .t{font:600 15.4px/1.34 var(--sans);margin-bottom:4px}
+  .ly .d{font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  .ly .vd{display:inline-block;margin-top:8px;font:700 10.6px/1 var(--sans);letter-spacing:.1em;
+    text-transform:uppercase;padding:5px 9px;border-radius:20px}
+  .ly.obs .vd{background:var(--fi);color:#fff} .ly.thy .vd{background:var(--neg);color:#fff}
+
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+
+  /* ---- mind map ---- */
+  .mm{margin-top:26px;margin-bottom:26px;background:var(--panel);border:1px solid var(--rule);border-radius:13px;overflow:hidden}
+  .mm.full{position:fixed;inset:14px;z-index:99;margin:0;width:auto;transform:none;left:14px;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+  .mmbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--rule);background:var(--rule-2)}
+  .mmbar button{font:600 12px/1 var(--sans);padding:7px 11px;border-radius:7px;border:1px solid var(--rule);
+    background:var(--panel);color:var(--ink-2);cursor:pointer}
+  .mmbar button:hover{color:var(--br);border-color:var(--br)}
+  .mmbar button.on{background:var(--br);color:#fff;border-color:var(--br)}
+  .mmbar .tip{margin-left:auto;font:400 11.6px/1.4 var(--sans);color:var(--ink-3)}
+  .mmstage{position:relative;height:640px;overflow:hidden;cursor:grab;background:var(--bg)}
+  .mm.full .mmstage{height:calc(100% - 46px)}
+  .mmstage.drag{cursor:grabbing}
+  .mmcanvas{position:absolute;top:0;left:0;transform-origin:0 0}
+  .mmsvg{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+  .mmn{position:absolute;padding:9px 13px;border-radius:9px;background:var(--panel);
+    border:1.5px solid var(--rule);font:600 13px/1.36 var(--sans);color:var(--ink);
+    width:232px;cursor:pointer;user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .mmn.root{width:190px}
+  .mmn .sm{display:block;font:400 11.6px/1.4 var(--sans);color:var(--ink-3);margin-top:3px}
+  .mmn.c-br{border-color:var(--br);background:var(--br-bg)}
+  .mmn.c-vl{border-color:var(--vl);background:var(--vl-bg)}
+  .mmn.c-kh{border-color:var(--kh);background:var(--kh-bg)}
+  .mmn.c-wf{border-color:var(--wf);background:var(--wf-bg)}
+  .mmn.c-bs{border-color:var(--bs);background:var(--bs-bg)}
+  .mmn.c-fi{border-color:var(--fi);background:var(--fi-bg)}
+  .mmn.c-ir{border-color:var(--ir);background:var(--ir-bg)}
+  .mmn.c-key{border-width:2.5px;border-color:var(--pl);background:var(--pl-bg)}
+  .mmn.c-neg{border-color:var(--neg);background:var(--neg-bg)}
+  .mmn.root{font-size:15px;border-width:3px;border-color:var(--ink-2);background:var(--panel)}
+  .mmn .cnt{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+    border-radius:50%;background:var(--ink-3);color:var(--panel);font:700 10.5px/18px var(--mono);text-align:center}
+
+  /* ================= TEXTBOOK LAYER ================= */
+  h2,h3{clear:both}
+
+  /* --- part opener --- */
+  .opener{display:grid;grid-template-columns:216px 1fr;margin:96px 0 10px;clear:both;
+    background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden;scroll-margin-top:16px}
+  @media(max-width:780px){.opener{grid-template-columns:1fr}}
+  .opener .rail{background:var(--pl-bg);padding:26px 20px;border-right:1px solid var(--rule)}
+  @media(max-width:780px){.opener .rail{border-right:none;border-bottom:1px solid var(--rule)}}
+  .opener .tab{display:inline-block;background:var(--pl);color:#fff;font:700 10.4px/1 var(--sans);
+    letter-spacing:.18em;text-transform:uppercase;padding:8px 12px;border-radius:3px;margin-bottom:20px}
+  .opener .rail h4{margin:0 0 7px;font:700 9.8px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--pl)}
+  .opener .rail p{margin:0 0 17px;font:400 13px/1.55 var(--sans);color:var(--ink-2)}
+  .opener .kv{font:400 12.6px/1.5 var(--sans);color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px}
+  .opener .kv b{display:block;color:var(--ink);font-size:13.2px;margin-bottom:2px}
+  .opener .obody{padding:30px 34px 32px}
+  .opener .pno{font:700 66px/1 var(--sans);letter-spacing:-.05em;color:var(--pl);opacity:.2;margin-bottom:-18px}
+  .opener .obody h2{font-size:2rem;line-height:1.12;margin:0 0 12px;font-weight:600;letter-spacing:-.03em;border:none;padding:0;clear:none}
+  .opener .stand{font-size:1.05rem;line-height:1.48;color:var(--ink-2);font-style:italic;margin:0 0 20px;
+    padding-bottom:17px;border-bottom:2px solid var(--pl)}
+  .opener .obody p{margin:0 0 12px;font-size:15.9px;color:var(--ink-2);line-height:1.6}
+  .opener .q{margin:16px 0 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+    font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+
+  /* --- scholar side box --- */
+  .sch{float:right;width:276px;margin:5px 0 20px 28px;background:var(--panel);
+    border:1px solid var(--rule);border-top:5px solid var(--ink-3);border-radius:9px;overflow:hidden}
+  @media(max-width:860px){.sch{float:none;width:auto;margin:22px 0}}
+  .sch .pic{height:172px;background:var(--rule-2);display:flex;align-items:center;justify-content:center;
+    border-bottom:1px solid var(--rule);overflow:hidden}
+  .sch .pic img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:saturate(.9)}
+.sch .pic.duo{gap:1px;background:var(--rule)}
+.sch .pic.duo img{width:calc(50% - .5px);height:100%}
+.sch .cap.duo{display:flex;gap:1px;padding:7px 10px 0}
+.sch .cap.duo span{flex:1;text-align:center;min-width:0}
+  .sch .pic.book{height:214px;padding:13px}
+  .sch .pic.book img{object-fit:contain;object-position:center;filter:none;box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:2px}
+  .sch .cap{padding:7px 17px 0;font:400 11px/1.4 var(--sans);color:var(--ink-3);text-align:center;letter-spacing:.02em}
+  .sch .mono{width:88px;height:88px;border-radius:50%;border:2.5px solid var(--ink-3);
+    display:flex;align-items:center;justify-content:center;font:600 27px/1 var(--sans);color:var(--ink-3);background:var(--panel)}
+  .sch .body{padding:15px 17px}
+  .sch .nm{font:700 16.2px/1.2 var(--sans);letter-spacing:-.014em;margin-bottom:2px}
+  .sch .dt{font:400 11.6px/1.4 var(--mono);color:var(--ink-3);margin-bottom:11px}
+  .sch .pos{font:400 13.4px/1.52 var(--sans);color:var(--ink-2);margin-bottom:12px;
+    padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+  .sch .lbl{font:700 9.4px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  .sch ul{margin:0 0 12px;padding-left:15px;font:400 12.7px/1.5 var(--sans);color:var(--ink-2)}
+  .sch li{margin-bottom:4px}
+  .sch .where{background:var(--rule-2);margin:0 -17px -15px;padding:11px 17px;
+    font:400 12.4px/1.5 var(--sans);color:var(--ink-2)}
+  .sch.c-vl{border-top-color:var(--vl)} .sch.c-vl .mono{border-color:var(--vl);color:var(--vl)}
+  .sch.c-vl .pic{background:var(--vl-bg)} .sch.c-vl .where{background:var(--vl-bg)} .sch.c-vl .where b{color:var(--vl)}
+  .sch.c-kh{border-top-color:var(--kh)} .sch.c-kh .mono{border-color:var(--kh);color:var(--kh)}
+  .sch.c-kh .pic{background:var(--kh-bg)} .sch.c-kh .where{background:var(--kh-bg)} .sch.c-kh .where b{color:var(--kh)}
+  .sch.c-ir{border-top-color:var(--ir)} .sch.c-ir .mono{border-color:var(--ir);color:var(--ir)}
+  .sch.c-ir .pic{background:var(--ir-bg)} .sch.c-ir .where{background:var(--ir-bg)} .sch.c-ir .where b{color:var(--ir)}
+  .sch.c-br{border-top-color:var(--br)} .sch.c-br .mono{border-color:var(--br);color:var(--br)}
+  .sch.c-br .pic{background:var(--br-bg)} .sch.c-br .where{background:var(--br-bg)} .sch.c-br .where b{color:var(--br)}
+  .sch.c-fi{border-top-color:var(--fi)} .sch.c-fi .mono{border-color:var(--fi);color:var(--fi)}
+  .sch.c-fi .pic{background:var(--fi-bg)} .sch.c-fi .where{background:var(--fi-bg)} .sch.c-fi .where b{color:var(--fi)}
+  .sch.c-wf{border-top-color:var(--wf)} .sch.c-wf .mono{border-color:var(--wf);color:var(--wf)}
+  .sch.c-wf .pic{background:var(--wf-bg)} .sch.c-wf .where{background:var(--wf-bg)} .sch.c-wf .where b{color:var(--wf)}
+  .sch.c-bs{border-top-color:var(--bs)} .sch.c-bs .mono{border-color:var(--bs);color:var(--bs)}
+  .sch.c-bs .pic{background:var(--bs-bg)} .sch.c-bs .where{background:var(--bs-bg)} .sch.c-bs .where b{color:var(--bs)}
+
+  /* --- evidence panel (restyles .tx) --- */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);
+    border-left:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:#fff;padding:9px 16px;border-radius:0;
+    margin:0;font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* --- gate strip --- */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  @media(max-width:760px){.gstrip{grid-template-columns:44px 1fr}}
+  .gstrip .n{background:var(--br);color:#fff;font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{background:var(--neg-bg);color:var(--neg);padding:13px 14px;border-left:1px solid var(--rule);
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center}
+  @media(max-width:760px){.gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)}}
+
+  /* --- reference band --- */
+  .band{display:grid;grid-template-columns:1fr 1fr;margin:34px 0 8px;clear:both;
+    border:1px solid var(--rule);border-radius:11px;overflow:hidden}
+  @media(max-width:760px){.band{grid-template-columns:1fr}}
+  .band .col{padding:22px 26px}
+  .band .col:first-child{background:var(--br-bg);border-right:1px solid var(--rule)}
+  @media(max-width:760px){.band .col:first-child{border-right:none;border-bottom:1px solid var(--rule)}}
+  .band h4{margin:0 0 13px;font:700 10.2px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--br)}
+  .band .col:last-child h4{color:var(--pl)}
+  .band dl{margin:0;font:400 13.4px/1.54 var(--sans)}
+  .band dt{font-weight:700;color:var(--ink);margin-top:11px}
+  .band dt:first-child{margin-top:0}
+  .band dd{margin:2px 0 0;color:var(--ink-2)}
+
+  /* review-article front matter */
+  .wur{margin:26px 0 0;padding:24px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
+  .wur h4{margin:0 0 4px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--br)}
+  .wur .note{margin:0 0 14px;font:400 13.4px/1.6 var(--sans);color:var(--ink-3)}
+  .wur table{margin:0}
+  .wur td:first-child{width:46%;font-weight:400;color:var(--ink)}
+  .wur td:last-child{width:13%;white-space:nowrap;font:600 12.4px/1.5 var(--mono);color:var(--ink-3)}
+  .wur .au{font-weight:700}
+  .wur .also{margin:15px 0 0;font:400 13.4px/1.62 var(--sans);color:var(--ink-3);
+    border-top:1px solid var(--rule-2);padding-top:13px}
+  @media(max-width:640px){ .wur{padding:18px 15px} .wur td:first-child,.wur td:last-child{width:auto} }
+
+  /* generic verdict / transition / pull-quote (were previously scoped only) */
+  .q{margin:16px 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+    font:400 15.4px/1.58 var(--sans);color:var(--ink-2)}
+  .tie{margin:24px 0 6px;text-align:center;font:400 14.2px/1.55 var(--sans);color:var(--ink-2)}
+  .pull{margin:15px 0;font:600 1.14rem/1.45 var(--sans);letter-spacing:-.012em;
+    color:var(--ink);text-align:center}
+  .box .pull{color:var(--pl)}
+
+  .debt td{font-weight:400;color:var(--ink-2)}
+  .debt td[rowspan]{font-weight:700;color:var(--ink);vertical-align:top}
+  .debt td.payer{font-weight:600;color:var(--ink)}
+
+  /* ============================ PRINT ============================ */
+  .printonly{display:none}
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{
+      --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666;
+      --rule:#c6bfb1; --rule-2:#ece6db;
+      --br:#25493e; --br-bg:#f0f5f2;
+      --vl:#6b3319; --vl-bg:#faf1ea;
+      --kh:#333e78; --kh-bg:#f0f2fa;
+      --pl:#6a4f12; --pl-bg:#faf4e2;
+      --wf:#5c2f68; --wf-bg:#f6eef8;
+      --bs:#7a2841; --bs-bg:#fcedf1;
+      --fi:#0d5b65; --fi-bg:#ecf4f6;
+      --ir:#48570f; --ir-bg:#f4f6e8;
+      --neg:#8a2e2e; --neg-bg:#fceeec;
+    }
+    html,body{background:#fff !important;color:var(--ink)}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    .bleed{width:auto;margin-left:0;transform:none}
+    p,li,dd,td,th{orphans:3;widows:3}
+    a{color:inherit;text-decoration:none}
+    .printonly{display:block}
+
+    /* --- title page --- */
+    .title{padding:52mm 0 0;border-bottom:none;break-after:page}
+    .title h1{font-size:30pt}
+    .title .sub{font-size:12.6pt;margin-top:10px}
+    .title .eyebrow{margin-bottom:26px}
+
+    /* --- front matter --- */
+    .aim{padding:16px 18px;break-inside:avoid;break-after:auto}
+    .aim .big{font-size:12.6pt}
+    .wur{padding:14px 16px;break-before:page}
+    .cav{break-inside:avoid}
+    nav.toc{break-before:page;break-inside:avoid;columns:2;column-gap:22px;padding:0;border:none}
+    nav.toc .pl{break-after:avoid}
+    nav.toc ol{break-inside:avoid}
+
+    /* --- structure --- */
+    h2{font-size:15.6pt;margin:22pt 0 5pt;break-after:avoid;break-inside:avoid}
+    h3{margin:15pt 0 5pt;break-after:avoid;break-inside:avoid}
+    h2 + .lede, h2 + p, h3 + p{break-before:avoid}
+    .lede{break-after:avoid}
+    .opener,.pt{break-before:page;break-inside:avoid;margin:0 0 14pt}
+    .opener{grid-template-columns:170px 1fr}
+    .pt{padding:22px 24px}
+    .pt h2{font-size:22pt;break-before:auto}
+
+    /* --- blocks that must not split --- */
+    .card,.box,.ax,.q,.tie,.gc,.tx,.lk,.nd,.gstrip,.prob,.band,blockquote,
+    .sch,.chain,.lanes,.grad,.merge,figure,svg{break-inside:avoid}
+    table{break-inside:auto}
+    thead{display:table-header-group}
+    tr{break-inside:avoid}
+    .band{break-before:auto;margin-top:16pt}
+
+    /* --- scholar asides: keep as narrow floats, never split --- */
+    .sch{width:210px;margin:2px 0 12px 18px;box-shadow:none}
+    .sch .pic{height:132px}
+
+    /* --- interactive map: not printable --- */
+    .mm,#mm{display:none !important}
+    .foot{margin-top:26pt;break-before:auto}
+    .foot li{break-inside:avoid}
+  }
+
+  /* highlighted table row — the position adopted */
+  tr.hot td{background:var(--pl-bg)}
+  tr.hot td:first-child{box-shadow:inset 4px 0 0 var(--pl)}
+  @media print{ tr.hot td{background:var(--pl-bg) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+
+  /* ===== page additions: Plato’s Metaphysics, Chapter 1 ===== */
+  .lk::before,.ax .lb,.tx .tn,.ly::before,.ly .vd,.nd .num,.opener .tab,.gstrip .n{color:var(--on)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chips{margin:9px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-block;font:700 10.2px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:5px 9px;border-radius:20px;white-space:nowrap}
+  .chip.soc{background:var(--kh-bg);color:var(--kh)}
+  .chip.arg{background:var(--fi-bg);color:var(--fi)}
+  .chip.asm{background:var(--pl-bg);color:var(--pl)}
+  .chip.gap{background:var(--neg-bg);color:var(--neg)}
+  .lk.gap{border:2px dashed var(--neg);background:var(--neg-bg)} .lk.gap::before{background:var(--neg)}
+  .lk .t a{color:inherit;text-decoration:none} .lk .t a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads a.rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .ans{margin:-4px 0 18px;padding:14px 18px 14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+  .ax .lb.arg{background:var(--kh)}
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap}
+  ol.steps{margin:0;padding-left:22px;font:400 15.4px/1.6 var(--sans);color:var(--ink-2)}
+  ol.steps li{margin-bottom:6px}
+  .nowrap{white-space:nowrap}
+  .title .eyebrow,.title h1,h2,h3,.lk .t{text-wrap:balance}
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1{font-size:2.15rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  /* title: book and chapter name at one size, chapter number between */
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  @media(max-width:560px){ .title h1.book{font-size:1.72rem} }
+  @media print{ .title h1.book{font-size:23pt} }
+
+  /* ===== page additions: The Correlationist Moment ===== */
+  .chip.con{background:var(--pl-bg);color:var(--pl)}
+  .chip.def{background:var(--kh-bg);color:var(--kh)}
+  .chip.emp{background:var(--br-bg);color:var(--br)}
+  .chip.chs{background:var(--vl-bg);color:var(--vl)}
+  .chip.opn{background:var(--neg-bg);color:var(--neg)}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+  .lanes .nd + .arw{margin-top:0}
+  .lane .nd + .nd{margin-top:10px}
+  .ans ol{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .tx .q .gloss{font-style:normal;color:var(--ink-3)}
+  .src .rep,.why .rep,td .rep,dd .rep,p .rep,li .rep{vertical-align:1px}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)}
+  .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  .tw table td:nth-child(2){min-width:0}
+  .title .sub{max-width:44em;margin-left:auto;margin-right:auto}
+  .debt td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+
+</style>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">Inside the Correlationist Circle</span> <span class="ch">The Argument</span> <span class="nm">The Correlationist Moment</span></h1>
+  <p class="sub">Grant the correlationist a moment of awareness that needs no memory and no body. Everything he claims to know about that moment still has to be carried out of it, by something no moment ever presents, and the evidence says that carrier is physical.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">The correlationist may keep his moment of pure awareness. He cannot keep his knowledge of it. To know that a past moment was a thought, or that it was his, he needs a carrier that no moment gives, and every line of evidence says the carrier is physical.</p>
+  <p>The argument starts by giving the opponent as much as possible. There may be a stretch of awareness, <b>tp</b>, that needs nothing carried into it from an earlier stretch and no physical support (P1). There is no enduring self (P2). Concepts, recollection, reflection and multi-step reasoning lie outside tp by definition, and so does the correlationist’s own thesis (P3). The carrying of anything from one moment to another is never itself given (P4). What the carrier carries changes when physical structures are changed (P5a), and the carrier is itself physical (P5b). Five arguments follow (A1–A5). P1–P4 are concessions, definitions or claims about givenness. P5 is empirical, and it carries most of the weight; A3 needs only P5a.</p>
+  <p>The result is a standoff, not a refutation. The correlationist can still say that all of this holds only “for us”. What changes is the shape of his circle: his access to his own thoughts now runs through the physical, just as his access to the physical runs through his thoughts. And the step that drives his circle, applied to the carrier, shows that his circle cannot claim to come first (§11).</p>
+  <p>Charith’s own questions and arguments are labelled as his; spelling is lightly edited and gaps are marked with ellipses. Quotations from the books in the library were checked against their text, and page numbers are the printed ones. Quotations from <i>After Finitude</i> were checked against the held text; that scan carries no page numbers, so its pages follow the 2008 Continuum edition and were located by position in the chapter. Anything taken from the research reports or from general knowledge, rather than from a held source, is marked <span class="rep">reported</span>.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> It does not show that tp = 0, that experiences are identical to brain states, or that correlationism is refuted. It shows where the correlationist’s knowledge of his own moments comes from, and what that costs him.</div>
+
+<div class="box">
+  <h4>Revisions · October 2026</h4>
+  <p><b>19 October.</b> tp and the carrier are redefined so that P3 holds by definition alone (§01, §06), and the correlationist’s own thesis is placed under P3. P5 is split into P5a and P5b (§08), and Rival 2 now states Kant’s position (§15). A3 gains a containment step, a parity argument that answers Charith’s cogito-type concern, and Descartes’s memory problem as a precedent (§11). §16–§20 and the sources are updated to match.</p>
+  <p><b>20 October.</b> A1 gains Charith’s red-ball argument and a condition on the length of T (§09). A3 gains what the codicil can and cannot do to an extended “for us”, and the open question of priority as condition (§11). §16–§19 add Dainton’s overlap model, the weak correlationist’s reply, published objections and recent precedents.</p>
+  <p><b>20 October, later.</b> Merleau-Ponty’s <i>Phenomenology of Perception</i> and Toadvine’s “The Elemental Past”, now in the library, are added: the trace objection as the embodied form of Rival 2 (§15, §16), Toadvine’s elemental past under A4 and A3, and Bergson’s order-of-loss argument under Rival 1.</p>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">Part One · The question and the terms</div>
+  <ol start="0">
+    <li><a href="#s00">The question</a></li>
+    <li><a href="#s01">The terms</a></li>
+    <li><a href="#s02">A maximal concession</a></li>
+  </ol>
+  <div class="pl">Part Two · Five premises</div>
+  <ol start="3">
+    <li><a href="#s03">The premises at a glance</a></li>
+    <li><a href="#s04">P1 · The moment may be non-empty</a></li>
+    <li><a href="#s05">P2 · No enduring self</a></li>
+    <li><a href="#s06">P3 · Knowing lies outside the moment</a></li>
+    <li><a href="#s07">P4 · The carrier is never given</a></li>
+    <li><a href="#s08">P5 · The carrier is physical</a></li>
+  </ol>
+  <div class="pl">Part Three · Five arguments</div>
+  <ol start="9">
+    <li><a href="#s09">A1 · Given now, known later</a></li>
+    <li><a href="#s10">A2 · The correlationist’s dilemma</a></li>
+    <li><a href="#s11">A3 · The carrier circle</a></li>
+    <li><a href="#s12">A4 · The internal arche-fossil</a></li>
+    <li><a href="#s13">A5 · Moments no one recalls</a></li>
+  </ol>
+  <div class="pl">Part Four · What would show the carrier is physical</div>
+  <ol start="14">
+    <li><a href="#s14">Five lines of support</a></li>
+    <li><a href="#s15">Three rivals to rule out</a></li>
+  </ol>
+  <div class="pl">Part Five · Objections and the standoff</div>
+  <ol start="16">
+    <li><a href="#s16">Objections and replies</a></li>
+    <li><a href="#s17">Where the argument stands</a></li>
+  </ol>
+  <div class="pl">Part Six · Placing the argument</div>
+  <ol start="18">
+    <li><a href="#s18">Precedents, and what appears new</a></li>
+    <li><a href="#s19">What remains to do</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol start="20">
+    <li><a href="#s20">Where each premise is rooted</a></li>
+    <li><a href="#s21">Further reading</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ======================= PART ONE ======================= -->
+<div class="pt" id="part1">
+  <div class="k">Part One</div>
+  <h2>The question and the terms</h2>
+  <p>What the correlationist is allowed to keep, what each term on this page means, and why the argument begins by giving away as much as it can.</p>
+</div>
+
+<h2 id="s00"><span class="n">00</span>The question</h2>
+<p class="lede">The argument began as a claim that the epistemological horizon exists only for a moment. It changed shape when Charith redefined that moment.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 1</span><span class="st">“I think I was a bit negligent before: I did not define tp properly. What I want, and my aim was, to define a time period that does not depend on memory, or more fundamentally a time period in which mental activities do not depend on physical process. I am not claiming such a period is there. Instead I want to initially hypothesise such a time period, thereby giving maximum logical possibility to the correlationist or dualist … Does this change anything?” <i>(Spelling lightly edited.)</i></span></div>
+
+<div class="ans">
+  <span class="who">The answer</span>
+  <p>Yes. It turns the argument from a claim about how long a moment lasts into a claim about what a moment can deliver.</p>
+  <p>Under the old definition the argument depended on tp being short, and the neuroscience pressed hard on that: objects are categorised and words are understood within a few hundred milliseconds (Thorpe 1996; the N400) <span class="rep">reported</span>. Under the new definition nothing depends on tp’s length. tp is whatever stretch of awareness, if any, needs no memory and no physical support. The correlationist and the dualist get it for free. The question is what such a stretch can give, and what has to come from outside it.</p>
+</div>
+
+<div class="box gold">
+  <h4>The question, restated</h4>
+  <p class="pull">Grant a moment of awareness with no memory and no physical support. Once it has passed, can the correlationist know anything about it, even that it was a thought and that it was his, without relying on something that is never itself given?</p>
+</div>
+
+<h2 id="s01"><span class="n">01</span>The terms</h2>
+<p class="lede">Each term is fixed once and used the same way throughout. Two of them, tp and the correlationist moment, are Charith’s coinages.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Term</th><th>Meaning on this page</th><th>Note</th></tr></thead>
+  <tbody>
+    <tr><td>tp</td><td>The longest stretch of awareness that needs nothing carried into it from an earlier stretch (no recollection, no stored concept, no premise held from before) and no physical support. Its length is left open and may be zero. Retention, the just-past held in the present, counts inside tp.</td><td>Charith’s definition, as revised in §00, tightened in October so that P3 holds without P5 (§06)</td></tr>
+    <tr><td>eh (eh1, eh2 …)</td><td>The epistemological horizon: what is given together within one tp.</td><td>One eh per tp</td></tr>
+    <tr><td>Given</td><td>Present in an eh: the red, the sad. Not something an observer looks at, but the content itself.</td><td>See Charith’s argument in §05</td></tr>
+    <tr><td>Known</td><td>Anything that reaches beyond one eh: that this is a rose, that eh1 was a thought, that it was mine.</td><td>Outside tp by P3</td></tr>
+    <tr><td>Memory</td><td>Recollection: a later eh in which an earlier eh is presented again.</td><td>Retention is not memory in this sense. A stored concept or a held premise is carried, but it is not memory in this sense either</td></tr>
+    <tr><td>Carrier</td><td>Whatever holds anything from one eh into a later one: the link that recollection uses, and whatever keeps a concept or a premise available from one eh to the next.</td><td>The subject of P4 and P5; widened in October to match P3</td></tr>
+    <tr><td>Correlationist moment</td><td>Charith’s name for the whole dispute: the correlationist’s tp, the moment in which, on his view, thinking and being are given together.</td><td>“Yes, the term is mine. I coined it to represent the whole disputation.” (Charith)</td></tr>
+  </tbody>
+</table></div>
+
+<p>The opponent is correlationism in Meillassoux’s sense:</p>
+
+<blockquote class="kh">By ‘correlation’ we mean the idea according to which we only ever have access to the correlation between thinking and being, and never to either term considered apart from the other. We will henceforth call correlationism any current of thought which maintains the unsurpassable character of the correlation so defined.
+<cite>Meillassoux, <i>After Finitude</i> (2008): <span class="pg">5</span>.</cite></blockquote>
+
+<blockquote class="kh">If one calls ‘the correlationist circle’ the argument according to which one cannot think the in-itself without entering into a vicious circle, thereby immediately contradicting oneself …
+<cite>Meillassoux 2008: <span class="pg">5</span>. §11 states the mirror image of this circle.</cite></blockquote>
+
+<h2 id="s02"><span class="n">02</span>A maximal concession</h2>
+<p class="lede">The argument gives the opponent the strongest version of his own position, then asks what that position can still do.</p>
+
+<p>The correlationist gets a moment of pure givenness. The dualist gets a moment of awareness that owes nothing to the body. If the conclusion follows even then, it follows for every weaker view as well. That is the point of defining tp by what it lacks rather than by how long it lasts.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 2</span><span class="st">“Now all I have to do is to prove that tp = 0? Just yes or no.”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No.</b> The argument works whether tp is empty or not. What it needs is P5: evidence that the carrier is physical.</p>
+</div>
+
+<div class="lanes">
+  <div class="lane a">
+    <div class="hd">If tp = 0</div>
+    <div class="nd"><span class="num">0</span><div class="t">Every moment of awareness already depends on memory or the body.</div><div class="d">The correlationist’s pure moment never existed. The evidence leans this way. In apparent motion, “the contents of consciousness must have been settled after the second disk appeared”, and one scenario is that unconscious processing “stores all information in a memory for a few hundred milliseconds” first (Herzog, Schurger &amp; Doerig 2026: <span class="pg">48</span>).</div></div>
+  </div>
+  <div class="lane b">
+    <div class="hd">If tp &gt; 0</div>
+    <div class="nd"><span class="num">+</span><div class="t">There is a moment of pure givenness, and it is closed.</div><div class="d">Nothing in it is about any other moment. Whatever is known about it lies outside it (P3), and is carried there by something not given (P4).</div></div>
+  </div>
+</div>
+
+<div class="box warn">
+  <h4>Why not try to prove tp = 0</h4>
+  <p>It would make the argument hostage to one of the hardest open questions in consciousness science. It would also invite the reply that the transcendental subject is not a stretch of time at all, so no measurement of moments can touch it (Zahavi 2016) <span class="rep">reported</span>. The concession avoids both.</p>
+</div>
+
+<!-- ======================= PART TWO ======================= -->
+<div class="pt" id="part2">
+  <div class="k">Part Two</div>
+  <h2>Five premises</h2>
+  <p>Each premise is stated, given a status, and checked against the books in the library. P1 is a concession, P2 a substantive claim shared with Hume and the Buddhist tradition, P3 a definition, P4 a claim about what givenness contains, and P5 the one empirical premise.</p>
+</div>
+
+<h2 id="s03"><span class="n">03</span>The premises at a glance</h2>
+<p class="lede">The chips mark what kind of claim each premise is. Only the last one could be refuted by an experiment.</p>
+
+<div class="chain">
+  <div class="lk">
+    <div class="t"><a href="#s04">There may be a moment of awareness, tp, that needs nothing carried in from an earlier moment and no physical support.</a></div>
+    <div class="d">Granted to the correlationist and the dualist. Its length is left open and may be zero.</div>
+    <div class="chips"><span class="chip con">Concession</span><span class="chip chs">Charith’s definition</span></div>
+  </div>
+  <div class="lk">
+    <div class="t"><a href="#s05">There is no enduring self: no observer persists from one eh to the next.</a></div>
+    <div class="d">What is given is the content itself. Any unity across moments has to be produced.</div>
+    <div class="chips"><span class="chip chs">Charith’s premise</span><span class="chip arg">Shared with Hume, Strawson, anattā</span></div>
+  </div>
+  <div class="lk">
+    <div class="t"><a href="#s06">Concepts, recollection, reflective judgements and multi-step reasoning lie outside tp.</a></div>
+    <div class="d">Each draws on something carried in from an earlier eh, which the definition of tp excludes. The correlationist’s own thesis is among them.</div>
+    <div class="chips"><span class="chip def">Definition</span></div>
+  </div>
+  <div class="lk">
+    <div class="t"><a href="#s07">The carrier is never given: the carrying of eh1 across to eh2 is not an item in any eh.</a></div>
+    <div class="d">Recollection can be given. That eh2’s content came from eh1 is not a further content of eh2.</div>
+    <div class="chips"><span class="chip arg">Argued</span><span class="chip opn">Needs a fuller defence</span></div>
+  </div>
+  <div class="lk gold">
+    <div class="t"><a href="#s08">The carrier is physical: what it carries changes when physical structures are changed (P5a), and it is itself a physical structure (P5b).</a></div>
+    <div class="d">Not “synaptic”, not any particular mechanism. A3 needs only P5a, which is what the evidence shows most directly.</div>
+    <div class="chips"><span class="chip emp">Empirical</span><span class="chip asm">Carries the weight</span></div>
+  </div>
+</div>
+
+<div class="box gold">
+  <h4>What follows from them</h4>
+  <ol class="steps">
+    <li><b>A1 · Given now, known later.</b> Givenness is momentary; all knowledge of it is carried (from P1, P3, P4).</li>
+    <li><b>A2 · The correlationist’s dilemma.</b> He either claims to know his past moments, and relies on the carrier, or only commits to them.</li>
+    <li><b>A3 · The carrier circle.</b> Knowing that eh1 was a thought requires the carrier. The circle mirrors Meillassoux’s and contains it, and a parity argument shows that the correlationist cannot claim priority for his circle.</li>
+    <li><b>A4 · The internal arche-fossil.</b> Traces, given now, of events in one’s own past that were never given.</li>
+    <li><b>A5 · Moments no one recalls.</b> Awareness that occurred and was never carried.</li>
+  </ol>
+</div>
+
+<h2 id="s04"><span class="n">04</span>P1 · The moment may be non-empty</h2>
+<p class="lede">The concession, stated so that it costs the opponent nothing. Because retention counts inside tp, the specious present is not excluded.</p>
+
+<div class="tx">
+  <div class="tn">Herzog, Schurger &amp; Doerig 2026 · consciousness in discrete moments</div>
+  <p class="q">“One possibility is that we are not conscious at each moment of time but only at certain discrete times: that is, we are unconscious for long periods and then consciousness occurs (Herzog et al. 2020). Such ideas go back to the ancient Buddhists and have been scientifically discussed for more than a century.”</p>
+  <div class="src">Herzog, Schurger &amp; Doerig 2026: <span class="pg">48</span>.</div>
+  <div class="why">If consciousness comes in discrete moments, an eh is a natural unit, and the comparison with the Abhidhamma’s momentary cittas has a scientific counterpart. The same page states the cost: “One scenario could be that unconsciousness processing stores all information in a memory for a few hundred milliseconds” before the conscious percept occurs (<span class="pg">48</span>).</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Blackmore &amp; Troscianko 2024 · the specious present</div>
+  <p class="q">“According to Varela, this means exploring ‘the structure of nowness as such’ or what James called the ‘specious present’, that brief duration which seems to be ‘the present moment’. As James and others have described it, there is a threefold structure in which the ‘now’ is bounded by the immediate past and immediate future.”</p>
+  <div class="src">Blackmore &amp; Troscianko 2024: <span class="pg">581</span>. The same page introduces Husserl’s “twin ideas of retention” and protention.</div>
+  <div class="why">This is why retention sits inside tp. What is held as just-past is still given; it is not recalled. The argument has no quarrel with the specious present. Its target is everything beyond it.</div>
+</div>
+
+<blockquote class="br">“of repeated returns into consciousness from a state of complete, if momentary, unconsciousness”
+<cite>Galen Strawson describing his own experience (Strawson 1997: 422), quoted in Blackmore &amp; Troscianko 2024: <span class="pg">555</span>. “On the Pearl view, as in Buddhism, there is no such underlying continuity and no persisting mental self” (<span class="pg">555</span>).</cite></blockquote>
+
+<div class="box warn">
+  <h4>The pressure on P1</h4>
+  <p>Two findings suggest that a moment needing no memory and no physical support may not exist. In apparent motion, Herzog et al. conclude that “the contents of consciousness must have been settled after the second disk appeared”, a few hundred milliseconds after the first (2026: <span class="pg">48</span>). Libet found that a touch could be “retroactively masked up to half a second later” (Blackmore &amp; Troscianko 2024: <span class="pg">271</span>). On this evidence tp is probably empty. That does not hurt the argument, which never needed tp &gt; 0. It does mean P1 must be presented as a concession, not as a finding.</p>
+</div>
+
+<h2 id="s05"><span class="n">05</span>P2 · No enduring self</h2>
+<p class="lede">No one sits behind the eh. There is the red and the sad, and no observer who persists in order to watch them.</p>
+
+<div class="ax"><span class="lb arg">CHARITH’S ARGUMENT — 1</span><span class="st">“When I am aware that I am sad, it is ‘I am sad’, not ‘I am aware that I am sad’ … so the epistemic horizon means just the red, the sad and so on, not some observer accessing the sad or the red.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The response</span>
+  <p>This is the core of P2, and it also fixes the line between given and known. What is given in an eh is the content. “I am aware that I am sad” is a second, reflective act about the first, so on this page it counts as known.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Blackmore &amp; Troscianko 2024 · bundle theory</div>
+  <p class="q">“The feeling that each of us is a continuous, unified self is an illusion. There is no such self, but only a series of experiences linked loosely together in various ways. … There are experiences, but there is no one who has them.”</p>
+  <div class="src">Blackmore &amp; Troscianko 2024: <span class="pg">538</span> (Concept 16.1, which lists “The Buddhist notion of anatta” and “Hume’s bundle of sensations” among bundle theories). Parfit called the Buddha “the first bundle theorist” (<span class="pg">535</span>).</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Blackmore &amp; Troscianko 2024 · James’s passing Thought</div>
+  <p class="q">“The next moment another Thought takes up the expiring Thought and appropriates it. It binds the individual past facts with each other and with itself. In this way, the passing Thought seems to be the Thinker.”</p>
+  <div class="src">Blackmore &amp; Troscianko 2024: <span class="pg">547</span>, summarising James.</div>
+  <div class="why">This is close to Charith’s eh1 → eh2 picture. On James’s account the unity of the self is produced by appropriation, which is a kind of carrying. P2 makes that carrying the only thread there is.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Blackmore &amp; Troscianko 2024 · amnesia and the self</div>
+  <p class="q">“People with amnesia create no memory of a continuous self who lives their life, or, as some would say, no illusion of a continuous self who lives their life.”</p>
+  <div class="src">Blackmore &amp; Troscianko 2024: <span class="pg">179</span>.</div>
+  <div class="why">Remove the carrier and the continuing self goes with it.</div>
+</div>
+
+<div class="card kh">
+  <div class="tag">The P2 bridge</div>
+  <p>The correlationist says that the world is given “for us”. If there is no enduring self, an “us” that spans eh1 and eh2 has to be built from moment to moment, and what builds it is the carrier. So the correlationist’s “for us” already depends on the thing P4 and P5 are about.</p>
+  <p>One version escapes the bridge: a collective “us”, a community of knowers, which does not need any single self to persist. That reply is still open (§19).</p>
+</div>
+
+<div class="box warn">
+  <h4>The strongest reply</h4>
+  <p>Phenomenologists hold that every experience is given “for me” even without an enduring ego, a minimal self (Zahavi) <span class="rep">reported</span>. P2 can accept this. A for-me-ness inside one eh is not a self that persists across ehs, so it leaves the bridge in place.</p>
+</div>
+
+<h2 id="s06"><span class="n">06</span>P3 · Knowing lies outside the moment</h2>
+<p class="lede">A definition: whatever reaches beyond one moment is not in the moment.</p>
+
+<p>Concepts (this is a rose), recollection (that was red), reflective judgements (that was my thought) and multi-step reasoning all draw on something carried in from an earlier eh: a stored concept, a recalled content, a premise held from an earlier step. By the definition of tp, none of them lies inside it. P3 is therefore true by stipulation. The books show that the stipulation follows a real joint in how minds and brains work.</p>
+
+<div class="box">
+  <h4>Why the definition was tightened</h4>
+  <p>The earlier definition excluded only memory, meaning recollection, and physical support. Concepts and multi-step reasoning need no recollection, so they fell outside tp only through “physical support”, which is P5. P3 then depended on the empirical premise. Defining tp as needing nothing carried in from an earlier stretch makes P3 a definition again. It costs nothing, because the argument never needed tp &gt; 0 (§02).</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Gallistel &amp; King 2009 · reasoning needs a carrier</div>
+  <p class="q">“In the language of computer science, one would say that a physically realized computational device, such as the brain, needs memory to carry the values forward in time, and that this memory must be capable of being written to and read from.”</p>
+  <div class="src">Gallistel &amp; King 2009: <span class="pg">46</span>.</div>
+  <div class="why">Multi-step reasoning combines results reached at different times. Without something that carries the first result forward, the second step has nothing to work on.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Murphy 2002 · concepts tie past to present</div>
+  <p class="q">“Concepts are a kind of mental glue, then, in that they tie our past experiences to our present interactions with the world, and because the concepts themselves are connected to our larger knowledge structures.”</p>
+  <div class="src">Murphy 2002: <span class="pg">1</span>.</div>
+  <div class="why">To see this as a rose is to bring the past into the present. On this page that bringing counts as known.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Kemmerer 2026 · concepts can go while awareness stays</div>
+  <p class="q">The semantic variant of primary progressive aphasia “causes the gradual yet virtually comprehensive degradation of conceptual knowledge independently of other aspects of cognition”.</p>
+  <div class="src">Kemmerer 2026: <span class="pg">111</span> (“this disease used to be called semantic dementia”).</div>
+  <div class="why">The conceptual layer can be lost while perception and awareness remain. That is P3 in a clinic: the known is separable from the given.</div>
+</div>
+
+<div class="card kh">
+  <div class="tag">The correlationist’s thesis is on the list</div>
+  <p>“We only ever have access to the correlation” is a claim about every eh. “Only ever” and “never” reach beyond the moment in which they are thought. The circle that supports the thesis applies concepts (thought, being, the in-itself) and draws its conclusion across steps. By P3, both the thesis and the circle are known, not given.</p>
+  <p>The same holds for the cogito. Descartes grants that before “I am thinking, therefore I exist” one must already know what thought, existence and certainty are (<i>Principles</i> I.10) <span class="rep">reported</span>. The correlationist’s challenge in its cogito form, that even an attempt to escape thought is an act of thinking, is therefore itself carried. §11 uses this.</p>
+</div>
+
+<div class="box gold">
+  <h4>What P3 gives</h4>
+  <p>A clean division of labour. Whatever the correlationist can know, about his own moment beyond its bare content or about the correlation itself, lies outside the moment. P3 settles where knowledge is. P4 and P5 ask how it gets there.</p>
+</div>
+
+<div class="box warn">
+  <h4>A pressure point</h4>
+  <p>Lau’s perceptual reality monitoring theory makes every conscious experience depend on an implicit check that the signal reflects the world (Lau 2022) <span class="rep">reported</span>. If that is right, some judgement is inside every moment of awareness. The concession absorbs this: a moment that depends on such a check is not free of physical support, so it is not tp.</p>
+</div>
+
+<h2 id="s07"><span class="n">07</span>P4 · The carrier is never given</h2>
+<p class="lede">The carrying across the gap between eh1 and eh2 is not itself an item in any eh.</p>
+
+<p>Two things can be given: eh1 while it lasts, and later eh2, in which eh1 is presented again. What is never given is the link, the fact that eh2’s content came from eh1. Recollection can feel like contact with the past, but that feeling is part of eh2. The same holds when what is carried is a concept or a premise: it is used in eh2, but that it was held over from earlier is not a further content of eh2.</p>
+
+<div class="ax"><span class="lb arg">CHARITH’S ARGUMENT — 2</span><span class="st">“… tp is so small … I don’t have access to mental activity in tp without memory, thus without physical process.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The response</span>
+  <p>Under the revised definition the size of tp no longer matters, and the point becomes P4. Whatever links one eh to another is presented in neither of them. The physical part of the claim belongs to P5.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · no one has observed a memory</div>
+  <p class="q">“No one has ever directly observed a memory. This state of affairs has important implications for trying to understand the biological basis of memory. In reality, the effort requires trying to link some physical properties of the brain to an abstract, unobservable concept.”</p>
+  <div class="src">Rudy 2014: <span class="pg">155</span>. Also <span class="pg">2</span>: “Learning and memory were never directly observed.”</div>
+  <div class="why">The carrier is hidden from the third-person view as well as the first. Even neuroscience knows it only by inference from its effects.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · what recollection gives</div>
+  <p class="q">“It also means that you have an awareness of remembering—a sense that a memory trace has been successfully activated. This meaning refers to a subjective feeling that is a product of the retrieval process (Schacter, 1989).”</p>
+  <div class="src">Rudy 2014: <span class="pg">304</span>.</div>
+  <div class="why">What is given in recall is a product. The process that produced it is not given. This is exactly the wording P4 needs.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · written without being given</div>
+  <p class="q">“The term automatic is used to note that the information is captured without intention on our part to do so.”</p>
+  <div class="src">Rudy 2014: <span class="pg">305</span>. Compare <span class="pg">1</span>: “Incredibly, without intention, we also lay down an autobiographical record of the events, times, and places in which our experiences occur.”</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Farah 2004 · stored knowledge at work, nothing given</div>
+  <p class="q">“Prosopagnosic patients who manifest covert recognition appear to lack the subjective experience of recognition, at least for many of the faces for which they show covert recognition.”</p>
+  <div class="src">Farah 2004: <span class="pg">111</span>; covert recognition is introduced on <span class="pg">110</span>.</div>
+  <div class="why">The carrier can do its work while nothing of it is presented. Blackmore and Troscianko make the general point: “we do not know either the neural bases of our actions or all the environmental influences on them” (2024: <span class="pg">175</span>).</div>
+</div>
+
+<div class="box warn">
+  <h4>The tension P4 has to handle</h4>
+  <p>Introspection about one’s own recent experience may be fairly accurate (Morris 2025, against Johansson 2005) <span class="rep">reported</span>, and recollection comes with a felt pastness. Does that make the carrier given after all? Not on P4’s wording. What is given is eh2’s content and its feeling of pastness. That eh2 came from eh1 is not a further content of eh2. A full defence of this line is still owed (§19). The strongest challenge comes from Merleau-Ponty, for whom an “unbroken chain of the fields of presence” gives access to “the past itself” (2002: <span class="pg">491</span>); §15 answers it.</p>
+</div>
+
+<h2 id="s08"><span class="n">08</span>P5 · The carrier is physical</h2>
+<p class="lede">The only empirical premise, and the one that carries the weight. It comes in two parts.</p>
+
+<div class="card key">
+  <div class="tag">P5a · All that A3 needs</div>
+  <div class="h">Intervening on physical structures changes what is carried, item by item.</div>
+  <p>Switch a trace on and one memory returns. Block a molecule at its storage site and that memory goes, while others stay (Rudy 2014: <span class="pg">323</span>, <span class="pg">234</span>, <span class="pg">269</span>). This is what the evidence shows most directly.</p>
+</div>
+<div class="card br">
+  <div class="tag">P5b · The stronger claim</div>
+  <div class="h">The carrier is itself a physical structure, not a channel to a non-physical store.</div>
+  <p>§14 and §15 defend it against transmission and against a purely mental continuum.</p>
+</div>
+
+<p>Both claims are deliberately small. Neither says synaptic, and neither names a structure. The rival models in memory science argue about where and how the carrier works, not about whether it is physical. The two parts are kept apart because the step from dependence to identity is the kind of step the research found invalid as a deduction in the older argument that the ehs themselves are physical (§19) <span class="rep">reported</span>. If P5b is contested, A3 still stands on P5a. Reading either part as true whether or not anyone knows it is a further claim, not P5. That is the standoff of §17.</p>
+
+<div class="tx">
+  <div class="tn">Gallistel &amp; King 2009 · the carrier, named</div>
+  <p class="q">“… our central claim, which is that the function of the neurobiological memory mechanism is to carry information forward in time in a computationally accessible form.”</p>
+  <div class="src">Gallistel &amp; King 2009: <span class="pg">1</span>. Also <span class="pg">x</span>: “Symbols are the physical stuff of computation and representation. They are the physical entities in memory that carry information forward in time.”</div>
+  <div class="why">Charith’s “carrier” is the textbook’s definition of memory.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · switch on the trace, and the memory returns</div>
+  <p class="q">“Hippocampal neurons in the dentate gyrus that were active during a contextual fear conditioning experience expressed channelrhodopsin-2. When these neurons were activated by a light, the mice displayed fear in a context where they had never been shocked. When the light was off the mice displayed no fear.”</p>
+  <div class="src">Rudy 2014: <span class="pg">323</span>, Fig. 16.9, on Liu et al. from Tonegawa’s laboratory (Rudy dates it 2011; it appeared in <i>Nature</i> in 2012).</div>
+  <div class="why">Content-specific: activating the physical trace of one experience brings back that experience, and only that one.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · erase it where it is stored</div>
+  <p class="q">“A single injection of ZIP into insular neocortex either 3, 7, or 25 days after training erased the memory. … In contrast, when it was injected into the hippocampus, which is not a storage site for the taste-aversion memory, ZIP had no effect.”</p>
+  <div class="src">Rudy 2014: <span class="pg">234</span>. ZIP blocks PKMζ, a molecule that maintains stored memories.</div>
+  <div class="why">Loss follows structure. Block one molecule at the storage site and that memory goes; block it elsewhere and nothing happens.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · reconsolidation</div>
+  <p class="q">“Anisomycin had no effect on the short-term memory test but produced a large impairment on the long-term memory test.”</p>
+  <div class="src">Rudy 2014: <span class="pg">269</span>, on Nader et al. 2000: a protein-synthesis blocker given after a fear memory was recalled.</div>
+  <div class="why">Recalling a memory makes the physical trace changeable again. The carrier is not a passive record that recall merely reads.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Rogers &amp; McClelland 2004 · the carrier of concepts</div>
+  <p class="q">“The anterior temporal lobes are invariably the regions of greatest atrophy in semantic dementia, a syndrome that affects all domains and modalities of knowledge alike, across many different kinds of tasks and situations.”</p>
+  <div class="src">Rogers &amp; McClelland 2004: <span class="pg">379</span>. Patients “first lose the specific representations stored at the bottom of the taxonomy, but retain access to the general knowledge stored in more inclusive categories” (<span class="pg">9</span>).</div>
+  <div class="why">Concepts have a physical carrier too, and it degrades in a structured way. Mesulam et al. trace the same order in the clinic: the loss “initially undermines the comprehension of a word at its specific level of meaning (does the word denote a strawberry or a cherry) but later generalizes to the generic meaning of the word (does the word denote a fruit or an animal)” (2021: <span class="pg">39</span>). Most such cases have TDP-C pathology (<span class="pg">42</span>).</div>
+</div>
+
+<div class="box warn">
+  <h4>Two cautions</h4>
+  <p>Rudy calls the physical basis of memory the field’s motivating “belief” (2014: <span class="pg">3</span>). Gallistel and King doubt that the carrier is synaptic and expect it “deep within neurons, at the molecular or sub-molecular level of structure” (2009: <span class="pg">xvi</span>). Both support “physical”; neither supports “synaptic”. P5 should say no more than it needs.</p>
+</div>
+
+<!-- ======================= PART THREE ======================= -->
+<div class="pt" id="part3">
+  <div class="k">Part Three</div>
+  <h2>Five arguments</h2>
+  <p>What follows from the premises. A1 and A3 are the core. A2 sets out the correlationist’s choice. A4 and A5 find inside the subject the kind of thing Meillassoux found outside it: evidence of what was never, or is no longer, given.</p>
+</div>
+
+<h2 id="s09"><span class="n">09</span>A1 · Given now, known later</h2>
+<p class="lede">Givenness is momentary. Knowledge is carried.</p>
+
+<div class="chain">
+  <div class="lk"><div class="t">eh1 may be given without memory or body.</div><div class="d">P1, the concession.</div></div>
+  <div class="lk"><div class="t">Anything known about eh1 lies outside tp.</div><div class="d">That it was red, that it was a thought, that it was mine (P3).</div></div>
+  <div class="lk"><div class="t">So knowledge of eh1 occurs in a later eh2, or in a process spanning several ehs.</div><div class="d">There is nowhere else for it to be.</div></div>
+  <div class="lk"><div class="t">What links eh2 to eh1 is never given.</div><div class="d">P4.</div></div>
+  <div class="lk gold"><div class="t">∴ All knowledge of givenness depends on a carrier that is not given.</div><div class="d">A1 needs no empirical premise. P5 enters only when the carrier is identified as physical.</div></div>
+</div>
+
+<div class="ax"><span class="lb arg">CHARITH’S ARGUMENT — THE RED BALL</span><span class="st">“Let us assume T = t0 + t1 + t2 + t3, and T is the time the thinker is seeing a red ball. According to the thinker, the red ball is for him for the duration T. But what happens is that at each of t0, t1, t2 and t3 he has an experience, and the carrier transports each experience as memory to the next present moment. So t1, t2 and t3 have to depend on the previous moments’ memory to give us the full concept of the red ball; otherwise, for a fraction of time we saw the red ball and it vanished. For the correlationist to claim that the red ball is for us, that whole mental activity would not be complete without memory transmission. Thus at each of t1, t2 and t3 he is taking the memory of the previous moments literally; if not, he would not be able to say, literally, ‘for us’!” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The response</span>
+  <p>Granted P4, a true claim that the ball was experienced throughout T commits the thinker to real earlier experiences and real connections between them. A present impression of having had a past cannot make that whole claim true. The point concerns what makes up the extended “for us” itself, not only how a memory is checked afterwards. §11 draws the consequence.</p>
+  <p>One condition: T must be longer than any span of co-presence. Within one specious present, retention (or, on Dainton’s overlap model, the experiential parts that neighbouring experiences share) links t0 to t1 with no carrier <span class="rep">reported</span>. Across many such spans, the claim made at t3 about t0 needs memory, because those links join neighbours, not t0 to t3 directly.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · H.M., in his own words</div>
+  <p class="q">“Right now, I’m wondering. Have I done or said anything amiss? You see, at this moment everything looks clear to me, but what happened just before? That’s what worries me. It’s like waking from a dream; I just don’t remember.”</p>
+  <div class="src">Henry Molaison, reported by Milner (1970: 37), quoted in Rudy 2014: <span class="pg">291</span>. Both of his medial temporal lobes had been removed (<span class="pg">290</span>).</div>
+  <div class="why">“At this moment everything looks clear” is the given. “What happened just before?” is what the carrier would have supplied. Remove the carrier and the moment stays while the knowledge goes. Of his short-term memory: “His experiences registered initially and could be maintained for a short period of time. However, the memory vanished if he was distracted” (<span class="pg">290</span>).</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Blackmore &amp; Troscianko 2024 · Clive Wearing</div>
+  <p class="q">“He was conscious all right, but trapped in an ephemeral present, unconnected with the past.”</p>
+  <div class="src">Blackmore &amp; Troscianko 2024: <span class="pg">179</span>. The chapter’s epigraph is his diary entry: “I have just become conscious for the first time” (<span class="pg">180</span>).</div>
+  <div class="why">Awareness without carried knowledge is not only a thought experiment. It is a clinical state.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Farah 2004 · the given without the known, in vision</div>
+  <p class="q">“In contrast, associative agnosias are those in which perception seems adequate to allow recognition, and yet recognition cannot take place. It is said to involve, in the oft-quoted phrase of Teuber (1968), a ‘normal percept stripped of its meaning.’”</p>
+  <div class="src">Farah 2004: <span class="pg">4</span>.</div>
+  <div class="why">Gallistel and King put the positive side in one line: “Information from the past is informing the behavior of the present” (2009: <span class="pg">114</span>). That is what the agnosic percept lacks.</div>
+</div>
+
+<h2 id="s10"><span class="n">10</span>A2 · The correlationist’s dilemma</h2>
+<p class="lede">Either the correlationist claims to know his past moments, or he only commits to them.</p>
+
+<div class="lanes">
+  <div class="lane a">
+    <div class="hd">Horn 1 · Knowledge</div>
+    <div class="nd"><span class="num">1</span><div class="t">He claims to know that eh1 was a thought given to him.</div><div class="d">Then, by A1, he relies on the carrier, which no eh presents. His knowledge of the correlation is not itself inside the correlation.</div></div>
+  </div>
+  <div class="lane b">
+    <div class="hd">Horn 2 · Commitment</div>
+    <div class="nd"><span class="num">2</span><div class="t">He claims only a commitment, carried forward.</div><div class="d">Burge allows that memory “holds any support for past steps constant during later steps of the reasoning” (2003: 300) <span class="rep">reported</span>. The correlation is then a working assumption, not something given.</div></div>
+  </div>
+</div>
+
+<div class="ax"><span class="lb arg">CHARITH’S ARGUMENT — 3</span><span class="st">“Well, this is a checkmate moment. 1) For the correlationist, tp is the correlationist moment … 3) But to access his thoughts he needs a thought-independent physical process!” <i>(Spelling lightly edited; the middle step is not preserved.)</i></span></div>
+<div class="ans">
+  <span class="who">The response</span>
+  <p><b>Not quite checkmate.</b> The physical part comes from P5, which is empirical, and the correlationist can reply that P5 holds only “for us”. What the argument does force is the first horn’s dependence on a carrier, and that much follows from P1–P4 alone.</p>
+  <p>Charith’s follow-up states the symmetry: “If he can’t know his own thoughts without physical process …” and “knowing physical process through thoughts is happening on a scale above tp”. Both directions run outside tp. The correlationist knows the physical through thoughts, and he knows his thoughts through the carrier. A3 makes that symmetry exact.</p>
+</div>
+
+<div class="box gold">
+  <h4>Status</h4>
+  <p>A2 has no neuroscience root. It is a point about what the correlationist may claim. It absorbs Burge’s preservationism: a carried belief can keep its warrant without the thinker re-living its grounds. That is a fact about warrant. It does not make the carrying given.</p>
+</div>
+
+<h2 id="s11"><span class="n">11</span>A3 · The carrier circle</h2>
+<p class="lede">The mirror image of the correlationist circle. It is built to catch the correlationist’s strongest reply: “eh1 was itself a thought.” It also contains the correlationist circle, and a parity argument answers that circle in its cogito form.</p>
+
+<div class="ax"><span class="lb arg">CHARITH’S ARGUMENT — 4</span><span class="st">“eh1 was itself a thought, but it needs physical process to know that eh1 was itself a thought … so we have to replace the epistemological horizon of thoughts with the physical!” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The response</span>
+  <p>The structure is right, with one adjustment: tie the circle to the carrier, not to the physical. Meillassoux’s circle says that to think the in-itself is to think it, so it is not in itself. The carrier circle says that to know eh1 was a thought is to rely on a carrier that is not given, so that knowledge is not contained in givenness. P5a then adds that what is carried depends on physical structures, and P5b that the carrier is itself physical. Keeping these steps apart lets the circle stand even for someone who doubts P5.</p>
+</div>
+
+<div class="lanes">
+  <div class="lane a">
+    <div class="hd">The correlationist circle · Meillassoux 2008: 5</div>
+    <div class="nd"><span class="num">1</span><div class="t">One cannot think the in-itself without thinking it.</div><div class="d">Any attempt “immediately” contradicts itself.</div></div>
+    <div class="arw"><div class="ln"></div><div class="lb">so</div><div class="hd2"></div></div>
+    <div class="nd hot"><span class="num">∴</span><div class="t">Every in-itself is an in-itself for us.</div><div class="d">Being is reached only through thought.</div></div>
+  </div>
+  <div class="lane b">
+    <div class="hd">The carrier circle · Charith, restated</div>
+    <div class="nd"><span class="num">1</span><div class="t">One cannot know a past thought without the carrier.</div><div class="d">“eh1 was a thought” is said in eh2, about eh1.</div></div>
+    <div class="arw"><div class="ln"></div><div class="lb">and</div><div class="hd2"></div></div>
+    <div class="nd"><span class="num">2</span><div class="t">The correlationist circle is itself carried.</div><div class="d">Its first step is a reflective judgement reached across ehs, so it is known (P3) and runs through the carrier (A1).</div></div>
+    <div class="arw"><div class="ln"></div><div class="lb">so</div><div class="hd2"></div></div>
+    <div class="nd hot"><span class="num">∴</span><div class="t">Every “for us” that spans moments rests on something not given.</div><div class="d">Thought, the circle included, is reached only through the carrier, and by P5a what it carries depends on physical structures.</div></div>
+  </div>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S CONCERN</span><span class="st">“The correlationist challenge in terms of a Descartes cogito-type argument: for Descartes, even when we are doubting, we are thinking. So for the correlationist, even establishing thought-independent criteria … would involve thinking. Therefore, in this type of line of argument, we can never go beyond the epistemological horizon.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The response</span>
+  <p>The challenge runs two claims together. The cogito-type reasoning secures the first. The conclusion needs the second, and A1 lets the carrier take that same step.</p>
+</div>
+
+<div class="box gold">
+  <h4>The parity argument</h4>
+  <ol class="steps">
+    <li><b>Every attempt to know occurs within thinking.</b> Doubting is thinking, and so is any attempt to step outside thought. This much is granted.</li>
+    <li><b>So no attempt can establish what holds independently of thinking.</b> This is the step the correlationist needs.</li>
+  </ol>
+  <p>A1 gives the mirror of the first claim with no empirical premise: every knowing that reaches beyond one eh occurs through a carrier that is never given. The two claims have the same form, so the same step applies to both.</p>
+  <p class="pull">If the step is valid, nothing the correlationist knows about thought holds of thought independently of the carrier. If it is invalid, his own circle never reaches its second claim.</p>
+  <p>Either way, his circle cannot be both valid and prior to the carrier. The argument uses only P1–P4, so it stands even for someone who rejects P5.</p>
+</div>
+
+<div class="card vl">
+  <div class="tag">A precedent · Descartes’s memory problem</div>
+  <p>Descartes met the same gap. A demonstration stays certain only while it is attended to. Once attention moves on, the remembered conclusion can be doubted unless God is known to guarantee it (Fifth Meditation, AT VII 69–70) <span class="rep">reported</span>. This is the memory reading of the Cartesian circle (Doney 1955) <span class="rep">reported</span>. The correlationist’s circle is a demonstration of this kind, and he has no guarantor for the carrying it relies on.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Blackmore &amp; Troscianko 2024 · Sacks on losing oneself</div>
+  <p class="q">“If a man has lost a leg or an eye, he knows he has lost a leg or an eye; but if he has lost a self—himself— he cannot know it, because he is no longer there to know it.”</p>
+  <div class="src">Sacks 1985: 35–36, quoted in Blackmore &amp; Troscianko 2024: <span class="pg">179</span>.</div>
+  <div class="why">The circle in a clinic: a failure of the carrier cannot be detected with the carrier.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · every check runs through the carrier</div>
+  <p class="q">“Reconsolidation theory assumes that retrieving a memory will unbind or destabilize the synapses that support the memory.”</p>
+  <div class="src">Rudy 2014: <span class="pg">272</span>.</div>
+  <div class="why">To check what eh1 was, one retrieves it, and retrieval can change the very trace being checked.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Herzog, Schurger &amp; Doerig 2026 · what is not carried cannot be reported</div>
+  <p class="q">“Alternatively, consciousness may still be continuous, but we forget or override it within a few hundred milliseconds. In the previous example, we may consciously perceive the first disk but then immediately forget about it. However, such fleeting consciousness is difficult to test empirically because it is so transient that it cannot be reported (Dennett and Kinsbourne 1992).”</p>
+  <div class="src">Herzog, Schurger &amp; Doerig 2026: <span class="pg">49</span>.</div>
+  <div class="why">Even in the laboratory, a report needs the carrier. Birch draws the clinical consequence: a patient’s failure on a scanner task “must not be counted as strong evidence against covert consciousness” (2024: <span class="pg">179</span>).</div>
+</div>
+
+<div class="box warn">
+  <h4>The standoff</h4>
+  <p>The correlationist can grant all of this “for us”. Kant’s Refutation of Idealism already makes determinate self-knowledge depend on outer experience without giving up transcendental idealism (B274–279) <span class="rep">reported</span>, and Zahavi reads the realist’s appeal to science as a “conflation of levels and categories” (2016) <span class="rep">reported</span>. Then each circle contains the other: thought contains the physical as its object, and the physical contains thought as its carrier. Foucault called this structure the empirico-transcendental doublet; Merleau-Ponty’s chiasm is another name for it <span class="rep">reported</span>. The argument does not escape the doublet. The parity argument above shows that the correlationist cannot claim priority inside it.</p>
+</div>
+
+<div class="box gold">
+  <h4>What the codicil can and cannot do</h4>
+  <p>An extended “for us”, such as the red ball across T (§09), needs real earlier experiences and real connections between them, and by P4 no single eh presents those connections. The reply “the carrying is only for us” can mean two things.</p>
+  <div class="tw"><table>
+    <thead><tr><th>What “for us” means</th><th>Does the argument apply?</th></tr></thead>
+    <tbody>
+      <tr><td>Only a present appearance of carrying. No earlier experiences or connections are acknowledged.</td><td>Yes. A mere appearance cannot make it true that the experience lasted across T.</td></tr>
+      <tr><td>The earlier experiences and their connections really occurred, but knowledge of them is conditioned by experience and thought.</td><td>Not yet. This grants the literal history the argument needs.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="pull">To assert a temporally extended “for us”, the correlationist must acknowledge real temporal connections beyond what any single eh presents. Calling them “for us” qualifies his knowledge of them, not their reality.</p>
+  <p>This rules out any correlationism tied to the present moment, and the strong correlationist’s claim that what is never given cannot even be thought. What remains is Kant’s weak version: real conditions of the subject, known only as they appear.</p>
+</div>
+
+<div class="card kh">
+  <div class="tag">The open question · priority as condition</div>
+  <p>The weak correlationist replies that the connections are real but known only within experience. By P4, the carrying itself is never within experience; only its products are. So his knowledge of it is inference from traces, and he can absorb that with Meillassoux’s counterfactual witness: had a neuroscientist been watching, the carrier would have been observed (2008: <span class="pg">20</span>). The P5a experiments are observations of exactly this kind.</p>
+  <p>But the witness’s own observing also takes time, so it runs through the witness’s own carrier. The counterfactual can absorb each particular carrier, never carrying as such, which every witnessing presupposes. Meillassoux’s arche-fossil comes before all givenness in time. The carrier comes before every extended givenness as its condition. Whether this priority as a condition can do the work that priority in time does in <i>After Finitude</i> is the question the argument now has to answer.</p>
+  <p>A phenomenologist grants that such a priority exists. Toadvine describes the body as carrying “an anonymous and asubjective prehistory that haunts and conditions my present, without this past ever having been present for me” (2014: <span class="pg">276</span>). He denies only that science can say what it is.</p>
+</div>
+
+<h2 id="s12"><span class="n">12</span>A4 · The internal arche-fossil</h2>
+<p class="lede">Meillassoux’s arche-fossil is evidence, given now, of what was never given. A4 looks for such evidence inside the subject.</p>
+
+<blockquote class="kh">I will call ‘arche-fossil’ or ‘fossil-matter’ not just materials indicating the traces of past life, according to the familiar sense of the term ‘fossil’, but materials indicating the existence of an ancestral reality or event; one that is anterior to terrestrial life.
+<cite>Meillassoux 2008: <span class="pg">10</span>. On <span class="pg">14</span>, “the fossil-matter is the givenness in the present of a being that is anterior to givenness”.</cite></blockquote>
+
+<div class="ax"><span class="lb arg">CHARITH’S ARGUMENT — 5</span><span class="st">“tp is the duration in which the pure epistemological horizon exists … in this sense this is an arche-fossil!” And: “This would suggest the correlationist has to accept a state (eh1) beyond the epistemological horizon …?!” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The response</span>
+  <p>There are two versions, and Meillassoux himself separates them.</p>
+  <p>In the weaker version, the trace is of an eh that was given but is no longer given: a forgotten experience. Meillassoux says this is not enough. The correlationist absorbs whatever went unwitnessed with a counterfactual.</p>
+  <p>In the stronger version, the trace is of an event that was never given at all: a stimulus that changed the brain and later behaviour without ever entering awareness. That is closer to his “ancestral”. It is not a gap in givenness but an occurrence that never coincided with any givenness of it.</p>
+</div>
+
+<blockquote class="vl">All that is required in order to re-insert this type of occurrence within the correlationist framework is to introduce a counter-factual such as the following: had there been a witness, then this occurrence would have been perceived in such and such a fashion.
+<cite>Meillassoux 2008: <span class="pg">20</span>, stating the correlationist’s reply to “the objection from the un-witnessed”.</cite></blockquote>
+
+<blockquote class="vl">This is why the arche-fossil does not merely refer to an un-witnessed occurrence, but to a non-given occurrence – ancestral reality does not refer to occurrences which a lacunary givenness cannot apprehend, but to occurrences which are not contemporaneous with any givenness, whether lacunary or not.
+<cite>Meillassoux 2008: <span class="pg">20–21</span>.</cite></blockquote>
+
+<div class="lanes">
+  <div class="lane a">
+    <div class="hd">Weaker form · given, then lost</div>
+    <div class="nd"><span class="num">W</span><div class="t">Traces of experiences that can no longer be recalled.</div><div class="d">H.M. improved at mirror tracing, but “he never recalled the training experiences that established the skills” (Rudy 2014: <span class="pg">291</span>). People with amnesia can “learn to mirror-read” or “improve at playing a computer game without remembering they have played it before” (Blackmore &amp; Troscianko 2024: <span class="pg">178–179</span>).</div></div>
+    <div class="nd seed"><span class="num">?</span><div class="t">Status: absorbed by the counterfactual.</div><div class="d">Had he recalled, the experience would have been given as past.</div></div>
+  </div>
+  <div class="lane b">
+    <div class="hd">Stronger form · never given</div>
+    <div class="nd"><span class="num">S</span><div class="t">Traces of events that never entered any eh.</div><div class="d">In apparent motion “the first disk activates the brain without being consciously perceived” (Herzog, Schurger &amp; Doerig 2026: <span class="pg">48</span>); even an unseen stimulus “can impact brain activity” and later responses (<span class="pg">23</span>). A touch can be “retroactively masked up to half a second later” (Blackmore &amp; Troscianko 2024: <span class="pg">271</span>); a stimulus “can have an effect even though the person denies being conscious of it” (<span class="pg">227</span>); blindsight (<span class="pg">246</span>); covert face recognition (Farah 2004: <span class="pg">110–111</span>).</div></div>
+    <div class="nd hot"><span class="num">!</span><div class="t">Status: the closer analogue.</div><div class="d">There was no givenness of these events for a counterfactual to extend.</div></div>
+  </div>
+</div>
+
+<div class="tx">
+  <div class="tn">Toadvine 2014 · the elemental past</div>
+  <p class="q">“Sensibility as an organic inheritance is therefore the generative ground of experience, even as it remains for each of us, in our reflective lives, a past that has never been present.”</p>
+  <div class="src">Toadvine 2014: <span class="pg">275</span>. Also <span class="pg">274</span>: organic life is “the forgotten past of consciousness, a past that we never cease to carry within our own substance”.</div>
+  <div class="why">A phenomenologist’s version of A4’s stronger form: a past carried in the body, never present to the subject, that conditions present experience. Toadvine holds that only phenomenology can approach it (<span class="pg">264</span>). A4 holds that its traces can be studied (§14).</div>
+</div>
+
+<div class="box warn">
+  <h4>Meillassoux’s caveat still applies</h4>
+  <p>An internal trace is never of an event anterior to all givenness. The subject was already there, and other things were given to him at the time. So A4 is an analogue of the arche-fossil, not an instance of it. Its force is local: the correlationist must accept that something in his own past acted on him without being given to him, and that he knows it only through a physical trace. The correlationist can still answer with a stretched counterfactual (“had he attended, it would have been given”), so A4 supports the argument without deciding it.</p>
+</div>
+
+<h2 id="s13"><span class="n">13</span>A5 · Moments no one recalls</h2>
+<p class="lede">Awareness that occurred and was never carried.</p>
+
+<p>If some moments of awareness left nothing for any later eh to recall, the correlationist could not count them as “for us” in any ordinary sense. The evidence says such moments occur.</p>
+
+<div class="tx">
+  <div class="tn">Blackmore &amp; Troscianko 2024 · anaesthesia</div>
+  <p class="q">“As the four distinct functions of anaesthetics imply, being unresponsive and amnesic under anaesthetic is not necessarily the same as being rendered unconscious (Alkire, Hudetz, &amp; Tononi, 2008).”</p>
+  <div class="src">Blackmore &amp; Troscianko 2024: <span class="pg">228</span>, which also discusses the isolated forearm technique.</div>
+  <div class="why">With that technique, 12 of 260 patients responded to commands during anaesthesia, and none recalled it afterwards (Sanders et al. 2017) <span class="rep">reported</span>. Herzog et al. add that general anaesthesia “may in some cases produce a disconnected consciousness rather than complete unconsciousness” (2026: <span class="pg">19</span> n. 1).</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Rudy 2014 · a memory never stored</div>
+  <p class="q">“The implication of this idea is that events experienced prior to the trauma will never be remembered. A memory not stored can never be recovered.”</p>
+  <div class="src">Rudy 2014: <span class="pg">160</span>, on storage failure. On <span class="pg">158</span>: a football player hit on the head may not recall the minutes before the blow.</div>
+  <div class="why">The events were experienced. They will never be known by the person who experienced them. Transient global amnesia gives hours of waking, conversing awareness of the same kind <span class="rep">reported</span>.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Birch 2024 · covert consciousness</div>
+  <p class="q">“… an outwardly unresponsive patient is in fact a conscious, experiencing subject, unable to produce any behavioural report of their experiences. The clinical name for this condition is ‘cognitive-motor dissociation’ (CMD).”</p>
+  <div class="src">Birch 2024: <span class="pg">176</span>. On <span class="pg">175</span>: everyone emerging from general anaesthesia passes through “transient states functionally similar to the vegetative and minimally conscious states”.</div>
+  <div class="why">Covert consciousness is awareness without outward signs, not awareness without later memory. It supports A5 only by analogy.</div>
+</div>
+
+<div class="box gold">
+  <h4>What A5 gives</h4>
+  <p>Moments that were given and never known. The correlationist’s “for us” does not reach them, yet the physical evidence says they happened.</p>
+</div>
+
+<!-- ======================= PART FOUR ======================= -->
+<div class="pt" id="part4">
+  <div class="k">Part Four</div>
+  <h2>What would show the carrier is physical</h2>
+  <p>P5 is where the argument becomes empirical. This part lists the lines of evidence that support it and the rival accounts that a defender of P5 has to rule out.</p>
+</div>
+
+<h2 id="s14"><span class="n">14</span>Five lines of support</h2>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 3</span><span class="st">“What would be needed to show that the carrier is physical?” <i>(Lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p>Five lines of evidence, each of which a non-physical carrier would leave unexplained. The first three are the strongest.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Support</th><th>What it shows</th><th>Where to find it</th></tr></thead>
+  <tbody>
+    <tr><td>1 · Content-specificity (P5a, P5b)</td><td>Activating the physical trace of one experience recalls that experience, and only that one. A false memory can even be written in (Ramirez et al. 2013) <span class="rep">reported</span>.</td><td>Rudy 2014: <span class="pg">323</span></td></tr>
+    <tr><td>2 · Survival through a silent brain (P5b)</td><td>Memories survive deep hypothermic circulatory arrest, when the brain’s electrical activity stops <span class="rep">reported</span>. The carrier is therefore a standing structure, not an ongoing activity or a stream that must not break.</td><td>Neuroscience reports; not in the library</td></tr>
+    <tr><td>3 · Loss and recovery follow structure (P5a, P5b)</td><td>Block one molecule at the storage site and one memory goes; remove both medial temporal lobes and new memories stop forming; let the anterior temporal lobes degenerate and concepts go, specific before general. “Silent” engrams can be reactivated after amnesia (Ryan et al. 2015) <span class="rep">reported</span>.</td><td>Rudy 2014: <span class="pg">234</span>, <span class="pg">290–291</span>; Kemmerer 2026: <span class="pg">111–112</span>; Rogers &amp; McClelland 2004: <span class="pg">9</span>, <span class="pg">379</span></td></tr>
+    <tr><td>4 · The copy test (P5b)</td><td>A physical system that reproduces the carrier’s behaviour shows that a physical carrier is enough. A network model loses knowledge in the same order as patients with semantic dementia. The AI-Charith thought experiment is the limiting case; RNA transfer in <i>Aplysia</i> is a contested hint <span class="rep">reported</span>.</td><td>Rogers &amp; McClelland 2004: <span class="pg">109</span></td></tr>
+    <tr><td>5 · No other bearer is left (P5b)</td><td>P2 removes an enduring self or mental substance that could carry instead. Meillassoux himself makes bodies a necessary condition of the transcendental’s taking place.</td><td>Meillassoux 2008: <span class="pg">25</span></td></tr>
+  </tbody>
+</table></div>
+
+<div class="tx">
+  <div class="tn">Meillassoux 2008 · the body as a condition</div>
+  <p class="q">“… the body, one could say, is the ‘retro-transcendental’ condition for the subject of knowledge. We will invoke an established distinction here and say that a subject is instantiated rather than exemplified by a thinking body. … Objective bodies may not be a sufficient condition for the taking place of the transcendental, but they are certainly a necessary condition for it.”</p>
+  <div class="src">Meillassoux 2008: <span class="pg">25</span>.</div>
+  <div class="why">Meillassoux uses the body to bring the transcendental into time: it has to “take place”, and it takes place in bodies. The carrier argument makes the same move from moment to moment. For a subject to know its own past, the carrying has to take place, and on the evidence it takes place in the brain.</div>
+</div>
+
+<h2 id="s15"><span class="n">15</span>Three rivals to rule out</h2>
+<p class="lede">Each rival accepts that something carries the past and denies that it is physical.</p>
+
+<div class="card vl">
+  <div class="tag">Rival 1 · Transmission</div>
+  <div class="h">The brain transmits or filters a mind that exists apart from it.</div>
+  <p>William James (1898) and Bergson <span class="rep">reported</span>. On this view brain damage blocks expression; it does not destroy what is remembered.</p>
+  <p><b>Reply.</b> Loss is content-specific and structured, which looks like damage to a store, not to a channel. Semantic dementia removes specific knowledge before general (Rogers &amp; McClelland 2004: <span class="pg">9</span>; Mesulam et al. 2021: <span class="pg">39</span>), and one memory can be erased at its storage site while others remain (Rudy 2014: <span class="pg">234</span>). This answers the theory empirically, not decisively: a transmission theorist can say that the receiver itself is structured.</p>
+  <p><b>Bergson’s own evidence</b> was the order of loss: nothing in the body, he argued, could account for the order in which memories disappear in progressive aphasia. Merleau-Ponty accepts the point and concludes that it “certainly discredits the idea of a bodily storage of the past” (2002: <span class="pg">479</span>). The reply above now covers it. The order of loss is accounted for physically, by which tissue degenerates and how knowledge is organized in it, so the premise has turned into evidence for P5.</p>
+</div>
+
+<div class="card kh">
+  <div class="tag">Rival 2 · The transcendental reading</div>
+  <div class="h">The carrying that knowledge needs is transcendental; the brain only realizes it empirically.</div>
+  <p>Kant accepts that the carrying is necessary. If earlier representations were always lost, and not reproduced as one passes to later ones, no whole representation could arise, not even of space and time. He makes this reproduction a transcendental synthesis of the imagination, a condition of any experience (<i>Critique of Pure Reason</i> A100–102) <span class="rep">reported</span>. Husserl’s absolute flow, which he denies is in objective time, is the phenomenological version <span class="rep">reported</span>.</p>
+  <p><b>Reply.</b> This is the standoff of §11 and §17, not a defeat, but P5a narrows it. Whatever the synthesis is, its exercise can be switched on with light at a trace in the dentate gyrus (Rudy 2014: <span class="pg">323</span>) and erased one memory at a time at a storage site (<span class="pg">234</span>). That is Meillassoux’s point that the transcendental has to take place, and takes place only in bodies (2008: <span class="pg">25</span>), shown by experiment. The transcendental reader now owes an account of a synthesis that one injection of ZIP can remove item by item.</p>
+</div>
+
+<div class="card kh">
+  <div class="tag">Rival 2, embodied · Merleau-Ponty</div>
+  <div class="h">A trace cannot give the past. Time is the subject, and the past is reached through an unbroken chain of lived presents.</div>
+  <p>Merleau-Ponty grants more than Kant. The body is “the medium of our communication with time as well as with space” (2002: <span class="pg">210</span>), and science will never find “a single ‘spiritual’ act which does not rest on a bodily infrastructure” (<span class="pg">501</span>). He denies only that a stored trace could make the past appear as past.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Merleau-Ponty 2002 · the trace objection</div>
+  <p class="q">“…no preservation, no physiological or psychic ‘trace’ of the past can make consciousness of the past understandable. This table bears traces of my past life, for I have carved my initials on it and spilt ink on it. But these traces in themselves do not refer to the past: they are present”</p>
+  <div class="src">Merleau-Ponty 2002: <span class="pg">479–480</span>. Also <span class="pg">480</span>: “Reproduction presupposes recognition.”</div>
+  <div class="why">The strongest philosophical objection to the carrier: it can at most occasion a memory, and the sense of pastness must come from elsewhere.</div>
+</div>
+
+<div class="tx">
+  <div class="tn">Merleau-Ponty 2002 · time as the subject</div>
+  <p class="q">“We must understand time as the subject and the subject as time.”</p>
+  <div class="src">Merleau-Ponty 2002: <span class="pg">490</span>. On <span class="pg">491</span>: “the unbroken chain of the fields of presence, by which I am guaranteed access to the past itself”.</div>
+  <div class="why">His alternative to the carrier: retention, extended without a break across a whole life.</div>
+</div>
+
+<div class="ans">
+  <span class="who">The replies</span>
+  <ol>
+    <li><b>Meaning, not conditions.</b> The objection concerns the sense of pastness, which P4 already places in eh2. P5a concerns what retaining the past depends on, and he grants that dependence (<span class="pg">501</span>).</li>
+    <li><b>His chain breaks.</b> Dreamless sleep, anaesthesia and the silent brain (§14) interrupt the fields of presence, yet the past survives. Across the gap he appeals to the body himself. In sleep, “what … makes possible a return to the real world, are still only impersonal functions, sense organs and language” (<span class="pg">190</span>), and he quotes Proust’s waking body, “loyally preserving from the past an impression which my mind should never have forgotten” (<span class="pg">210–211</span> n. 8).</li>
+    <li><b>Interventions are not images.</b> He calls the objective body the lived body’s “impoverished image” (<span class="pg">501</span>). But light and ZIP act on the objective body and change what the lived body can recall (Rudy 2014: <span class="pg">323</span>, <span class="pg">234</span>). A mere image would have no such grip.</li>
+  </ol>
+  <p>Status: the strongest form of Rival 2. It is answered at the level of conditions, which is the level P5a works at.</p>
+</div>
+
+<div class="card wf">
+  <div class="tag">Rival 3 · The mental continuum</div>
+  <div class="h">Each moment of mind conditions the next; a mental life-continuum carries memory without matter.</div>
+  <p>The Theravāda Abhidhamma: each citta conditions its successor, and the bhavaṅga life-continuum is itself a series of cittas <span class="rep">reported</span>. Blackmore and Troscianko note that the Abhidharma “may appear to be more like an attempt at psychology than scripture” (2024: <span class="pg">603</span>).</p>
+  <p><b>Reply.</b> The Sautrāntika seeds (bīja) are the closest Buddhist analogue to a carrier <span class="rep">reported</span>, and the five lines of §14 count against a carrier that is purely mental. This rival is the one most worth engaging in print, because it shares P1 and P2.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 4</span><span class="st">“But then is each eh1, eh2 similar to the Theravāda citta in the Abhidhamma?” <i>(Lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p>Similar in form: momentary, succeeding one another, with no enduring owner. Different in what carries the series. In Theravāda each citta conditions the next mind to mind, so the citta model supports P1 and P2 but is a rival to P5. Herzog et al. note that the idea of discrete moments of consciousness goes “back to the ancient Buddhists” (2026: <span class="pg">48</span>).</p>
+</div>
+
+<!-- ======================= PART FIVE ======================= -->
+<div class="pt" id="part5">
+  <div class="k">Part Five</div>
+  <h2>Objections and the standoff</h2>
+  <p>The replies a correlationist, a phenomenologist and a realist would make, and what each one costs the argument.</p>
+</div>
+
+<h2 id="s16"><span class="n">16</span>Objections and replies</h2>
+
+<div class="tw"><table>
+  <thead><tr><th>Objection</th><th>Who presses it</th><th>Reply</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>“eh1 was itself a thought.”</td><td>The correlationist</td><td>Knowing that it was a thought requires the carrier (A3), and “for us” needs an “us” that spans moments (the P2 bridge, §05).</td><td class="part">Answered, except for a collective “us”</td></tr>
+    <tr><td>“All of this holds only for us.”</td><td>Kant, B274–279; Zahavi 2016 <span class="rep">reported</span></td><td>Accepted as a standoff. Each circle contains the other, the empirico-transcendental doublet (§11).</td><td class="part">Standoff</td></tr>
+    <tr><td>“Even your criterion is established within thought.”</td><td>The correlationist in the cogito’s form, as Meillassoux states him (2008: 31) <span class="rep">reported</span></td><td>Grants the first claim and contests the step to the second. The same step would confine his knowledge of thought to thought as carried (§11, the parity argument).</td><td class="yes">Answered by parity</td></tr>
+    <tr><td>“The connections are real, but known only within experience.”</td><td>The weak correlationist; Kant</td><td>Grants the commitment to real connections (§11). The counterfactual witness absorbs each particular carrier, but not carrying as such.</td><td class="no">Open: priority as condition</td></tr>
+    <tr><td>A transcendental subject need not be instantiated in the world.</td><td>Rutten, “In Defense of Correlationism” <span class="rep">reported</span></td><td>Answers Meillassoux’s general claim (2008: 25). The argument needs only that the correlationist’s own extended “for us” takes place through real connections (§11).</td><td class="part">Sidestepped</td></tr>
+    <tr><td>The correlation holds in principle, not through any actual subject.</td><td>Zielke 2022 <span class="rep">reported</span></td><td>The in-principle correlation is itself asserted by actual subjects, through reasoning carried across ehs (P3, A3).</td><td class="part">Answered, if P3 holds</td></tr>
+    <tr><td>A trace is present; it cannot give the past as past.</td><td>Merleau-Ponty 2002: <span class="pg">479–480</span></td><td>A point about the sense of pastness, not about what retaining the past depends on, which he grants (<span class="pg">501</span>). Where his chain of lived presents breaks, in sleep or anaesthesia, he appeals to the body himself (<span class="pg">190</span>, <span class="pg">210–211</span>) (§15).</td><td class="part">Answered at the level of conditions</td></tr>
+    <tr><td>The deep past can be approached only phenomenologically; science borrows its sense of “past” from lived time.</td><td>Toadvine 2014: <span class="pg">264</span>, <span class="pg">270</span></td><td>True in the order of meaning, not in the order of dependence. Toadvine himself says the body carries “an anonymous and asubjective prehistory that haunts and conditions my present, without this past ever having been present for me” (<span class="pg">276</span>): the carrier and its priority as a condition, in a phenomenologist’s words (§11, §12).</td><td class="part">Partly an ally</td></tr>
+    <tr><td>The paradox of being given as anterior to givenness should be kept as a “justified contradiction”.</td><td>Toadvine 2014: <span class="pg">273–274</span>, after Merleau-Ponty</td><td>A contradiction kept as justified still owes an account of what “anterior” means in it. This is the demand for continuity of meaning in Charith’s semantic objection (dialogue page, §1).</td><td class="no">Open</td></tr>
+    <tr><td>The carrying is a transcendental synthesis, not a brain process.</td><td>Kant, A100–102 <span class="rep">reported</span></td><td>P5a: its exercise is switched on and erased item by item at physical sites (§15, Rival 2).</td><td class="part">Standoff, narrowed</td></tr>
+    <tr><td>The brain transmits; it does not store.</td><td>James 1898; Bergson <span class="rep">reported</span></td><td>Content-specific, structured loss (§14–15).</td><td class="part">Answered empirically, not decisively</td></tr>
+    <tr><td>Self-awareness is pre-reflective.</td><td>Sartre; Zahavi <span class="rep">reported</span></td><td>Conceded inside tp. The thematic “I am aware that I am sad” is outside it (§05).</td><td class="yes">Conceded</td></tr>
+    <tr><td>Retention already reaches the past.</td><td>Husserl <span class="rep">reported</span></td><td>Retention is placed inside tp. Recollection is what needs the carrier (§04).</td><td class="yes">Absorbed</td></tr>
+    <tr><td>Experiences overlap, so moments are not sealed off.</td><td>Dainton’s overlap model <span class="rep">reported</span></td><td>Overlap joins neighbouring experiences only. A claim that spans more than one span of co-presence, such as the red ball across T, still needs carrying (§09).</td><td class="yes">Absorbed, with a condition on T</td></tr>
+    <tr><td>Memory preserves warrant without re-justifying.</td><td>Burge 1993, 2003 <span class="rep">reported</span></td><td>That is A2’s second horn: a commitment, not a givenness (§10).</td><td class="yes">Absorbed</td></tr>
+    <tr><td>The realist relies on memory too.</td><td>The tu quoque</td><td>Accepted. The argument is about what the correlationist can claim. It gives the realist no privileged access either.</td><td class="yes">Accepted</td></tr>
+    <tr><td>Past moments still exist.</td><td>Eternalism</td><td>Say “no longer occurring” instead of “no longer existing”. Nothing else changes.</td><td class="yes">Reworded</td></tr>
+    <tr><td>“Being” is ambiguous in the arche-fossil paradox.</td><td>Muller 2020, <i>Dialectica</i> 74(3) <span class="rep">reported</span></td><td>Not yet addressed.</td><td class="no">Open</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="s17"><span class="n">17</span>Where the argument stands</h2>
+<p class="lede">Sorted by what each part needs and what it delivers.</p>
+
+<div class="layers">
+  <div class="ly obs">
+    <div class="t">Follows from the premises: A1, A2, and the structure of A3 with its parity argument</div>
+    <div class="d">Granted P1–P4, all knowledge of givenness depends on a carrier that is not given, and the correlationist must either rely on it or reduce his correlation to a commitment. His circle cannot be both valid and prior to the carrier. An extended “for us” commits him to real temporal connections that no eh presents (§11). No empirical premise is used.</div>
+    <span class="vd">Follows</span>
+  </div>
+  <div class="ly obs">
+    <div class="t">Supported by evidence: P5a, P5b, the strong form of A4, and A5</div>
+    <div class="d">Content-specific traces, erasure at storage sites, structured loss of concepts, traces of stimuli never consciously seen, and awareness under anaesthesia that no one recalls. Each is held in the library or reported by the research.</div>
+    <span class="vd">Empirical, strong</span>
+  </div>
+  <div class="ly thy">
+    <div class="t">Not settled: the “for us” standoff, the collective “us”, P4’s defence, whether tp = 0, and whether the carrier’s priority as a condition can do the work of the arche-fossil’s priority in time</div>
+    <div class="d">The correlationist can still read everything above as true for us. The argument shows that his circle has a physical circle inside it. It does not show that he must leave his circle. The parity argument narrows this: he may stay inside his circle, but he cannot claim that it comes first.</div>
+    <span class="vd">Open</span>
+  </div>
+</div>
+
+<div class="term">
+  <div class="k">In one sentence</div>
+  <p class="big">Grant the correlationist a moment of pure givenness and he still cannot know, beyond that moment, even that it was a thought, without a carrier that no moment gives; the evidence says the carrier is physical, so his circle of thought has a physical circle inside it.</p>
+</div>
+
+<!-- ======================= PART SIX ======================= -->
+<div class="pt" id="part6">
+  <div class="k">Part Six</div>
+  <h2>Placing the argument</h2>
+  <p>Who has said something like this before, which parts appear to be new, and what still has to be done before the argument is ready for print.</p>
+</div>
+
+<h2 id="s18"><span class="n">18</span>Precedents, and what appears new</h2>
+
+<div class="tw"><table>
+  <thead><tr><th>Source</th><th>What it anticipates</th><th>Held?</th></tr></thead>
+  <tbody>
+    <tr><td>Meillassoux 2008: <span class="pg">25</span></td><td>Bodies as a necessary condition of the transcendental’s taking place. The move behind P5 and A3, applied by Meillassoux to the emergence of life rather than to memory.</td><td class="yes">Held</td></tr>
+    <tr><td>Hägglund 2011, “Radical Atheist Materialism”, <i>The Speculative Turn</i>, 114–129</td><td>The closest precedent. Against Meillassoux, every moment “must be inscribed as a trace in order to be at all”; the material support of the trace conditions the synthesis of time. Not applied to self-knowledge.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Bensusan 2024, <i>Memory Assemblages: Spectral Realism and the Logic of Addition</i></td><td>The nearest recent work. Treats the correlationist circle as one memory assemblage among many, a coupling of what is stored with what is later retrieved, and builds a realism about the past on memory. Its spectral realism is a different route from the carrier argument.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Malabou 2016, <i>Before Tomorrow</i></td><td>Gives the transcendental an epigenetic, biological development and disputes Meillassoux’s reading of Kant and Heidegger. Asks whether the transcendental can resist its “biologization”.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Brassier 2007, <i>Nihil Unbound</i></td><td>Extinction as the future counterpart of ancestrality. The research reports his claim that transcendental time cannot be cut off from the bio-physical conditions that instantiate it; the wording has not been checked.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Johnston 2013, <i>Prolegomena to Any Future Materialism</i></td><td>A “transcendental materialism” in which subjectivity arises within nature, with a materialist critique of Meillassoux (discussed in Harman 2013).</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Merleau-Ponty 1945, <i>Phenomenology of Perception</i></td><td>The strongest phenomenological objection to P5: traces are present and cannot give the past (2002: 479–480). Yet he grants that no mental act lacks a bodily infrastructure (501) and calls the body “the medium of our communication with time” (210). The embodied form of Rival 2 (§15).</td><td class="yes">Held</td></tr>
+    <tr><td>Toadvine 2014, “The Elemental Past”, <i>Research in Phenomenology</i> 44: 262–279</td><td>Defends Merleau-Ponty against Meillassoux, yet describes the body as carrying “a past that has never been present” (275). The nearest phenomenological statement of A4 and of the carrier’s priority as a condition.</td><td class="yes">Held</td></tr>
+    <tr><td>Kant, Refutation of Idealism, B274–279</td><td>Determinate self-knowledge in time depends on outer experience.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Kant, <i>Critique of Pure Reason</i> A100–102</td><td>The synthesis of reproduction: without reproducing earlier representations, no whole representation could arise. Kant grants that the carrying is necessary and makes it transcendental, the strongest form of Rival 2.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Descartes, Fifth Meditation (AT VII 69–70); <i>Principles</i> I.10</td><td>A demonstration’s certainty does not outlast attention without a guarantor of memory, the memory reading of the Cartesian circle (Doney 1955). The cogito presupposes knowing what thought, existence and certainty are.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Derrida on the trace</td><td>No pure self-presence; the present is already marked by the trace of what has passed.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Russell’s five-minute hypothesis</td><td>Present apparent memories do not guarantee a past. “How can we know that the world was not created five minutes ago along with everything that makes us believe that it took place a long time before?” (Coliva &amp; Pritchard 2021: <span class="pg">14</span>); Russell 1921: 159 <span class="rep">reported</span>.</td><td class="part">Held in part</td></tr>
+    <tr><td>Strawson’s “pearls on a string”</td><td>Momentary subjects in succession (Strawson 2017: 37) <span class="rep">reported</span>; the Pearl view in Blackmore &amp; Troscianko 2024: <span class="pg">555</span>.</td><td class="part">Held in part</td></tr>
+    <tr><td>Hume, <i>Treatise</i> 1.4.6; Buddhist anattā</td><td>P2. Bundle theory as summarised in Blackmore &amp; Troscianko 2024: <span class="pg">538</span>.</td><td class="part">Held in part</td></tr>
+    <tr><td>Abhidhamma and Sautrāntika</td><td>Momentary cittas (P1, P2). Theravāda is a rival to P5; the Sautrāntika seed view comes closest to supporting it.</td><td><span class="rep">reported</span></td></tr>
+    <tr><td>Block’s overflow (2007)</td><td>Phenomenal consciousness can exceed what is accessed, the background to A5.</td><td><span class="rep">reported</span></td></tr>
+  </tbody>
+</table></div>
+
+<h3 class="br">What appears to be new</h3>
+<div class="chain">
+  <div class="lk"><div class="t">The maximal-concession tp</div><div class="d">Defining the moment by what it lacks, so that the argument holds whether or not it exists.</div></div>
+  <div class="lk"><div class="t">The given/known split as a definition</div><div class="d">P3 places all knowing outside the moment by stipulation, and the clinic shows the stipulation follows a real joint.</div></div>
+  <div class="lk"><div class="t">The carrier circle</div><div class="d">The correlationist circle mirrored, with the contradiction tied to the carrier rather than to the physical.</div></div>
+  <div class="lk"><div class="t">The internal arche-fossil, in its never-given form</div><div class="d">Traces of one’s own past that were never given, as the closest internal analogue of Meillassoux’s ancestral.</div></div>
+  <div class="lk"><div class="t">The P2 bridge</div><div class="d">With no enduring self, the correlationist’s “for us” already depends on the carrier.</div></div>
+</div>
+<p>The research reports found no published source that calls a memory trace an “internal arche-fossil” <span class="rep">reported</span>. A further search on 20 October found no published version of the argument in §11, that an extended “for us” commits the correlationist to real connections no eh presents. Bensusan (2024) is the nearest in framing. Hägglund is still the source to engage before any claim of originality, and a search cannot prove that something is absent.</p>
+
+<h2 id="s19"><span class="n">19</span>What remains to do</h2>
+
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Defend P4.</b><span>Show that the felt pastness of a recollection is not a givenness of the link between eh1 and eh2.</span></div><div class="v mid">Next</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Answer the collective “us”.</b><span>A community of knowers spans moments without any single enduring self, so the P2 bridge does not reach it.</span></div><div class="v">Open</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Engage Muller 2020.</b><span>His diagnosis of an ambiguity in “being” may apply to the internal arche-fossil as well.</span></div><div class="v">Open</div></div>
+<div class="gstrip"><div class="n">4</div><div class="t"><b>Decide on the older argument that the ehs themselves are physical.</b><span>It would need a causal-closure premise and is not required by A1–A5.</span></div><div class="v mid">Optional</div></div>
+<div class="gstrip"><div class="n">5</div><div class="t"><b>Check every item marked reported.</b><span>Hägglund, Kant (A100–102, B274–279), Burge, Zahavi, Muller, Sanders et al. 2017, the hypothermic-arrest evidence, the Buddhist sources, Descartes (Fifth Meditation, <i>Principles</i> I.10), Doney 1955, and the sources added on 20 October (Dainton, Bensusan, Malabou, Brassier, Johnston, Rutten, Zielke). Check Meillassoux 2008: 31, where he states the correlationist’s objection in its cogito form, against the held text.</span></div><div class="v ok">To check</div></div>
+<div class="gstrip"><div class="n">6</div><div class="t"><b>Test priority as condition.</b><span>The arche-fossil works because it comes before all givenness in time; the carrier comes before every extended givenness as its condition. Show whether the second can do the work of the first, and answer Rutten’s reply that a transcendental subject need not be instantiated.</span></div><div class="v mid">Next</div></div>
+
+<!-- ======================= BACK MATTER ======================= -->
+<h2 id="s20"><span class="n">20</span>Where each premise is rooted</h2>
+<p class="lede">The strongest support in the library for each step, and the strongest pressure against it. Pages are printed pages.</p>
+
+<div class="tw"><table class="debt">
+  <thead><tr><th>Step</th><th>Support in the library</th><th>Pressure</th></tr></thead>
+  <tbody>
+    <tr><td>P1</td><td>Herzog, Schurger &amp; Doerig 2026: <span class="pg">48</span>; Blackmore &amp; Troscianko 2024: <span class="pg">555</span>, <span class="pg">581</span></td><td>Herzog et al. 2026: <span class="pg">48</span> and Libet (Blackmore &amp; Troscianko 2024: <span class="pg">271</span>): tp is probably empty</td></tr>
+    <tr><td>P2</td><td>Blackmore &amp; Troscianko 2024: <span class="pg">179</span>, <span class="pg">535</span>, <span class="pg">538</span>, <span class="pg">547</span></td><td>The minimal self (Zahavi) <span class="rep">reported</span></td></tr>
+    <tr><td>P3</td><td>Gallistel &amp; King 2009: <span class="pg">46</span>; Murphy 2002: <span class="pg">1</span>; Kemmerer 2026: <span class="pg">111</span></td><td>Lau 2022 <span class="rep">reported</span></td></tr>
+    <tr><td>P4</td><td>Rudy 2014: <span class="pg">1</span>, <span class="pg">2</span>, <span class="pg">155</span>, <span class="pg">304</span>, <span class="pg">305</span>; Farah 2004: <span class="pg">110–111</span>; Blackmore &amp; Troscianko 2024: <span class="pg">175</span></td><td>Felt pastness in recollection (§19)</td></tr>
+    <tr><td>P5</td><td>Gallistel &amp; King 2009: <span class="pg">1</span>, <span class="pg">x</span>; Rudy 2014: <span class="pg">234</span>, <span class="pg">269</span>, <span class="pg">290–291</span>, <span class="pg">311</span>, <span class="pg">323</span>; Kemmerer 2026: <span class="pg">111–112</span>; Rogers &amp; McClelland 2004: <span class="pg">9</span>, <span class="pg">109</span>, <span class="pg">379</span>; Mesulam et al. 2021: <span class="pg">39</span>, <span class="pg">42</span>; Gainotti 2007: <span class="pg">39</span></td><td>Gallistel &amp; King 2009: <span class="pg">xvi</span> (not synaptic); Rudy 2014: <span class="pg">3</span> (“belief”); Lipton et al. 2001: <span class="pg">1233</span> (a trend in six cases only); Merleau-Ponty 2002: <span class="pg">479–480</span> (a trace cannot give the past)</td></tr>
+    <tr><td>A1</td><td>Rudy 2014: <span class="pg">290–291</span>; Blackmore &amp; Troscianko 2024: <span class="pg">179–180</span>; Farah 2004: <span class="pg">4</span>; Gallistel &amp; King 2009: <span class="pg">114</span></td><td>None specific</td></tr>
+    <tr><td>A2</td><td>None: the argument is philosophical</td><td>Burge’s preservationism <span class="rep">reported</span>, absorbed</td></tr>
+    <tr><td>A3</td><td>Blackmore &amp; Troscianko 2024: <span class="pg">179</span>; Rudy 2014: <span class="pg">272</span>; Herzog et al. 2026: <span class="pg">49</span>; Birch 2024: <span class="pg">179</span></td><td>The “for us” standoff, narrowed by the parity argument; open on priority as condition</td></tr>
+    <tr><td>A4</td><td>Herzog et al. 2026: <span class="pg">23</span>, <span class="pg">48</span>; Blackmore &amp; Troscianko 2024: <span class="pg">178–179</span>, <span class="pg">183</span>, <span class="pg">227</span>, <span class="pg">246</span>, <span class="pg">271</span>; Farah 2004: <span class="pg">110–111</span>; Rudy 2014: <span class="pg">291</span>; Toadvine 2014: <span class="pg">274–276</span></td><td>Meillassoux 2008: <span class="pg">20–21</span> (un-witnessed is not ancestral)</td></tr>
+    <tr><td>A5</td><td>Blackmore &amp; Troscianko 2024: <span class="pg">228</span>; Rudy 2014: <span class="pg">158–160</span>; Herzog et al. 2026: <span class="pg">19</span> n. 1, <span class="pg">49</span>; Birch 2024: <span class="pg">175–176</span></td><td>Covert consciousness supports A5 only by analogy</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="s21"><span class="n">21</span>Further reading</h2>
+<p class="lede">The page this argument grew out of, the books in the library that this page cites, and the books to read next.</p>
+
+<h3 class="br">On this thread</h3>
+<div class="reads">
+  <a class="rc" href="inside-the-correlationist-circle.html"><span class="rk">Dialogue</span><span class="rt">Inside the Correlationist Circle</span><span class="rd">The rounds of argument that led to this page, with the glossary and the B0/BEA distinction.</span></a>
+</div>
+
+<h3 class="br">In the library</h3>
+<div class="reads">
+  <div class="rc bk"><span class="rk">Memory</span><span class="rt">Rudy (2014)</span><span class="rd"><i>The Neurobiology of Learning and Memory</i>, 2nd edn. P4, P5, A1, A5.</span></div>
+  <div class="rc bk"><span class="rk">Memory</span><span class="rt">Gallistel &amp; King (2009)</span><span class="rd"><i>Memory and the Computational Brain</i>. The carrier, named. P3, P5.</span></div>
+  <div class="rc bk"><span class="rk">Consciousness</span><span class="rt">Blackmore &amp; Troscianko (2024)</span><span class="rd"><i>Consciousness: An Introduction</i>, 4th edn. P1, P2, A1, A3, A4, A5.</span></div>
+  <div class="rc bk"><span class="rk">Consciousness</span><span class="rt">Herzog, Schurger &amp; Doerig (2026)</span><span class="rd"><i>Scientific Theories of Consciousness</i>. Discrete moments, postdiction. P1, A3, A4.</span></div>
+  <div class="rc bk"><span class="rk">Consciousness</span><span class="rt">Birch (2024)</span><span class="rd"><i>The Edge of Sentience</i>. Covert consciousness. A3, A5.</span></div>
+  <div class="rc bk"><span class="rk">Perception</span><span class="rt">Farah (2004)</span><span class="rd"><i>Visual Agnosia</i>, 2nd edn. The given without the known. P4, A1, A4.</span></div>
+  <div class="rc bk"><span class="rk">Concepts</span><span class="rt">Kemmerer (2026)</span><span class="rd"><i>The Neuroscience of Word Meaning</i>. Semantic dementia. P3, P5.</span></div>
+  <div class="rc bk"><span class="rk">Concepts</span><span class="rt">Rogers &amp; McClelland (2004)</span><span class="rd"><i>Semantic Cognition</i>. The concept carrier and the copy test. P5.</span></div>
+  <div class="rc bk"><span class="rk">Concepts</span><span class="rt">Murphy (2002)</span><span class="rd"><i>The Big Book of Concepts</i>. Concepts tie past to present. P3.</span></div>
+  <div class="rc bk"><span class="rk">Disease</span><span class="rt">Ghetti et al. (2021)</span><span class="rd"><i>Frontotemporal Dementias</i>, with the Mesulam et al. chapter. P5.</span></div>
+  <div class="rc bk"><span class="rk">Concepts</span><span class="rt">Hart &amp; Kraut (2007)</span><span class="rd"><i>Neural Basis of Semantic Memory</i>, with the Gainotti chapter. P5.</span></div>
+  <div class="rc bk"><span class="rk">Philosophy</span><span class="rt">Meillassoux (2008)</span><span class="rd"><i>After Finitude</i>, trans. Brassier. The opponent’s terms; A3, A4.</span></div>
+  <div class="rc bk"><span class="rk">Philosophy</span><span class="rt">Merleau-Ponty (1945)</span><span class="rd"><i>Phenomenology of Perception</i>, trans. Smith. The trace objection; the body as the medium of time. §15, §16.</span></div>
+  <div class="rc bk"><span class="rk">Philosophy</span><span class="rt">Toadvine (2014)</span><span class="rd">“The Elemental Past”. A past never present, carried by the body. A3, A4, §16.</span></div>
+</div>
+
+<h3 class="br">To read next</h3>
+<div class="reads">
+  <div class="rc nx"><span class="rk">Memory</span><span class="rt">Corkin (2013)</span><span class="rd"><i>Permanent Present Tense</i>. The whole H.M. case, the clearest clinical form of A1.</span></div>
+  <div class="rc nx"><span class="rk">Meaning</span><span class="rt">Jackendoff (2012)</span><span class="rd"><i>A User’s Guide to Thought and Meaning</i>. Meaning itself is unconscious; support for P3 and P4.</span></div>
+  <div class="rc nx"><span class="rk">Awareness</span><span class="rt">Goodale &amp; Milner (2004)</span><span class="rd"><i>Sight Unseen</i>. Vision that guides action without awareness; A4.</span></div>
+  <div class="rc nx"><span class="rk">Concepts</span><span class="rt">Patterson &amp; Lambon Ralph (2016)</span><span class="rd">“The hub-and-spoke hypothesis of semantic memory”, in Hickok &amp; Small (eds.), <i>Neurobiology of Language</i>; P5.</span></div>
+  <div class="rc nx"><span class="rk">Philosophy</span><span class="rt">Bayne &amp; Montague (2012)</span><span class="rd"><i>Cognitive Phenomenology</i>. Whether thinking has its own felt character; the test of P3.</span></div>
+  <div class="rc nx"><span class="rk">Philosophy</span><span class="rt">Hägglund (2011)</span><span class="rd">“Radical Atheist Materialism”, in <i>The Speculative Turn</i>, 114–129. The closest precedent.</span></div>
+</div>
+
+<div class="foot" id="sources">
+  <h4>Sources held in the library</h4>
+  <ul>
+    <li>Birch, J. 2024. <i>The Edge of Sentience: Risk and Precaution in Humans, Other Animals, and AI</i>. Oxford: Oxford University Press.</li>
+    <li>Blackmore, S. and Troscianko, E. T. 2024. <i>Consciousness: An Introduction</i>, 4th edn. Abingdon: Routledge.</li>
+    <li>Coliva, A. and Pritchard, D. 2021. <i>Skepticism</i>. New Problems of Philosophy. London: Routledge.</li>
+    <li>Farah, M. J. 2004. <i>Visual Agnosia</i>, 2nd edn. Cambridge, MA: MIT Press.</li>
+    <li>Gainotti, G. 2007. “The anatomical locus of lesion in category-specific semantic disorders and the format of the underlying conceptual representations.” In Hart and Kraut (eds.) 2007.</li>
+    <li>Gallistel, C. R. and King, A. P. 2009. <i>Memory and the Computational Brain: Why Cognitive Science Will Transform Neuroscience</i>. Malden, MA: Wiley-Blackwell.</li>
+    <li>Ghetti, B., Buratti, E., Boeve, B. and Rademakers, R. (eds.) 2021. <i>Frontotemporal Dementias: Emerging Milestones of the 21st Century</i>. Advances in Experimental Medicine and Biology 1281. Cham: Springer.</li>
+    <li>Hart, J. and Kraut, M. A. (eds.) 2007. <i>Neural Basis of Semantic Memory</i>. Cambridge: Cambridge University Press.</li>
+    <li>Herzog, M. H., Schurger, A. and Doerig, A. 2026. <i>Scientific Theories of Consciousness</i>. Cambridge Fundamentals of Neuroscience in Psychology. Cambridge: Cambridge University Press.</li>
+    <li>Kemmerer, D. 2026. <i>The Neuroscience of Word Meaning</i>. Cambridge Fundamentals of Neuroscience in Psychology. Cambridge: Cambridge University Press.</li>
+    <li>Lipton, A. M. et al. 2001. “Contribution of Asymmetric Synapse Loss to Lateralizing Clinical Deficits in Frontotemporal Dementias.” <i>Archives of Neurology</i> 58: 1233–39.</li>
+    <li>Meillassoux, Q. 2008. <i>After Finitude: An Essay on the Necessity of Contingency</i>, trans. R. Brassier. London: Continuum. Pages located by position in the held text, which has no page numbers.</li>
+    <li>Merleau-Ponty, M. 2002 [1945]. <i>Phenomenology of Perception</i>, trans. C. Smith. London: Routledge Classics.</li>
+    <li>Mesulam, M.-M. et al. 2021. “Nosology of Primary Progressive Aphasia and the Neuropathology of Language.” In Ghetti et al. (eds.) 2021: 33–49.</li>
+    <li>Murphy, G. L. 2002. <i>The Big Book of Concepts</i>. Cambridge, MA: MIT Press.</li>
+    <li>Rogers, T. T. and McClelland, J. L. 2004. <i>Semantic Cognition: A Parallel Distributed Processing Approach</i>. Cambridge, MA: MIT Press.</li>
+    <li>Rudy, J. W. 2014. <i>The Neurobiology of Learning and Memory</i>, 2nd edn. Sunderland, MA: Sinauer.</li>
+    <li>Toadvine, T. 2014. “The Elemental Past.” <i>Research in Phenomenology</i> 44: 262–79.</li>
+  </ul>
+  <h4 style="margin-top:22px">Reported, not held</h4>
+  <ul>
+    <li><span class="rep">reported</span> From the research reports or general knowledge: Bensusan 2024, <i>Memory Assemblages</i>; Bergson, <i>Matter and Memory</i>; Block 2007; Brassier 2007, <i>Nihil Unbound</i>; Burge 1993, 2003; Dainton 2000; Derrida on the trace; Descartes, Fifth Meditation and <i>Principles</i> I.10; Doney 1955; Foucault, <i>The Order of Things</i>; Hägglund 2011; Hume, <i>Treatise</i> 1.4.6; Husserl on retention; James 1898, <i>Human Immortality</i>; Johansson et al. 2005; Johnston 2013, <i>Prolegomena to Any Future Materialism</i>; Kant, <i>Critique of Pure Reason</i> A100–102 and B274–279; Lau 2022; Malabou 2016, <i>Before Tomorrow</i>; Meillassoux 2008: 31, as cited in the October discussion and not yet checked against the held text; Merleau-Ponty, <i>The Visible and the Invisible</i>; Morris 2025; Muller 2020; Ramirez et al. 2013; Russell 1921; Rutten, “In Defense of Correlationism”; Ryan et al. 2015; Sanders et al. 2017; Sartre 1943; Strawson 1997, 2017; Thorpe et al. 1996; Zahavi 2016; Zielke 2022; the Abhidhamma and Sautrāntika sources; the evidence on deep hypothermic circulatory arrest and transient global amnesia.</li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>The momentary horizon, tp and its maximal-concession definition, the no-observer claim, the internal arche-fossil, the inverted circle and the term “correlationist moment” are Charith’s. The given/known split, the carrier circle as stated in §11, the P2 bridge, the answers and the organisation of the page were worked out with Claude in the conversation. Every quotation is the cited author’s own. Page numbers are the printed pages of the editions held in the library, except for <i>After Finitude</i>, as noted above. The October revision (the tightened tp, the split of P5, and the containment step and parity argument in §11) was worked out with Claude in reply to Charith’s cogito-type concern. The 20 October additions (the response to Charith’s red-ball argument in §09 and the two blocks after A3’s standoff) were worked out with Claude, drawing on an independent assessment of the argument by another assistant.</p>
+</div>
+
+</div>
+
+
+<script>
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&]notes=on(&|$)/.test(q)) localStorage.setItem('lyceum-notes', 'on');
+    if (/[?&]notes=off(&|$)/.test(q)) localStorage.removeItem('lyceum-notes');
+    if (localStorage.getItem('lyceum-notes') !== 'on') return;
+  } catch (e) { return; }
+  var c = document.createElement('script');
+  c.type = 'application/json'; c.className = 'js-hypothesis-config';
+  c.textContent = JSON.stringify({ openSidebar: false, showHighlights: 'always' });
+  document.head.appendChild(c);
+  var s = document.createElement('script');
+  s.src = 'https://hypothes.is/embed.js'; s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
+</body></html>

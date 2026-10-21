@@ -38,7 +38,8 @@ const ORDER = [
   'Anatomy of an Abstract Theory',
   'The Vat Tower',
   'after-finitude-complete-study-guide',   // companion reading: the guide, then
-  'Inside the Correlationist Circle',      // the dialogue that argues with it
+  'Inside the Correlationist Circle',      // the dialogue that argues with it,
+  'The Correlationist Moment',             // and the argument the dialogue led to
 ];
 
 /* ------------------------------------------------------------------ *
@@ -55,6 +56,7 @@ const ALLOW = [
  * name fits no family above. Listed one by one, so this stays an allowlist. */
 const EXTRA_FILES = [
   join(SOURCE, 'after-finitude-complete-study-guide.html'),
+  join(SOURCE, 'The Correlationist Moment.html'),
 ];
 
 /* Conversations delivered as a zip — an index.html beside an images/ folder —
@@ -291,7 +293,7 @@ const SCAN_DIRS = ['.'];
 const PAIR_PDF = true;
 
 /* The companion reading on Meillassoux, kept apart from the series proper. */
-const COMPANION = /study-guide|^Inside the Correlationist Circle/i;
+const COMPANION = /study-guide|^Inside the Correlationist Circle|^The Correlationist Moment/i;
 
 /* The series in the order it was worked: where the question came from, the
  * architecture of a posit, and what prediction is and is not good for. */
@@ -310,7 +312,9 @@ const GROUPS = [
 ];
 
 const DIALOGUE = /^Inside the Correlationist Circle/i;
-const TAG = n => /study-guide/i.test(n) ? 'STUDY GUIDE' : DIALOGUE.test(n) ? 'DIALOGUE' : 'CONVERSATION';
+const ARGUMENT = /^The Correlationist Moment/i;   // its own masthead: "The Argument"
+const TAG = n => /study-guide/i.test(n) ? 'STUDY GUIDE' : DIALOGUE.test(n) ? 'DIALOGUE'
+               : ARGUMENT.test(n) ? 'ARGUMENT' : 'CONVERSATION';
 
 /* ------------------------------------------------------------------ */
 
@@ -649,10 +653,12 @@ function render(items) {
   const total = items.length;
   const guides = items.filter(it => it.tag === 'STUDY GUIDE').length;
   const dialogues = items.filter(it => it.tag === 'DIALOGUE').length;
-  const convs = total - guides - dialogues;
+  const args = items.filter(it => it.tag === 'ARGUMENT').length;
+  const convs = total - guides - dialogues - args;
   const tally = `${convs} conversation${convs === 1 ? '' : 's'}`
     + (guides ? ` &middot; ${guides} study guide${guides === 1 ? '' : 's'}` : '')
-    + (dialogues ? ` &middot; ${dialogues} dialogue${dialogues === 1 ? '' : 's'}` : '');
+    + (dialogues ? ` &middot; ${dialogues} dialogue${dialogues === 1 ? '' : 's'}` : '')
+    + (args ? ` &middot; ${args} argument${args === 1 ? '' : 's'}` : '');
   const credits = items.map(it => artFor(it.slug)).filter(Boolean);
 
   const card = (it, i, g) => `
@@ -733,7 +739,7 @@ ${s.groups.map(groupHtml).join('\n\n')}
 <div class="intro">
   <p>These are conversations, not finished essays. Each page gives the questions as they were asked and the answers as they were given, with the research reports they produced, the sources they lean on, and a map of the argument.</p>
   <p>They run as one line of inquiry: whether the unseen posits of a theory are earned by what it predicts, whether physics and the humanities build them the same way, and what is left holding a pattern when prediction turns out to settle nothing.</p>
-  ${guides ? `<p>Quentin Meillassoux is cited throughout, so a chapter-by-chapter study guide to his <i>After Finitude</i> follows the conversations${dialogues ? ', with a dialogue that tests his argument from inside the correlationist circle' : ''}.</p>` : ''}
+  ${guides ? `<p>Quentin Meillassoux is cited throughout, so a chapter-by-chapter study guide to his <i>After Finitude</i> follows the conversations${dialogues ? `, with a dialogue that tests his argument from inside the correlationist circle${args ? ' and the argument it led to' : ''}` : ''}.</p>` : ''}
 </div>
 </div>
 

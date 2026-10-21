@@ -500,41 +500,23 @@ const SCENES = [
  * scroll they drift at different rates, the near one furthest, which is what the
  * eye reads as depth. Motion follows the scroll position only: no rocking, no
  * turning, no pointer. Skipped under prefers-reduced-motion. */
-const SCENE_JS = `<script>
-(() => {
-  const scenes = [...document.querySelectorAll('.scene')];
-  if (!scenes.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  // total drift and size for each layer, near to far. Drift is measured against
-  // progress through the whole catalogue, not raw pixels, so no layer ever slides
-  // out of frame however long the page is.
-  /* One layer here. Cajal's plate is fine line work: cut into masked layers, the
-   * offset copies of the same fibres would read as a doubled image rather than
-   * as depth. A single layer drifting behind the cards keeps the parallax
-   * without any duplication. */
-  const DEPTH = { back: [90, 1] };
-  let queued = false;
-  function frame() {
-    queued = false;
-    const vh = innerHeight;
-    for (const s of scenes) {
-      const r = s.getBoundingClientRect();
-      if (r.bottom < -vh || r.top > 2 * vh) continue;
-      const t = clamp(-r.top / Math.max(1, r.height - vh), 0, 1);
-      for (const layer of s.querySelectorAll('.layer')) {
-        const d = DEPTH[layer.dataset.depth];
-        if (d) layer.style.transform = 'translate3d(0,' + (-t * d[0]).toFixed(1) + 'px,0) scale(' + d[1] + ')';
-      }
-      const veil = s.querySelector('.scene-veil');
-      if (veil) veil.style.opacity = (0.95 - clamp(1 - r.top / vh, 0, 1) * 0.33).toFixed(3);
-    }
-  }
-  function request() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-  addEventListener('scroll', request, { passive: true });
-  addEventListener('resize', request);
-  request();
-})();
-</script>`;
+/* Depth by parallax, as a scroll-driven animation. The browser ties the layers'
+ * drift to the scroll position itself and moves them in step with the scroll,
+ * on the same thread that scrolls the page. A script moving them on scroll events
+ * always ran a frame behind, and the lag showed as a shudder. Where scroll-driven
+ * animations are unsupported, or the reader asks for reduced motion, the
+ * painting simply stays still. */
+const SCENE_CSS = `
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+.scene{view-timeline-name:--scene}
+.scene-art .layer{animation:linear both;animation-timeline:--scene;animation-range:contain}
+.scene-art .layer[data-depth="back"]{animation-name:depth-back}
+@keyframes depth-back{from{translate:0 0}to{translate:0 -90px}}
+.scene-veil{animation:veil linear both;animation-timeline:--scene;animation-range:entry}
+@keyframes veil{from{opacity:.95}to{opacity:.62}}
+}}
+`;
 
 /* The index is styled as a classical publisher's catalogue: a painting as the
  * hero, a Greek-key band, parchment, copper serif heads and bookplate cards.
@@ -579,8 +561,7 @@ a:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
  * the machine stay clear above the title */
 .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;
 min-height:clamp(560px,86vh,800px);background:var(--umber);color:#f7ecda}
-.hero-img{position:absolute;inset:0;z-index:-2;background:#3b2717 url("assets/hero-1280.jpg") 50% 18%/cover no-repeat;
-transform-origin:50% 42%;animation:drift 20s cubic-bezier(.2,.6,.2,1) both}
+.hero-img{position:absolute;inset:0;z-index:-2;background:#3b2717 url("assets/hero-1280.jpg") 50% 18%/cover no-repeat;}
 @media (min-width:900px){.hero-img{background-image:url("assets/hero-1920.jpg")}}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
 linear-gradient(180deg,rgba(24,13,5,.62) 0%,rgba(24,13,5,.06) 22%,rgba(24,13,5,.12) 36%,rgba(20,11,4,.8) 60%,rgba(18,10,4,.97) 100%),
@@ -589,7 +570,6 @@ linear-gradient(0deg,rgba(221,153,51,.1),rgba(221,153,51,.1))}
 .hero-in{position:relative;width:100%;max-width:1100px;margin:0 auto;padding:0 32px 68px;text-align:center}
 /* the site's name is the largest thing on the page; it is twice as long as the
  * other sites' names, so it is set smaller than theirs to stay on one line */
-.hero-title{animation:rise 1s .12s cubic-bezier(.2,.7,.2,1) both}
 .hero h1{margin:0;font:700 clamp(3rem,9.4vw,7.5rem)/.92 var(--serif);letter-spacing:-.005em;
 color:#fbf2e3;text-shadow:0 4px 44px rgba(0,0,0,.6);white-space:nowrap}
 .hero h1 .q{font-weight:400;color:#e8b27a}
@@ -642,11 +622,9 @@ will-change:transform}
 .scene-veil{position:absolute;inset:0;background:var(--veil);opacity:.72;will-change:opacity}
 .scene > .wrap{position:relative;z-index:1;padding-top:8px;padding-bottom:110px}
 .scene .group,.scene .gblurb{text-shadow:0 0 18px var(--bg),0 0 4px var(--bg)}
-.scene .card{-webkit-backdrop-filter:blur(6px) saturate(1.05);backdrop-filter:blur(6px) saturate(1.05)}
 .card{--acc:var(--cu);position:relative;display:flex;flex-direction:column;min-width:0;
 padding:22px 22px 16px;background:var(--panel);border:1px solid var(--rule);border-radius:2px;box-shadow:var(--shadow);
-transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s;
-animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 55ms + 350ms)}
+transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s;}
 .card::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule-2);pointer-events:none;transition:border-color .25s;z-index:1}
 /* the artwork sits flush inside the card's inner rule (card padding 22 - inset 5) */
 .art{margin:-17px -17px 15px;overflow:hidden;border-bottom:1px solid var(--rule);background:#2a1c10}
@@ -684,9 +662,6 @@ transition:background-color .2s,color .2s}
 .site-foot details li{margin:0 0 5px;break-inside:avoid}
 @media (max-width:640px){.site-foot details ul{columns:1}}
 
-/* translate, not transform, so the finished animation does not pin the hover lift */
-@keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:none}}
-@keyframes drift{from{transform:scale(1.09)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 @media (max-width:820px){
@@ -737,14 +712,16 @@ function render(items) {
 <div class="grid">${g.items.map((it, i) => card(it, i, g)).join('')}
 </div>`;
 
-  // each painting backs the live groups it lists; unlisted groups join the last scene
-  const scenes = SCENES
+  // each painting backs the live groups it lists; unlisted groups join the last
+  // scene — before empty scenes are dropped, since a conversation's own group
+  // (named after it) is never listed and would otherwise lose its painting
+  const all = SCENES
     .filter(s => existsSync(join(ASSETS, 'scene', s.img + '.jpg')))
-    .map(s => ({ ...s, groups: live.filter(g => s.groups.includes(g.key)) }))
-    .filter(s => s.groups.length);
-  const placed = new Set(scenes.flatMap(s => s.groups.map(g => g.key)));
+    .map(s => ({ ...s, groups: live.filter(g => s.groups.includes(g.key)) }));
+  const placed = new Set(all.flatMap(s => s.groups.map(g => g.key)));
   const rest = live.filter(g => !placed.has(g.key));
-  if (rest.length && scenes.length) scenes[scenes.length - 1].groups.push(...rest);
+  if (rest.length && all.length) all[all.length - 1].groups.push(...rest);
+  const scenes = all.filter(s => s.groups.length);
 
   const sceneHtml = scenes.length
     ? scenes.map(s => `<section class="scene">
@@ -768,7 +745,7 @@ ${s.groups.map(groupHtml).join('\n\n')}
 <meta name="theme-color" content="#1f130a">
 <link rel="preload" as="image" href="assets/hero-1920.jpg" media="(min-width: 900px)">
 <link rel="preload" as="image" href="assets/hero-1280.jpg" media="(max-width: 899px)">
-<style>${CSS}</style>
+<style>${CSS}${scenes.length ? SCENE_CSS : ''}</style>
 </head>
 <body>
 
@@ -818,7 +795,6 @@ ${sceneHtml}
   </details>` : ''}
 </div></footer>
 
-${scenes.length ? SCENE_JS : ''}
 </body>
 </html>
 `;

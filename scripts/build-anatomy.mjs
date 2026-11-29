@@ -39,7 +39,8 @@ const ORDER = [
   'The Vat Tower',
   'after-finitude-complete-study-guide',   // companion reading: the guide, then
   'Inside the Correlationist Circle',      // the dialogue that argues with it,
-  'The Correlationist Moment',             // and the argument the dialogue led to
+  'The Correlationist Moment',             // and the argument the dialogue led to,
+  'The Hard Problem from Inside the Horizon', // then Chalmers read against that argument
 ];
 
 /* ------------------------------------------------------------------ *
@@ -57,6 +58,7 @@ const ALLOW = [
 const EXTRA_FILES = [
   join(SOURCE, 'after-finitude-complete-study-guide.html'),
   join(SOURCE, 'The Correlationist Moment.html'),
+  join(SOURCE, 'The Hard Problem from Inside the Horizon.html'),
 ];
 
 /* Conversations delivered as a zip — an index.html beside an images/ folder —
@@ -293,7 +295,7 @@ const SCAN_DIRS = ['.'];
 const PAIR_PDF = true;
 
 /* The companion reading on Meillassoux, kept apart from the series proper. */
-const COMPANION = /study-guide|^Inside the Correlationist Circle|^The Correlationist Moment/i;
+const COMPANION = /study-guide|^Inside the Correlationist Circle|^The Correlationist Moment|^The Hard Problem from Inside the Horizon/i;
 
 /* The series in the order it was worked: where the question came from, the
  * architecture of a posit, and what prediction is and is not good for. */

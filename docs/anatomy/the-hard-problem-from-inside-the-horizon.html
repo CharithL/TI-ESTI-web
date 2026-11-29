@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hard Problem from Inside the Horizon</title>
+<meta name="description" content="Charith’s questions on David Chalmers’s hard problem, read against the epistemological horizon of The Correlationist Moment.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c;
+      --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26;
+      --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524;
+      --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21;
+      --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c;
+      --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26;
+      --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524;
+      --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21;
+      --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title .eyebrow{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br);margin-bottom:20px}
+  .title h1{font-size:2.8rem;line-height:1.1;margin:0 0 13px;font-weight:600;letter-spacing:-.03em}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0}
+
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:26px;font:14.8px/1.85 var(--sans)}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+
+  .pt{margin:96px 0 10px;padding:34px 36px;border-radius:16px;background:var(--panel);
+    border:1px solid var(--rule);border-top:6px solid var(--pl);scroll-margin-top:16px}
+  .pt .k{font:700 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--pl);margin-bottom:16px}
+  .pt h2{font-size:2rem;line-height:1.14;margin:0 0 12px;font-weight:600;letter-spacing:-.028em;border:none;padding:0}
+  .pt p{margin:0 0 11px;font-size:16.2px;color:var(--ink-2);line-height:1.6}
+  .pt p:last-child{margin:0}
+  .pt .q{margin:14px 0 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+    font:400 15.4px/1.58 var(--sans);color:var(--ink-2)}
+
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.vl{color:var(--vl)} h3.kh{color:var(--kh)}
+  h3.wf{color:var(--wf)} h3.bs{color:var(--bs)} h3.fi{color:var(--fi)} h3.ir{color:var(--ir)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  .gk{font-style:italic;color:var(--br)}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--rule);border-radius:10px}
+  .card.br{border-left-color:var(--br)} .card.vl{border-left-color:var(--vl)} .card.kh{border-left-color:var(--kh)}
+  .card.wf{border-left-color:var(--wf)} .card.bs{border-left-color:var(--bs)} .card.fi{border-left-color:var(--fi)}
+  .card.ir{border-left-color:var(--ir)}
+  .card.key{border:2px solid var(--pl);border-left-width:5px;border-left-color:var(--pl);background:var(--pl-bg)}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+  .card.br .tag{color:var(--br)} .card.vl .tag{color:var(--vl)} .card.kh .tag{color:var(--kh)}
+  .card.wf .tag{color:var(--wf)} .card.bs .tag{color:var(--bs)} .card.fi .tag{color:var(--fi)}
+  .card.ir .tag{color:var(--ir)}
+  .card.key .tag{color:var(--pl)}
+  .card .h{font:600 16.6px/1.34 var(--sans);letter-spacing:-.013em;margin-bottom:7px}
+  .card p{font-size:15.7px;margin:0 0 10px;color:var(--ink-2)}
+  .card p:last-child{margin:0}
+
+  .tx{margin:10px 0;padding:12px 16px;background:var(--bs-bg);border-left:3px solid var(--bs);border-radius:0 7px 7px 0}
+  .tx .tn{display:inline-block;font:700 10.5px/1 var(--mono);background:var(--bs);color:#fff;
+    padding:3px 6px;border-radius:3px;margin-bottom:7px;letter-spacing:.04em}
+  .tx .q{font-size:15.2px;line-height:1.56;margin:0 0 7px;font-style:italic}
+  .tx .src{font:400 12.2px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{font:400 14.3px/1.56 var(--sans);color:var(--ink-2);margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.07)}
+  @media (prefers-color-scheme: dark){ .tx .why{border-top-color:rgba(255,255,255,.09)} }
+
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:#fff;padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+
+  blockquote{margin:11px 0;padding:12px 17px;border-radius:0 8px 8px 0;font-size:15.3px;line-height:1.58;font-style:italic}
+  blockquote.br{background:var(--br-bg);border-left:3px solid var(--br)}
+  blockquote.vl{background:var(--vl-bg);border-left:3px solid var(--vl)}
+  blockquote.kh{background:var(--kh-bg);border-left:3px solid var(--kh)}
+  blockquote.wf{background:var(--wf-bg);border-left:3px solid var(--wf)}
+  blockquote.bs{background:var(--bs-bg);border-left:3px solid var(--bs)}
+  blockquote.fi{background:var(--fi-bg);border-left:3px solid var(--fi)}
+  blockquote.ir{background:var(--ir-bg);border-left:3px solid var(--ir)}
+  blockquote cite{display:block;margin-top:8px;font:400 12.2px/1.45 var(--sans);color:var(--ink-3);font-style:normal}
+
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  @media(max-width:700px){
+    table{font-size:12.7px;table-layout:fixed}
+    th,td{padding-right:8px;overflow-wrap:anywhere}
+    .pg{white-space:normal}
+  }
+  .yes{color:var(--fi);font-weight:700} .no{color:var(--neg);font-weight:700} .part{color:var(--pl);font-weight:700}
+
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:#fff;border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .d{font:400 15.2px/1.6 var(--sans);color:var(--ink-2)}
+  .lk.gold{border:2px solid var(--pl);background:var(--pl-bg)} .lk.gold::before{background:var(--pl)}
+
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.warn{background:var(--neg-bg);border-color:transparent} .box.warn h4{color:var(--neg)}
+
+  .bleed{width:min(1180px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}
+
+  .prob{border:2.5px solid var(--ink-2);border-radius:6px;padding:20px 24px;background:var(--panel)}
+  .prob .k{font:700 10.6px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin-bottom:14px}
+  .prob .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:700px){.prob .two{grid-template-columns:1fr}}
+  .prob .p{padding:13px 16px;background:var(--rule-2);border-radius:8px}
+  .prob .p .h{font:600 14.8px/1.3 var(--sans);margin-bottom:6px}
+  .prob .p .d{font:400 13.9px/1.52 var(--sans);color:var(--ink-2)}
+  .prob .tie{margin-top:14px;text-align:center;font:400 13.9px/1.5 var(--sans);color:var(--ink-2)}
+
+  .dn{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+  .dn .ln{width:3px;height:20px;background:var(--ink-3);opacity:.55}
+  .dn .hd{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--ink-3);opacity:.6}
+  .dn .lb{font:600 10.6px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:6px 0}
+
+  .corr,.fix{margin:22px 0;padding:19px 24px;border-radius:12px;background:var(--neg-bg)}
+  .corr h4,.fix h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--neg)}
+  .corr ol{margin:0;padding-left:20px;font-size:15.3px;color:var(--ink-2)}
+  .corr li{margin-bottom:10px} .corr li:last-child{margin-bottom:0}
+  .fix p{margin:0 0 9px;font-size:15.3px;color:var(--ink-2)} .fix p:last-child{margin:0}
+  .strike{text-decoration:line-through;text-decoration-color:var(--neg);text-decoration-thickness:2px;opacity:.68}
+
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  @media(max-width:760px){.lanes{grid-template-columns:1fr}}
+  .lane .hd{font:700 10.6px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+    padding:11px 14px;border-radius:8px;text-align:center;margin-bottom:14px}
+  .lane.a .hd{background:var(--kh-bg);color:var(--kh)}
+  .lane.b .hd{background:var(--vl-bg);color:var(--vl)}
+  .nd{position:relative;padding:15px 18px 15px 54px;background:var(--panel);
+    border:1px solid var(--rule);border-radius:11px}
+  .nd .num{position:absolute;left:15px;top:14px;width:26px;height:26px;border-radius:50%;
+    color:#fff;font:700 12.5px/26px var(--sans);text-align:center}
+  .lane.a .nd .num{background:var(--kh)} .lane.b .nd .num{background:var(--vl)}
+  .nd .t{font:600 15.2px/1.34 var(--sans);letter-spacing:-.012em;margin-bottom:5px}
+  .nd .d{font:400 14.3px/1.55 var(--sans);color:var(--ink-2)}
+  .nd.seed{border-style:dashed}
+  .nd.hot{border:2px solid var(--pl);background:var(--pl-bg)}
+  .arw{display:flex;flex-direction:column;align-items:center;padding:7px 0}
+  .arw .ln{width:2px;height:14px;background:var(--ink-3);opacity:.5}
+  .arw .lb{font:600 10.6px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-3);padding:5px 9px;background:var(--bg);border-radius:5px}
+  .arw .hd2{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;
+    border-top:8px solid var(--ink-3);opacity:.6}
+  .merge{margin-top:22px;display:flex;justify-content:center}
+  .merge .m{font:600 10.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .term{margin:16px 0 0;padding:30px 32px;border-radius:16px;background:var(--pl-bg);
+    border:3px solid var(--pl);text-align:center}
+  .term .k{font:700 10.6px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pl);margin-bottom:14px}
+  .term .big{font:600 1.2rem/1.46 Charter,Georgia,serif;letter-spacing:-.015em;margin:0 0 10px}
+  .term p{font:400 15px/1.58 var(--sans);color:var(--ink-2);margin:0}
+
+  .grad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;clear:both}
+  @media(max-width:820px){.grad{grid-template-columns:1fr}}
+  .gc{padding:17px 19px;border-radius:11px;background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--rule)}
+  .gc.s1{border-top-color:var(--fi)} .gc.s2{border-top-color:var(--pl)} .gc.s3{border-top-color:var(--neg)}
+  .gc .h{font:700 14.6px/1.3 var(--sans);margin-bottom:4px}
+  .gc.s1 .h{color:var(--fi)} .gc.s2 .h{color:var(--pl)} .gc.s3 .h{color:var(--neg)}
+  .gc .sub{font:600 10.4px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+  .gc .d{font:400 13.9px/1.55 var(--sans);color:var(--ink-2)}
+
+  .layers{counter-reset:L;margin:20px 0}
+  .ly{counter-increment:L;position:relative;padding:15px 19px 15px 60px;margin-bottom:10px;border-radius:10px}
+  .ly::before{content:"L" counter(L);position:absolute;left:16px;top:14px;width:32px;height:26px;
+    border-radius:5px;font:700 12px/26px var(--mono);text-align:center;color:#fff}
+  .ly.obs{background:var(--fi-bg)} .ly.obs::before{background:var(--fi)}
+  .ly.thy{background:var(--neg-bg)} .ly.thy::before{background:var(--neg)}
+  .ly .t{font:600 15.4px/1.34 var(--sans);margin-bottom:4px}
+  .ly .d{font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  .ly .vd{display:inline-block;margin-top:8px;font:700 10.6px/1 var(--sans);letter-spacing:.1em;
+    text-transform:uppercase;padding:5px 9px;border-radius:20px}
+  .ly.obs .vd{background:var(--fi);color:#fff} .ly.thy .vd{background:var(--neg);color:#fff}
+
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+
+  /* ---- mind map ---- */
+  .mm{margin-top:26px;margin-bottom:26px;background:var(--panel);border:1px solid var(--rule);border-radius:13px;overflow:hidden}
+  .mm.full{position:fixed;inset:14px;z-index:99;margin:0;width:auto;transform:none;left:14px;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+  .mmbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--rule);background:var(--rule-2)}
+  .mmbar button{font:600 12px/1 var(--sans);padding:7px 11px;border-radius:7px;border:1px solid var(--rule);
+    background:var(--panel);color:var(--ink-2);cursor:pointer}
+  .mmbar button:hover{color:var(--br);border-color:var(--br)}
+  .mmbar button.on{background:var(--br);color:#fff;border-color:var(--br)}
+  .mmbar .tip{margin-left:auto;font:400 11.6px/1.4 var(--sans);color:var(--ink-3)}
+  .mmstage{position:relative;height:640px;overflow:hidden;cursor:grab;background:var(--bg)}
+  .mm.full .mmstage{height:calc(100% - 46px)}
+  .mmstage.drag{cursor:grabbing}
+  .mmcanvas{position:absolute;top:0;left:0;transform-origin:0 0}
+  .mmsvg{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+  .mmn{position:absolute;padding:9px 13px;border-radius:9px;background:var(--panel);
+    border:1.5px solid var(--rule);font:600 13px/1.36 var(--sans);color:var(--ink);
+    width:232px;cursor:pointer;user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .mmn.root{width:190px}
+  .mmn .sm{display:block;font:400 11.6px/1.4 var(--sans);color:var(--ink-3);margin-top:3px}
+  .mmn.c-br{border-color:var(--br);background:var(--br-bg)}
+  .mmn.c-vl{border-color:var(--vl);background:var(--vl-bg)}
+  .mmn.c-kh{border-color:var(--kh);background:var(--kh-bg)}
+  .mmn.c-wf{border-color:var(--wf);background:var(--wf-bg)}
+  .mmn.c-bs{border-color:var(--bs);background:var(--bs-bg)}
+  .mmn.c-fi{border-color:var(--fi);background:var(--fi-bg)}
+  .mmn.c-ir{border-color:var(--ir);background:var(--ir-bg)}
+  .mmn.c-key{border-width:2.5px;border-color:var(--pl);background:var(--pl-bg)}
+  .mmn.c-neg{border-color:var(--neg);background:var(--neg-bg)}
+  .mmn.root{font-size:15px;border-width:3px;border-color:var(--ink-2);background:var(--panel)}
+  .mmn .cnt{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+    border-radius:50%;background:var(--ink-3);color:var(--panel);font:700 10.5px/18px var(--mono);text-align:center}
+
+  /* ================= TEXTBOOK LAYER ================= */
+  h2,h3{clear:both}
+
+  /* --- part opener --- */
+  .opener{display:grid;grid-template-columns:216px 1fr;margin:96px 0 10px;clear:both;
+    background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden;scroll-margin-top:16px}
+  @media(max-width:780px){.opener{grid-template-columns:1fr}}
+  .opener .rail{background:var(--pl-bg);padding:26px 20px;border-right:1px solid var(--rule)}
+  @media(max-width:780px){.opener .rail{border-right:none;border-bottom:1px solid var(--rule)}}
+  .opener .tab{display:inline-block;background:var(--pl);color:#fff;font:700 10.4px/1 var(--sans);
+    letter-spacing:.18em;text-transform:uppercase;padding:8px 12px;border-radius:3px;margin-bottom:20px}
+  .opener .rail h4{margin:0 0 7px;font:700 9.8px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--pl)}
+  .opener .rail p{margin:0 0 17px;font:400 13px/1.55 var(--sans);color:var(--ink-2)}
+  .opener .kv{font:400 12.6px/1.5 var(--sans);color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px}
+  .opener .kv b{display:block;color:var(--ink);font-size:13.2px;margin-bottom:2px}
+  .opener .obody{padding:30px 34px 32px}
+  .opener .pno{font:700 66px/1 var(--sans);letter-spacing:-.05em;color:var(--pl);opacity:.2;margin-bottom:-18px}
+  .opener .obody h2{font-size:2rem;line-height:1.12;margin:0 0 12px;font-weight:600;letter-spacing:-.03em;border:none;padding:0;clear:none}
+  .opener .stand{font-size:1.05rem;line-height:1.48;color:var(--ink-2);font-style:italic;margin:0 0 20px;
+    padding-bottom:17px;border-bottom:2px solid var(--pl)}
+  .opener .obody p{margin:0 0 12px;font-size:15.9px;color:var(--ink-2);line-height:1.6}
+  .opener .q{margin:16px 0 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+    font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+
+  /* --- scholar side box --- */
+  .sch{float:right;width:276px;margin:5px 0 20px 28px;background:var(--panel);
+    border:1px solid var(--rule);border-top:5px solid var(--ink-3);border-radius:9px;overflow:hidden}
+  @media(max-width:860px){.sch{float:none;width:auto;margin:22px 0}}
+  .sch .pic{height:172px;background:var(--rule-2);display:flex;align-items:center;justify-content:center;
+    border-bottom:1px solid var(--rule);overflow:hidden}
+  .sch .pic img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:saturate(.9)}
+.sch .pic.duo{gap:1px;background:var(--rule)}
+.sch .pic.duo img{width:calc(50% - .5px);height:100%}
+.sch .cap.duo{display:flex;gap:1px;padding:7px 10px 0}
+.sch .cap.duo span{flex:1;text-align:center;min-width:0}
+  .sch .pic.book{height:214px;padding:13px}
+  .sch .pic.book img{object-fit:contain;object-position:center;filter:none;box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:2px}
+  .sch .cap{padding:7px 17px 0;font:400 11px/1.4 var(--sans);color:var(--ink-3);text-align:center;letter-spacing:.02em}
+  .sch .mono{width:88px;height:88px;border-radius:50%;border:2.5px solid var(--ink-3);
+    display:flex;align-items:center;justify-content:center;font:600 27px/1 var(--sans);color:var(--ink-3);background:var(--panel)}
+  .sch .body{padding:15px 17px}
+  .sch .nm{font:700 16.2px/1.2 var(--sans);letter-spacing:-.014em;margin-bottom:2px}
+  .sch .dt{font:400 11.6px/1.4 var(--mono);color:var(--ink-3);margin-bottom:11px}
+  .sch .pos{font:400 13.4px/1.52 var(--sans);color:var(--ink-2);margin-bottom:12px;
+    padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+  .sch .lbl{font:700 9.4px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+  .sch ul{margin:0 0 12px;padding-left:15px;font:400 12.7px/1.5 var(--sans);color:var(--ink-2)}
+  .sch li{margin-bottom:4px}
+  .sch .where{background:var(--rule-2);margin:0 -17px -15px;padding:11px 17px;
+    font:400 12.4px/1.5 var(--sans);color:var(--ink-2)}
+  .sch.c-vl{border-top-color:var(--vl)} .sch.c-vl .mono{border-color:var(--vl);color:var(--vl)}
+  .sch.c-vl .pic{background:var(--vl-bg)} .sch.c-vl .where{background:var(--vl-bg)} .sch.c-vl .where b{color:var(--vl)}
+  .sch.c-kh{border-top-color:var(--kh)} .sch.c-kh .mono{border-color:var(--kh);color:var(--kh)}
+  .sch.c-kh .pic{background:var(--kh-bg)} .sch.c-kh .where{background:var(--kh-bg)} .sch.c-kh .where b{color:var(--kh)}
+  .sch.c-ir{border-top-color:var(--ir)} .sch.c-ir .mono{border-color:var(--ir);color:var(--ir)}
+  .sch.c-ir .pic{background:var(--ir-bg)} .sch.c-ir .where{background:var(--ir-bg)} .sch.c-ir .where b{color:var(--ir)}
+  .sch.c-br{border-top-color:var(--br)} .sch.c-br .mono{border-color:var(--br);color:var(--br)}
+  .sch.c-br .pic{background:var(--br-bg)} .sch.c-br .where{background:var(--br-bg)} .sch.c-br .where b{color:var(--br)}
+  .sch.c-fi{border-top-color:var(--fi)} .sch.c-fi .mono{border-color:var(--fi);color:var(--fi)}
+  .sch.c-fi .pic{background:var(--fi-bg)} .sch.c-fi .where{background:var(--fi-bg)} .sch.c-fi .where b{color:var(--fi)}
+  .sch.c-wf{border-top-color:var(--wf)} .sch.c-wf .mono{border-color:var(--wf);color:var(--wf)}
+  .sch.c-wf .pic{background:var(--wf-bg)} .sch.c-wf .where{background:var(--wf-bg)} .sch.c-wf .where b{color:var(--wf)}
+  .sch.c-bs{border-top-color:var(--bs)} .sch.c-bs .mono{border-color:var(--bs);color:var(--bs)}
+  .sch.c-bs .pic{background:var(--bs-bg)} .sch.c-bs .where{background:var(--bs-bg)} .sch.c-bs .where b{color:var(--bs)}
+
+  /* --- evidence panel (restyles .tx) --- */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);
+    border-left:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:#fff;padding:9px 16px;border-radius:0;
+    margin:0;font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* --- gate strip --- */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  @media(max-width:760px){.gstrip{grid-template-columns:44px 1fr}}
+  .gstrip .n{background:var(--br);color:#fff;font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{background:var(--neg-bg);color:var(--neg);padding:13px 14px;border-left:1px solid var(--rule);
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center}
+  @media(max-width:760px){.gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)}}
+
+  /* --- reference band --- */
+  .band{display:grid;grid-template-columns:1fr 1fr;margin:34px 0 8px;clear:both;
+    border:1px solid var(--rule);border-radius:11px;overflow:hidden}
+  @media(max-width:760px){.band{grid-template-columns:1fr}}
+  .band .col{padding:22px 26px}
+  .band .col:first-child{background:var(--br-bg);border-right:1px solid var(--rule)}
+  @media(max-width:760px){.band .col:first-child{border-right:none;border-bottom:1px solid var(--rule)}}
+  .band h4{margin:0 0 13px;font:700 10.2px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--br)}
+  .band .col:last-child h4{color:var(--pl)}
+  .band dl{margin:0;font:400 13.4px/1.54 var(--sans)}
+  .band dt{font-weight:700;color:var(--ink);margin-top:11px}
+  .band dt:first-child{margin-top:0}
+  .band dd{margin:2px 0 0;color:var(--ink-2)}
+
+  /* review-article front matter */
+  .wur{margin:26px 0 0;padding:24px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
+  .wur h4{margin:0 0 4px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--br)}
+  .wur .note{margin:0 0 14px;font:400 13.4px/1.6 var(--sans);color:var(--ink-3)}
+  .wur table{margin:0}
+  .wur td:first-child{width:46%;font-weight:400;color:var(--ink)}
+  .wur td:last-child{width:13%;white-space:nowrap;font:600 12.4px/1.5 var(--mono);color:var(--ink-3)}
+  .wur .au{font-weight:700}
+  .wur .also{margin:15px 0 0;font:400 13.4px/1.62 var(--sans);color:var(--ink-3);
+    border-top:1px solid var(--rule-2);padding-top:13px}
+  @media(max-width:640px){ .wur{padding:18px 15px} .wur td:first-child,.wur td:last-child{width:auto} }
+
+  /* generic verdict / transition / pull-quote (were previously scoped only) */
+  .q{margin:16px 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+    font:400 15.4px/1.58 var(--sans);color:var(--ink-2)}
+  .tie{margin:24px 0 6px;text-align:center;font:400 14.2px/1.55 var(--sans);color:var(--ink-2)}
+  .pull{margin:15px 0;font:600 1.14rem/1.45 var(--sans);letter-spacing:-.012em;
+    color:var(--ink);text-align:center}
+  .box .pull{color:var(--pl)}
+
+  .debt td{font-weight:400;color:var(--ink-2)}
+  .debt td[rowspan]{font-weight:700;color:var(--ink);vertical-align:top}
+  .debt td.payer{font-weight:600;color:var(--ink)}
+
+  /* ============================ PRINT ============================ */
+  .printonly{display:none}
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{
+      --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666;
+      --rule:#c6bfb1; --rule-2:#ece6db;
+      --br:#25493e; --br-bg:#f0f5f2;
+      --vl:#6b3319; --vl-bg:#faf1ea;
+      --kh:#333e78; --kh-bg:#f0f2fa;
+      --pl:#6a4f12; --pl-bg:#faf4e2;
+      --wf:#5c2f68; --wf-bg:#f6eef8;
+      --bs:#7a2841; --bs-bg:#fcedf1;
+      --fi:#0d5b65; --fi-bg:#ecf4f6;
+      --ir:#48570f; --ir-bg:#f4f6e8;
+      --neg:#8a2e2e; --neg-bg:#fceeec;
+    }
+    html,body{background:#fff !important;color:var(--ink)}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    .bleed{width:auto;margin-left:0;transform:none}
+    p,li,dd,td,th{orphans:3;widows:3}
+    a{color:inherit;text-decoration:none}
+    .printonly{display:block}
+
+    /* --- title page --- */
+    .title{padding:52mm 0 0;border-bottom:none;break-after:page}
+    .title h1{font-size:30pt}
+    .title .sub{font-size:12.6pt;margin-top:10px}
+    .title .eyebrow{margin-bottom:26px}
+
+    /* --- front matter --- */
+    .aim{padding:16px 18px;break-inside:avoid;break-after:auto}
+    .aim .big{font-size:12.6pt}
+    .wur{padding:14px 16px;break-before:page}
+    .cav{break-inside:avoid}
+    nav.toc{break-before:page;break-inside:avoid;columns:2;column-gap:22px;padding:0;border:none}
+    nav.toc .pl{break-after:avoid}
+    nav.toc ol{break-inside:avoid}
+
+    /* --- structure --- */
+    h2{font-size:15.6pt;margin:22pt 0 5pt;break-after:avoid;break-inside:avoid}
+    h3{margin:15pt 0 5pt;break-after:avoid;break-inside:avoid}
+    h2 + .lede, h2 + p, h3 + p{break-before:avoid}
+    .lede{break-after:avoid}
+    .opener,.pt{break-before:page;break-inside:avoid;margin:0 0 14pt}
+    .opener{grid-template-columns:170px 1fr}
+    .pt{padding:22px 24px}
+    .pt h2{font-size:22pt;break-before:auto}
+
+    /* --- blocks that must not split --- */
+    .card,.box,.ax,.q,.tie,.gc,.tx,.lk,.nd,.gstrip,.prob,.band,blockquote,
+    .sch,.chain,.lanes,.grad,.merge,figure,svg{break-inside:avoid}
+    table{break-inside:auto}
+    thead{display:table-header-group}
+    tr{break-inside:avoid}
+    .band{break-before:auto;margin-top:16pt}
+
+    /* --- scholar asides: keep as narrow floats, never split --- */
+    .sch{width:210px;margin:2px 0 12px 18px;box-shadow:none}
+    .sch .pic{height:132px}
+
+    /* --- interactive map: not printable --- */
+    .mm,#mm{display:none !important}
+    .foot{margin-top:26pt;break-before:auto}
+    .foot li{break-inside:avoid}
+  }
+
+  /* highlighted table row — the position adopted */
+  tr.hot td{background:var(--pl-bg)}
+  tr.hot td:first-child{box-shadow:inset 4px 0 0 var(--pl)}
+  @media print{ tr.hot td{background:var(--pl-bg) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+
+  /* ===== page additions: Plato’s Metaphysics, Chapter 1 ===== */
+  .lk::before,.ax .lb,.tx .tn,.ly::before,.ly .vd,.nd .num,.opener .tab,.gstrip .n{color:var(--on)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chips{margin:9px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+  .chip{display:inline-block;font:700 10.2px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:5px 9px;border-radius:20px;white-space:nowrap}
+  .chip.soc{background:var(--kh-bg);color:var(--kh)}
+  .chip.arg{background:var(--fi-bg);color:var(--fi)}
+  .chip.asm{background:var(--pl-bg);color:var(--pl)}
+  .chip.gap{background:var(--neg-bg);color:var(--neg)}
+  .lk.gap{border:2px dashed var(--neg);background:var(--neg-bg)} .lk.gap::before{background:var(--neg)}
+  .lk .t a{color:inherit;text-decoration:none} .lk .t a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads a.rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .ans{margin:-4px 0 18px;padding:14px 18px 14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+  .ax .lb.arg{background:var(--kh)}
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap}
+  ol.steps{margin:0;padding-left:22px;font:400 15.4px/1.6 var(--sans);color:var(--ink-2)}
+  ol.steps li{margin-bottom:6px}
+  .nowrap{white-space:nowrap}
+  .title .eyebrow,.title h1,h2,h3,.lk .t{text-wrap:balance}
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1{font-size:2.15rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+  /* title: book and chapter name at one size, chapter number between */
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  @media(max-width:560px){ .title h1.book{font-size:1.72rem} }
+  @media print{ .title h1.book{font-size:23pt} }
+
+  /* ===== page additions: The Correlationist Moment ===== */
+  .chip.con{background:var(--pl-bg);color:var(--pl)}
+  .chip.def{background:var(--kh-bg);color:var(--kh)}
+  .chip.emp{background:var(--br-bg);color:var(--br)}
+  .chip.chs{background:var(--vl-bg);color:var(--vl)}
+  .chip.opn{background:var(--neg-bg);color:var(--neg)}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+  .lanes .nd + .arw{margin-top:0}
+  .lane .nd + .nd{margin-top:10px}
+  .ans ol{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .tx .q .gloss{font-style:normal;color:var(--ink-3)}
+  .src .rep,.why .rep,td .rep,dd .rep,p .rep,li .rep{vertical-align:1px}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)}
+  .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  .tw table td:nth-child(2){min-width:0}
+  .title .sub{max-width:44em;margin-left:auto;margin-right:auto}
+  .debt td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+
+  /* ===== November 2026 additions ===== */
+  .pt.nov{border-top-color:var(--br)} .pt.nov .k{color:var(--br)}
+  .box.nov{border-left:4px solid var(--br)} .box.nov h4{color:var(--br)}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .rep.on{color:var(--kh);border-color:var(--kh)}
+  .xref{margin:22px 0 0;padding:10px 0 0;border-top:1px dashed var(--rule);
+    font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .xref span{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;margin-right:6px}
+  .xref a{color:var(--br);text-decoration:none;white-space:nowrap}
+  .xref a:hover{text-decoration:underline}
+  nav.toc ol.lab{list-style:none;padding-left:0}
+  nav.toc ol.lab b{display:inline-block;min-width:2.4em;color:var(--ink-3);font-weight:700}
+  figure.ehfig{margin:22px 0 26px}
+  .ehfig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .ehfig svg{display:block;width:100%;min-width:760px;height:auto}
+  .ehfig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .ehfig text{font-family:var(--sans);fill:var(--ink-2)}
+  .ehfig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .ehfig .lbl{font-size:12.5px}
+  .ehfig .lbl-s{font-size:11.5px;fill:var(--ink-3)}
+  .ehfig .known{font-size:12.5px;font-weight:600;fill:var(--kh)}
+  .ehfig .band{fill:var(--br-bg);stroke:var(--br);stroke-width:2}
+  .ehfig .old{fill:var(--panel);stroke:var(--ink-3);stroke-width:1.5;stroke-dasharray:5 4}
+  .ehfig .pro{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
+  .ehfig .nowline{stroke:var(--pl);stroke-width:2.5}
+  .ehfig .nowtxt{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .ehfig .note{font-size:15px;font-weight:700;fill:var(--br)}
+  .ehfig .note.n2{opacity:.72} .ehfig .note.n3{opacity:.45}
+  .ehfig .sink{fill:none;stroke:var(--br);stroke-width:1.5;stroke-dasharray:2 4;opacity:.6}
+  .ehfig .out{fill:var(--vl-bg);stroke:var(--vl);stroke-width:1.2}
+  .ehfig .carrier{fill:none;stroke:var(--vl);stroke-width:2;stroke-dasharray:6 5}
+  .ehfig .ah-car{fill:var(--vl)}
+  .ehfig .ah-ax{fill:var(--ink-3)}
+  .ehfig .axis{stroke:var(--ink-3);stroke-width:1.5}
+  .ehfig .carlbl{font-size:12px;font-weight:600;fill:var(--vl)}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+  .lk .t b{font-weight:inherit}
+  @media print{ .ehfig{break-inside:avoid} .ehfig svg{min-width:0} .xref{break-inside:avoid} }
+
+</style>
+</head>
+<body>
+<style>
+.anat-banner{position:relative;display:block;width:100%;height:clamp(190px,27vw,320px);
+margin:0 0 28px;overflow:hidden;background:#1f130a;isolation:isolate}
+.anat-banner img{border:0;max-width:none}
+.anat-banner .anat-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+filter:blur(1.5px) saturate(.8) brightness(.46)}
+.anat-banner .anat-fg{position:absolute;top:0;bottom:0;right:clamp(14px,7vw,110px);height:100%;width:auto;
+max-width:52%;object-fit:contain;box-shadow:0 0 48px rgba(0,0,0,.55)}
+.anat-banner .anat-shade{position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(20,11,4,.8),rgba(20,11,4,.16) 58%),
+linear-gradient(0deg,rgba(20,11,4,.5),transparent 42%)}
+.anat-banner .anat-home{position:absolute;z-index:2;left:clamp(16px,4.5vw,52px);top:50%;transform:translateY(-50%);
+font:700 clamp(2rem,4.8vw,3.5rem)/1 Constantia,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+color:#fbf2e3;text-decoration:none;text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.anat-banner .anat-home span{color:#e8b27a;font-weight:400}
+.anat-banner .anat-home:hover{color:#e8b27a}
+.anat-banner .anat-cap{position:absolute;z-index:2;right:14px;bottom:9px;margin:0;max-width:62%;text-align:right;
+font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacing:.04em;color:rgba(247,236,218,.7)}
+@media (max-width:640px){
+.anat-banner{height:clamp(150px,42vw,210px)}
+.anat-banner .anat-fg{max-width:60%;right:10px}
+.anat-banner .anat-home{font-size:1.75rem;left:15px}
+.anat-banner .anat-cap{display:none}}
+@media print{.anat-banner{display:none}}
+</style>
+<div class="anat-banner">
+  <img class="anat-bg" src="assets/banner-bg.jpg" alt="" aria-hidden="true">
+  <img class="anat-fg" src="assets/banner/the-hard-problem-from-inside-the-horizon.jpg" alt="Joseph Racknitz, Kempelen’s chess-playing Turk with its hidden operator, 1789">
+  <div class="anat-shade"></div>
+  <a class="anat-home" href="./" title="Anatomy — all conversations">Anatomy</a>
+  <p class="anat-cap">Joseph Racknitz, Kempelen’s chess-playing Turk with its hidden operator, 1789</p>
+</div>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">The Correlationist Moment</span> <span class="ch">Companion</span> <span class="nm">The Hard Problem from Inside the Horizon</span></h1>
+  <p class="sub">Charith’s questions on David Chalmers’s hard problem, answered from <i>The Conscious Mind</i> and <i>The Character of Consciousness</i>. Chalmers starts inside the epistemological horizon and leaves it by trusting the carrier, which makes him a test case for A1.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">Chalmers’s case for the hard problem starts from his own experience, inside the epistemological horizon. What he says beyond it, about other minds, psychophysical laws and which systems are conscious, rests on trusting memory and report as “not radically incorrect, by and large”. That makes him a test case for A1, not an ally of the correlationist.</p>
+  <p>The page records Charith’s questions 18–43, from a November 2026 conversation that read Chalmers’s <i>The Conscious Mind</i> and <i>The Character of Consciousness</i> against <i>The Correlationist Moment</i>: what the hard problem and qualia are, whether the hard problem is only the regress every explanation meets, what three clinical cases show, how the zombie and conceivability arguments run, how Chalmers reaches other minds and machines, how anyone knows what a colour looks like, and how something can depend entirely on the brain without being derivable from it. Charith’s questions are labelled as his; spelling is lightly edited. The numbering continues from the seventeen questions answered in the article.</p>
+  <p><b>CoC</b> is <i>The Character of Consciousness</i> (2010), cited by printed page; its chapter 7 is written with Frank Jackson. <b>TCM</b> is <i>The Conscious Mind</i> (1996), cited by the 1996 page numbers, which the held 2021 reprint does not print; they were located through the book’s own index, and a range is given where the index could not fix one page. Quotations from both books were checked on 29 November 2026 in text extracted from the held PDFs; the Metzinger and Strawson passages come from verified project notes. <span class="rep pm">PubMed</span> means a claim was checked against the PubMed abstract. <span class="rep on">online</span> marks Chalmers’s 2023 paper on language models, quoted from its arXiv abstract and a fetched copy of its text, Locke as quoted in the <i>Stanford Encyclopedia of Philosophy</i>, and the papers on molecular structure. <span class="rep">reported</span> means a claim comes from the conversation or general knowledge and was not checked here. Section numbers (§) and the labels P1–P5, A1–A5 and R1–R6 refer to <i>The Correlationist Moment</i>.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> It does not show that Chalmers is wrong about the hard problem, or that experience is physical. It reads his arguments in the article’s terms. Its proposals for the article are collected in C10 and are not adopted: <i>The Correlationist Moment</i> is unchanged.</div>
+
+<div class="reads">
+  <a class="rc" href="the-correlationist-moment.html"><span class="rk">The argument</span><span class="rt">The Correlationist Moment</span><span class="rd">The article this page reads Chalmers against: tp, the epistemological horizon, the premises P1–P5 and the arguments A1–A5.</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">Chalmers read from inside the horizon</div>
+  <ol class="lab">
+    <li><a href="#ch1"><b>C1</b>The hard problem, and why it is not the regress</a></li>
+    <li><a href="#ch2"><b>C2</b>Pieces of experience: Riddoch, SM and functional blindness</a></li>
+    <li><a href="#ch3"><b>C3</b>The ball, the iris, and Block and Stalnaker</a></li>
+    <li><a href="#ch4"><b>C4</b>The three arguments, and what “conceivable” means</a></li>
+    <li><a href="#ch5"><b>C5</b>Kripke, water and other people’s pain</a></li>
+    <li><a href="#ch6"><b>C6</b>Other minds, zombies and machines</a></li>
+    <li><a href="#ch7"><b>C7</b>Chalmers inside the epistemological horizon</a></li>
+    <li><a href="#ch8"><b>C8</b>Knowing what it is like: the passport colour</a></li>
+    <li><a href="#ch9"><b>C9</b>Dependence without derivation</a></li>
+    <li><a href="#ch10"><b>C10</b>What this page shows, and what it proposes</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol class="lab">
+    <li><a href="#reading"><b>C11</b>Further reading</a></li>
+    <li><a href="#todo"><b>C12</b>What remains to do</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<h2 id="ch1"><span class="n">C1</span>The hard problem, and why it is not the regress</h2>
+<p class="lede">What Chalmers means by the hard problem and by qualia, and why every explanation ending in brute facts does not dissolve it.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 18</span><span class="st">“For Chalmers, how does one define the hard problem of consciousness, and qualia?” <i>(Asked with five of Chalmers’s books attached; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The hard problem is “the problem of experience” (CoC: <span class="pg">5</span>).</b> Explain every function in the vicinity of experience and a question is left: “why is the performance of these functions accompanied by experience?” (<span class="pg">8</span>). His short formulation is explaining “how and why physical processes give rise to phenomenal consciousness” (<span class="pg">105</span>). Qualia are “phenomenal qualities, or qualia for short” (TCM: <span class="pg">4</span>), defined thinly as “those properties of mental states that type those states by what it is like to have them” (TCM: <span class="pg">359</span> n. 2), with nothing built in about their being intrinsic or non-intentional.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 19</span><span class="st">“But isn’t this a regress for any explanation? If I say, for any a and b, that b arises from a, then one can ask why b at all. If the answer is a cause c, so that c causes b and therefore a causes b, then the regress applies again. So how is the hard problem different from this?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Chalmers raises the objection himself, “Doesn’t all explanation have to stop somewhere?”, and is “sympathetic with this point” (TCM: <span class="pg">111</span>).</b> The hard problem is not that consciousness ends in a brute fact but where that brute fact sits. In an ordinary explanation the unexplained part moves down until it reaches the laws of physics, which are equally brute for everything. With experience it does not move down: after every functional step the question returns, between the last step and the feel.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>The question</th><th>Genes, water, life</th><th>Experience</th></tr></thead>
+  <tbody>
+    <tr><td>Why do the fundamental laws hold?</td><td>Brute</td><td>Brute: the same question</td></tr>
+    <tr><td>Given all the physics, why this?</td><td>Answered by derivation: whoever objects that “you have not explained how it is a gene” is making “a conceptual mistake” (CoC: <span class="pg">8</span>)</td><td>No derivation. This is the hard problem</td></tr>
+    <tr><td>Does adding a step help?</td><td>Yes: each step answers the one before</td><td>No: “If we do not know why binding and storage should give rise to experience, telling a story about the oscillations cannot help us” (CoC: <span class="pg">10</span>)</td></tr>
+    <tr><td>Is an extra brute fact needed?</td><td>None: a reductive explanation “eliminates any sense that there is something ‘extra’ going on” (TCM: <span class="pg">48–50</span>)</td><td>A new law linking physics to experience</td></tr>
+  </tbody>
+</table></div>
+
+<div class="tx">
+  <div class="tn">Chalmers · the regress becomes part of the solution</div>
+  <p class="q">Primitiveness of this kind is often taken as “the mark of a fundamental law of nature”. Physics is in the same position about matter: “nothing in physics tells us why there is matter in the first place”. We must take something for granted, “but in doing so we inevitably move beyond a reductive explanation.”</p>
+  <div class="src">CoC: <span class="pg">116</span>, <span class="pg">18</span>; TCM: <span class="pg">111</span>.</div>
+  <div class="why">The regress does not dissolve the problem; it sharpens it into a choice. Is the link from physics to experience one of the brute facts physics already has, or a new one? Chalmers takes it to be new and fundamental, like mass and charge (CoC: <span class="pg">16–18</span>). Putting a brute identity in its place, as he reports Papineau doing, strikes him as “more akin to theft than to honest toil” (<span class="pg">116–17</span>).</div>
+</div>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p>The regress Charith describes runs on the known side: chains of carried explanation that all end at the same brute laws. The hard problem, as Chalmers states it, sits at the given: what a moment of experience is like, which no chain of the known reaches. That fits P3’s split, and it is why the article can leave the hard problem open, as it already does when it declines to claim that experiences are identical to brain states.</p>
+</div>
+
+<h2 id="ch2"><span class="n">C2</span>Pieces of experience: Riddoch, SM and functional blindness</h2>
+<p class="lede">Three clinical cases in which one part of experience goes or stays while the rest changes, and what each can and cannot show.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 20, first part</span><span class="st">“How do these conditions work? Let’s take the Riddoch phenomenon. If a person can be conscious of just motion, would it be possible for them to have qualia? Answer in 3–4 sentences.” <i>(Asked with this page attached; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes. On Chalmers’s definition, if there is something it is like to see the movement, that experience has qualia, even with no colour or shape.</b> V1 is damaged, but motion signals can still reach V5, possibly by a route from the thalamus that skips V1. Qualia are not all-or-nothing: motion qualia can come without colour or shape qualia.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 31</span><span class="st">“So the patient with the rare disease does not have qualia of fear?” <i>(About patient SM, who has Urbach–Wiethe disease and bilateral amygdala damage; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No: the CO₂ study shows that SM can feel fear.</b> What she seems to lack is fear set off by threats in the world outside. The amygdala looks like one route into fear, not the place where the feeling lives.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 32</span><span class="st">“What about somatic symptom disorder? Why do they experience this without any physical external cause? Do they hallucinate, or are there no physical changes in the brain? I heard, maybe incorrectly, that there are patients whose visual system is neurologically sound, like a normal person’s, yet they are blind and not faking it. So is it evidence for mental change without a physical correlate?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No. They do not hallucinate, and their brains do show changes; what is normal is the structure, not the working.</b> The blindness is functional neurological disorder, called functional vision disorder in the eye clinic. A hallucination adds a percept where nothing is there; functional blindness removes one where something is. And a normal scan shows only what scans can resolve, not that nothing physical differs.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Case</th><th>What goes, what stays</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Riddoch syndrome</td><td>Seeing static objects goes with V1; awareness of motion stays</td><td>In patient G.Y. “there is a straightforward relationship between awareness and activity”, in area V5 (Zeki &amp; ffytche 1998). A direct pathway from the lateral geniculate nucleus to V5 “could explain the persistence of motion sensitivity” after V1 injury (Sincich et al. 2004). In three more patients the blind-field experience was “degraded”, but “clearly visual in nature” (ffytche &amp; Zeki 2011). <span class="rep pm">PubMed</span></td></tr>
+    <tr><td>SM, amygdala damage</td><td>Fear from threats outside goes; fear from inside stays</td><td>With snakes, spiders and a haunted house she “never endorsed feeling more than minimal levels of fear”, and three months of experience sampling showed “an overall impoverished experience of fear” (Feinstein et al. 2011). Breathing 35% CO₂ evoked fear and panic attacks in her and two other patients: “the amygdala is not required for fear and panic” (Feinstein et al. 2013). <span class="rep pm">PubMed</span></td></tr>
+    <tr><td>Functional blindness</td><td>Seeing goes; the pathway and much of the processing stay</td><td>Unexplained visual loss occurs “in 1 to 5% of patients attending ophthalmology clinics”; patients showed “reduced activation in visual cortices” and possibly “a shift towards non-conscious (implicit) processing” (Werring et al. 2004). Symptoms “are not intentionally feigned” (Vuilleumier et al. 2001). A belief held with too much certainty “can constitute a sensory percept (or its absence)” (Edwards et al. 2012). In one patient, “performance was influenced by the visual information” he could not see (Bryant &amp; McConkey 1989). <span class="rep pm">PubMed</span></td></tr>
+  </tbody>
+</table></div>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p>All three cases are the red-rose test of the article’s Part Eight run on new material: one part of the given goes or stays while the others change (R3, R6). Functional blindness is the mirror image of blindsight. In blindsight the cortex is damaged, information is processed and nothing is seen; here the cortex is intact, information is processed and still nothing is seen, or at least nothing is reported.</p>
+  <p>Each case also reaches the researchers only through report. Whether functional blindness removes the experience or only access to it is Block’s distinction between phenomenal and access consciousness <span class="rep">reported</span>, and the data cannot settle it. For the article, the patients’ experiences are known to the researchers, never given (P3), and the knowing runs through the report principle discussed in C6 and C7.</p>
+</div>
+
+<h2 id="ch3"><span class="n">C3</span>The ball, the iris, and Block and Stalnaker</h2>
+<p class="lede">Charith’s mismatch objection: physics never defines a ball or a blue iris either, so why should experience be special?</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 20, second part</span><span class="st">“No, I think the hard problem has a mismatch. Take a blue iris and a gene: the gene produces a protein, and it produces the colour effect, in a broad sense. But when it all goes down to the level of physical law, it has no relation with colour. You cannot define a blue iris against a black one at the quantum level. Not only colour: even a nose against a head. In quantum field theory, or in Newton’s gravity, you cannot define a ball. So does defining a ball belong to the hard problem?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No. The laws of physics never mention balls, and Chalmers accepts this almost word for word: “a fact about elephants is not a microphysical fact”, “but they are not further facts” (TCM: <span class="pg">40–41</span>).</b> A ball is not in the laws; it is a pattern in the arrangement of particles, and fixing every particle fixes it. Laplace’s demon could read such facts off the arrangement “as long as it possesses the B-concepts in question” (<span class="pg">35–36</span>), and no definition is needed: on Chalmers and Jackson’s view they follow “even in the absence of definitions or explicit analyses” (CoC: <span class="pg">xx</span>).</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Item</th><th>In the laws of physics?</th><th>Fixed once every particle is fixed?</th><th>Hard problem?</th></tr></thead>
+  <tbody>
+    <tr><td>A ball</td><td>No</td><td>Yes</td><td>No</td></tr>
+    <tr><td>A nose, against the head</td><td>No</td><td>Yes, up to a vague edge set by our concept</td><td>No</td></tr>
+    <tr><td>The iris’s colour as reflectance: little melanin, and blue light scattered back</td><td>No</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Blue as it looks to someone</td><td>No</td><td>No, on Chalmers’s view</td><td>Yes</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 21, first part</span><span class="st">“My point is exactly Block and Stalnaker’s argument; I brought in the iris for that. So how does Chalmers reply to that?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Chalmers and Jackson reply in CoC chapter 7 that a priori entailment needs no definitions, and that colour is exactly where the consciousness gap reappears.</b> For the iris, the only part of “this iris is blue” that physics cannot reach is the “looks blue” part.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Chalmers and Jackson · the reply to Block and Stalnaker</div>
+  <p class="q">“So a priori entailment does not require explicit analysis.” The step from the microphysical to the macroscopic “involves only a change of scale”, and “apriority concerns what is knowable in principle, not in practice.” But knowing whether something is red “arguably requires knowing whether it is the sort of object that causes a certain sort of color experience”, which leaves “a special epistemic gap in the phenomenal case.” The verdict: “none of Block and Stalnaker’s arguments against a priori entailment are compelling.”</p>
+  <div class="src">CoC: <span class="pg">213–14</span>, <span class="pg">223</span>, <span class="pg">226</span>, <span class="pg">211</span>, <span class="pg">212</span>, <span class="pg">241</span> (chapter 7, with Jackson).</div>
+  <div class="why">They concede that “a conclusive argument for this thesis would require very detailed discussion” (<span class="pg">221</span>). The strongest remaining line for Charith is Block and Stalnaker’s own, quoted at <span class="pg">236–37</span>: that our judgements about such cases are shaped by theories absorbed from scientific culture, so they are made from the armchair without being truly a priori. A non-colour example, such as boiling or a gene, avoids the reply that colour is the consciousness gap again.</div>
+</div>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p>Recognising “this is a ball” is a known: a carried concept applied to a structure, which the hard problem does not touch. The red, as given in an eh, is what the hard problem is about. Charith’s red-ball argument in §09 holds both halves in one object.</p>
+</div>
+
+<h2 id="ch4"><span class="n">C4</span>The three arguments, and what “conceivable” means</h2>
+<p class="lede">How the zombie, Mary and explanatory arguments run, why conceiving a zombie counts against materialism, and Charith’s objections about imagining, the a priori and essences.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 22, second part</span><span class="st">“‘The physical facts don’t entail the experiential ones. His three arguments here are zombies, Mary, and the explanatory argument (CoC pp. 105–08).’ How does he do it?” <i>(Quoting an earlier answer; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>He tests the link between two sets of truths, all the physical truths (P) and the truths about experience (Q). Each argument first shows a gap in what can be known, then infers a gap in what exists (CoC: <span class="pg">109–10</span>).</b> In his words: “If a perfect reasoner who knows only P cannot deduce that Q (as the knowledge argument suggests), or if one can rationally conceive of P without Q (as the conceivability argument suggests), then it seems that P does not imply Q” (<span class="pg">109</span>).</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Argument</th><th>Its key premise, in Chalmers’s words</th></tr></thead>
+  <tbody>
+    <tr><td>Explanatory (CoC: <span class="pg">105–06</span>)</td><td>Physical accounts explain at most structure and function, and “there is no escaping the structural/dynamical circle” (<span class="pg">39</span>)</td></tr>
+    <tr><td>Zombie (<span class="pg">106–08</span>)</td><td>“we can coherently imagine zombies, and there is no contradiction in the idea that reveals itself even on reflection” (<span class="pg">107</span>)</td></tr>
+    <tr><td>Knowledge (<span class="pg">108–09</span>)</td><td>Mary knows every physical fact about colour vision and still learns what red looks like. The case had a real exemplar in Knut Nordby, a rod monochromat “who worked on the physiology of color vision” (<span class="pg">108</span> n. 7)</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 23, second part</span><span class="st">“… why does being able to conceive the absence of consciousness make materialism false? Answer separately.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Because materialism is a claim about necessity: “materialism requires that P necessitates all truths” (CoC: <span class="pg">110</span>).</b> A world with the same physics and no experience would be a counterexample, and one coherent counterexample refutes a “must” even if it never happens. Chalmers himself thinks “Zombies are probably not naturally possible” (<span class="pg">107</span>); the argument needs only that they are possible at all.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 38</span><span class="st">“I still don’t understand this: just because we are able to conceive a world without emotion, like a zombie’s, how does this act in Chalmers’s favour?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Imagining the zombie is a test of what kind of link there is between brain and feeling: the same test that shows a gold cube is nothing more than gold (C9).</b> Fix every atom and the cube cannot be otherwise. A dropped ball always falls here, but a world where it floats can be imagined, so falling is an extra fact, a law. If the brain can coherently be imagined without the feeling, the link is at best a law, and then, in Chalmers’s image, “once God fixed all the A-facts, in order to fix the B-facts he had more work to do. The B-facts are something over and above the A-facts” (TCM: <span class="pg">41–42</span>).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 39</span><span class="st">“But what does Chalmers mean by imagine? For example, I can’t imagine a square circle, because imagining means extending what we already know into new contexts? Plus that’s not a good argument either.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Not forming mental pictures, but entertaining a “coherent hypothesis: one that cannot be ruled out a priori” (CoC: <span class="pg">143</span>).</b> The square circle fails because it contains a contradiction, not because it is far from what we know; a flying pig is far from what we know, and he counts it conceivable (<span class="pg">144</span>). Charith’s view of imagining is Hume’s, for whom the mind’s creative power amounts only to “compounding, transposing, augmenting, or diminishing the materials afforded us by the senses and experience”, though Hume also held that “whatever the mind clearly conceives includes the idea of possible existence” <span class="rep">reported</span>. If imagining only recombines what we know, its verdicts are only as good as what we know.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Chalmers · the kinds of conceivability</div>
+  <p class="q">S is prima facie conceivable when a subject cannot rule it out “by a priori reasoning on initial consideration”, and ideally conceivable when it “cannot be ruled out a priori even on ideal rational reflection”; “prima facie conceivability is tied to a subject’s contingent cognitive limitations, while ideal conceivability abstracts away from those limitations.” “We can say that S is positively conceivable when one can coherently imagine a situation in which S is the case”, and ideally so when “arbitrary details can be filled in in the imagined situation without any contradiction revealing itself”.</p>
+  <div class="src">CoC: <span class="pg">143–44</span>.</div>
+  <div class="why">He sets aside the sense Charith worried about: “there is a sense according to which a statement is conceivable if for all we know it is true, or if we do not know that it is impossible. In this sense, both Goldbach’s conjecture and its negation are conceivable. But the false member of the pair will not qualify as conceivable in the sense I am using” (TCM: <span class="pg">67–68</span>). The zombie argument uses only ideal conceivability (CoC: <span class="pg">145</span>).</div>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 40</span><span class="st">“What do you mean by a priori reasoning, and what do you mean by a coherent hypothesis? For example, can I think of a gold cube that has every physical property of a gold cube yet does not consist of gold atoms? That is a coherent hypothesis even if it is against our current understanding of chemistry, yet valid only until we physically or empirically encounter such a thing. Can we imagine a gold atom that is not gold? Or, more abstractly, can we imagine an essence or Platonic form F that is not F? The answer is no, because F is the form. But if Z consists of different forms F and F2, can we conceive F without F2? Yes, because they are separate essences. So Chalmers’s argument works only if there is an essence of consciousness or of matter. … If we find a case where consciousness is unchanged or not correlated with matter, that is another case. But until then his argument is as much a hypothesis as anything. Answer by quoting his books, with name and page.” <i>(Shortened; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A priori means knowable “with justification independent of experience” (CoC: <span class="pg">109</span>), with conclusive results from “proof and analysis (among other methods), but not from abduction and induction” (<span class="pg">175</span>).</b> Chemistry is not a priori. A gold cube with gold’s surface properties and no gold atoms is coherent, and Chalmers treats it as he treats water: such a case “should better be described as a conceivable situation in which water is still H2O but in which there is watery stuff that is not H2O” (<span class="pg">145</span>), and “‘water is not H2O’ is primarily conceivable, but it is not metaphysically possible” (<span class="pg">146</span>). If “every physical property” includes the atoms, the hypothesis contradicts itself, like an F that is not F. Chalmers also separates the coherent from what nature allows: “both a cubic mile of gold and a cubic mile of uranium-235 seem to be logically possible, but as far as we know, only the first is naturally possible” (TCM: <span class="pg">37–38</span>).</p>
+  <p><b>The essence point is half right.</b> The first premise needs no essences: it is argued from the structural character of physical concepts. The step from conceivable to possible needs exactly Charith’s condition: “the truth of premise 3 requires that both P and Q have primary and secondary intensions that coincide” (CoC: <span class="pg">149</span>), that is, the concepts must reveal what they pick out. Chalmers holds that this is true for consciousness and concedes that it may fail for matter (<span class="pg">149–50</span>).</p>
+  <p><b>On the empirical point,</b> his view predicts that no case of consciousness changing without matter will be found, because consciousness supervenes naturally on the physical (C9). He grants much of the worry about testing: “it might seem that the untestability of any theory of consciousness that we might put forward would relegate such theories to the status of pseudoscience. There is certainly something to this worry” (TCM: <span class="pg">215–16</span>).</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Chalmers · the argument, and the conclusion he actually draws</div>
+  <p class="q">“1. P&amp;~Q is conceivable. 2. If P&amp;~Q is conceivable, P&amp;~Q is 1-possible. 3. If P&amp;~Q is 1-possible, P&amp;~Q is 2-possible. 4. If P&amp;~Q is 2-possible, materialism is false.” Premise 3 holds for consciousness because “it is plausibly the case that anything that feels like consciousness is consciousness”, but “A materialist might reasonably hold that microphysical terms (such as ‘mass’ and ‘charge’) have primary intensions that differ from their secondary intensions.” Hence: “Materialism is false or Russellian monism is true”, which he calls “the proper conclusion of the conceivability argument”.</p>
+  <div class="src">CoC: <span class="pg">149</span>, <span class="pg">149–50</span>, <span class="pg">150</span>, <span class="pg">152</span>.</div>
+  <div class="why">On Russellian monism, conceiving a zombie holds fixed only “the structural properties of physical systems in the actual world but not their intrinsic properties” (<span class="pg">152</span>). That is the F2 of Charith’s question: an essence of matter that physics leaves out. Chalmers’s own conclusion leaves room for it.</div>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 41</span><span class="st">“OK, but for this you need an axiom, a bedrock to start from. For Chalmers this is the Platonic essence of consciousness. But then that is the very assumption Chalmers needs to prove? Answer in 4–5 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Every a priori argument starts from something unproved, and Chalmers’s starting point is Kripke’s: that the concept of consciousness reveals what consciousness is.</b> He offers it as plausible, not proved: “there is a strong case that the primary and secondary intensions of phenomenal terms coincide” (CoC: <span class="pg">150</span>). It is not the conclusion he needs, since it says that the feeling has no hidden nature, not that the feeling is non-physical, and he adds that “this claim is not required for a refined conceivability argument to go through” (<span class="pg">149</span>). So the argument is not circular, but its starting point is contestable: physicalists such as Loar and Papineau reject exactly this <span class="rep">reported</span>.</p>
+</div>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p><b>Where the argument is weakest.</b> Three objections from the conversation stand. Zombies may seem conceivable only because some physical truths are unknown, Stoljar’s ignorance hypothesis <span class="rep">reported</span>. No human reaches ideal conceivability, so the premise is only ever available in its prima facie form, which Chalmers concedes can mislead (CoC: <span class="pg">145</span>). And the same principle run in reverse makes materialism conceivable; Chalmers answers that materialism is “not obviously conceivable in any stronger sense”, and grants that “Perhaps the most serious challenges come from mathematical cases such as the continuum hypothesis and from metamodal cases” (<span class="pg">180</span>).</p>
+  <p><b>Where P3 bites.</b> Premise 3 assumes that the concept of consciousness captures exactly what is given. P3 says the known is never simply the given, and Metzinger says “Phenomenal immediacy does not entail epistemic immediacy” (2003: <span class="pg">599</span>). Ideal conceivability asks what would be seen from a standpoint no actual subject occupies: outside every epistemological horizon.</p>
+</div>
+
+<h2 id="ch5"><span class="n">C5</span>Kripke, water and other people’s pain</h2>
+<p class="lede">Why “water” picks out H₂O, why “pain” works differently, and what that means for the pain of others.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 29</span><span class="st">“What was Kripke’s question, and how is it related to the philosophy of mind? Answer in 3–4 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Kripke showed that some truths, such as “water is H₂O”, are necessary though discovered empirically, so imagining water that is not H₂O is really imagining something that only looks like water</b> <span class="rep">reported</span>. His question for the mind was whether “pain = C-fibre firing” could be necessary in the same way. He answered no: pain is picked out by how it feels, so there is no look-alike to explain the appearance away, and after making the brain, God “had to do more work” to make it feel (Kripke, as reported in CoC: <span class="pg">107</span>). Chalmers builds on this: “anything that feels like consciousness is consciousness” (<span class="pg">149–50</span>).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 30</span><span class="st">“So does this mean the name ‘water’ corresponds directly to H₂O, or to the essence of water, or to the Platonic form of water? … But then the problem is that, other than his own pain, isn’t other people’s pain just like water for him?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>“Water” is tied directly to H₂O: a microstructure discovered by science and present in the samples, not a Platonic form; it is closer to Locke’s real essence than to his nominal essence.</b> Chalmers splits the roles: the primary intension “picks out the watery stuff in a world”, while the secondary picks out H₂O in every world (TCM: <span class="pg">56–57</span>). And yes: for each of us, other people’s pain is like water.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Chalmers · pure and relational phenomenal concepts</div>
+  <p class="q">A pure phenomenal concept picks out phenomenal redness “directly in terms of its intrinsic phenomenal nature.” A relational one picks it out by its causes, as with “the phenomenal quality typically caused in normal subjects within my community by paradigmatic red things.” Yet “The property that is referred to need not be relational.” His own qualitative concept “plays little direct role in communicative practices. In that way, it resembles Wittgenstein’s ‘beetle in a box.’”</p>
+  <div class="src">CoC: <span class="pg">256</span>, <span class="pg">255</span>; TCM: <span class="pg">206</span>.</div>
+  <div class="why">Only one’s own case gives the pure concept. Everyone else’s experience reaches us through a relational one, which has the structure of “watery stuff”: a look-alike is possible, a wince with nothing felt, or with a different feeling. This is why Chalmers runs his arguments in the first person (“my zombie twin”), and why he needs an inference by analogy and simplicity to reach other people (TCM: <span class="pg">246</span>).</div>
+</div>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p>This is the epistemological horizon in Chalmers’s own vocabulary. The pure concept is available only where the experience is given. For every other mind the concept is relational, and what it refers to is known, not given. The asymmetry is in access, not in what experience is.</p>
+</div>
+
+<h2 id="ch6"><span class="n">C6</span>Other minds, zombies and machines</h2>
+<p class="lede">How Chalmers tells a conscious being from a zombie, whether a ball or a language model could be conscious, and whether humans say they are conscious because they learned to.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 21, second part</span><span class="st">“Secondly, how does Chalmers separate experience from the physical? For example, why is a moving ball not conscious, according to Chalmers? How does he distinguish a zombie, or a non-conscious being, from a conscious being? And then how does Chalmers find a brute fact for other people’s minds?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>He never flatly says that a ball is not conscious.</b> Experience goes with awareness, “direct availability for global control” (CoC: <span class="pg">20–22</span>), which a ball lacks. On his speculative double-aspect principle “experience is much more widespread than we might have believed”, and a thermostat might have “maximally simple experience” (<span class="pg">27</span>). A rock, though, “is not picked out as an information-processing system. It is simply picked out as an object” (TCM: <span class="pg">297–98</span>); a moving ball is in the same position.</p>
+  <p><b>From outside, a zombie cannot be told apart, by definition:</b> consciousness “is just not the sort of thing that can be measured directly” (CoC: <span class="pg">91</span>). But “There is little reason to believe that zombies exist in the actual world” (<span class="pg">107</span>), and functional duplicates with absent or inverted qualia are, on his view, “empirically and nomologically impossible” (<span class="pg">23–25</span>). For other minds there is no proof. The method is to note how experience lines up with physical states in one’s own case, posit the simplest laws, and apply them to others: “as good a solution to the problem of other minds as we are going to get” (TCM: <span class="pg">246</span>).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 22, first part</span><span class="st">“Well, for me experience is how I feel. But for me, others’ experience is the same as their structure and what they do.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Right about access, and Chalmers agrees; but access does not settle what their experience is.</b> When we wonder whether someone has a colour experience, “we are not wondering whether they are receiving environmental stimulation and processing it in a certain way” (TCM: <span class="pg">15</span>). Against the view that explaining behaviour explains everything, the reply he sets out is that it “may remove the third-person warrant (based on observation of others)”, but not “the crucial first-person warrant (from one’s own case)” (CoC: <span class="pg">114</span>). Holding that experience simply is structure and function is what he calls type-A materialism (<span class="pg">111</span>).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 23, first part</span><span class="st">“This still does not settle the problem. A really sophisticated machine with an LLM inside can say the same and act the same. So does it have experience? If experience originates only in biology, then what explicit property makes it experience?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Saying and acting the same cannot prove experience, and Chalmers agrees; but his candidate property is not biology.</b> It is fine-grained functional organization, “not the specific physical makeup of a system but the abstract pattern of causal interaction between its components” (CoC: <span class="pg">23</span>), at a grain “fine enough to determine behavioral capacities” (TCM: <span class="pg">247–48</span>). A language model gives similar outputs from a very different inner organization, so the principle does not apply to it either way. Even with the right property, the link would be a brute law that “cannot be derived from physical laws alone” (CoC: <span class="pg">17</span>).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 42</span><span class="st">“But then how do Kripke or Chalmers accept that others are conscious? You cannot feel others’ consciousness. How does he reject an AI claiming that it is conscious? Answer in 4–5 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>By plausibility, not proof.</b> Trusting reports “is not a principle that we can prove to be true, but it is antecedently much more plausible than the alternative”, and solipsism is rejected for its “great arbitrariness (why should only this person be conscious?)” (TCM: <span class="pg">216–17</span>). He holds that “silicon is just as apt as carbon as a substrate for consciousness”, but a language model’s claim counts for little because it was trained on “a giant corpus of people talking about consciousness”, so “The fact that it has learned to imitate those claims doesn’t carry a whole lot of weight”. He put current models at “somewhere under 10 percent” (Chalmers 2023) <span class="rep on">online</span>.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 43</span><span class="st">“‘Has actually been trained on a giant corpus of people talking about consciousness’: but this is actually exactly the point. Humans say they are conscious because they learn to do so? Answer in 4–5 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Chalmers concedes the deeper version of this point: on his own view, human reports can be explained without consciousness.</b> “My zombie twin does not have any conscious experience, but he claims that he does; at least, his detailed verbal reports sound the same as my own” (TCM: <span class="pg">173–76</span>). The difference he would draw is in how the words were attached: a child learns “pain” while hurting, while a model’s use of the word can be explained by copying. That difference is inferred from outside and leans on the unprovable report principle, so it lowers the weight of a model’s claim without showing that humans have something models lack. Chalmers rests his own case on the experience itself, which on his view partly makes up the belief: “the relation is partial constitution” (CoC: <span class="pg">302</span>).</p>
+</div>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p>For any subject other than oneself, consciousness is known, never given. The knowing rests on a report principle that Chalmers admits cannot be proved, and that cannot by itself tell a system that reports from one that imitates. The same principle is what the article relies on whenever it quotes a patient about his own experience (C7).</p>
+</div>
+
+<h2 id="ch7"><span class="n">C7</span>Chalmers inside the epistemological horizon</h2>
+<p class="lede">Charith’s critique that Chalmers can coherently claim only privileged access, and what follows if he is right.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 24</span><span class="st">“I don’t think Chalmers is building a strong case. 1) He cannot coherently separate experience, or the conscious, from the non-conscious. 2) Therefore, based on 1, he cannot coherently conceive zombies. 3) He cannot even tell coherently whether other people are conscious, so he cannot separate a zombie from a non-zombie; except me, others could be zombies. 4) So what is left is Descartes’s cogito: he is certain that he is thinking; I have access to my own thoughts …?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Part of the critique lands, but steps 2 and 3 cannot both be true.</b> If step 3 holds, structure and behaviour without consciousness are not ruled out by anything we know, which is exactly what “conceivable” means; Chalmers uses the problem of other minds this way (TCM: <span class="pg">102</span>). If step 2 holds, consciousness in others simply is structure and behaviour, so it can be checked, and step 3 fails.</p>
+  <p><b>Step 1 is right about tests, and Chalmers concedes it:</b> relying on criteria such as verbal report is “a leap into the epistemological unknown”, though “it may not be a big leap” (CoC: <span class="pg">92</span>). But lacking a test does not make a distinction incoherent. Getting from one to the other needs verificationism, or Wittgenstein’s demand for outward criteria, against which Chalmers holds that the concept of experience “is something of a primitive” (TCM: <span class="pg">22–23</span>). Step 4 is his own starting point: “we are surer of the existence of conscious experience than we are of anything else in the world” (TCM: <span class="pg">xiv–xv</span>).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 25</span><span class="st">“Who is this H.M.? Answer in just one sentence.” <i>(About the article’s use of H.M. in §09.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>H.M. was Henry Molaison, whose 1953 surgery removed parts of both medial temporal lobes and left him unable to form new long-term memories, which made him the most closely studied amnesic patient in neuroscience</b> <span class="rep">reported</span>.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 26</span><span class="st">“First, I didn’t give my four premises as one derived from another. Secondly, my point was that Chalmers is not saying anything new. The only way he can speak about experience is that he has access to his own experience, or at least that he is thinking, which is then Descartes. So the only coherent thing Chalmers can say is privileged access, or, as I say in the Correlationist Moment article, ‘the epistemological horizon’.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly right, and Chalmers would agree with part of it.</b> His case rests on first-person access: our knowledge that experience exists “derives primarily from our own case” (TCM: <span class="pg">102</span>). Nor does he claim the core idea is new: “Although there is nothing especially original about the idea that consciousness poses a hard problem, I was in the right place at the right time” (CoC: <span class="pg">xiv</span>). But only the first of his three layers of claims is pure access.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Layer</th><th>What Chalmers claims</th><th>In the article’s terms</th></tr></thead>
+  <tbody>
+    <tr><td>Access</td><td>There is experience, and it feels like this</td><td>The epistemological horizon: Descartes’s ground</td></tr>
+    <tr><td>Concepts</td><td>The full physical description of me does not entail my experience (the zombie twin, Mary)</td><td>Known, not given; but known is not incoherent, since all knowledge lies outside the moment (P3)</td></tr>
+    <tr><td>Inferences</td><td>Other minds, psychophysical laws, which systems are conscious</td><td>Beyond the horizon, by simplicity: his “leap” (CoC: <span class="pg">92</span>)</td></tr>
+  </tbody>
+</table></div>
+
+<div class="tx">
+  <div class="tn">Chalmers · leaving the horizon without God</div>
+  <p class="q">He begins by “giving myself the physical world for free”, and he relies on the principle “that people’s memories of their experiences are not radically incorrect, by and large”. The price is stated plainly: “Because rigorous intersubjective testing is impossible, we will never be quite as certain that our theories are on the right track.”</p>
+  <div class="src">TCM: <span class="pg">74–75</span>, <span class="pg">216–18</span>, <span class="pg">218</span>.</div>
+  <div class="why">Descartes left the cogito with God’s guarantee of memory, the reading of the Fifth Meditation cited in §18. Chalmers leaves it by trusting memory and report: the carrier that A1 says no moment gives. Unlike the correlationist, he does not hold that the horizon cannot be crossed; he crosses it. That makes him less an example of correlationism than a test case for this page.</div>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 27</span><span class="st">“Now this is not a metaphysically coherent argument, because when Chalmers makes a distinction between my experience and the physical description of it, he is emphasizing a metaphysical distinction, so Chalmers has to establish that first. OK, let’s assume he did it satisfactorily, and showed that there are two metaphysically distinct entities. But then he steps into Hume’s or Locke’s challenges about the regress in establishing cause and effect.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>He works in the opposite order: first a gap between concepts, then, by a separate premise, a claim about what exists (CoC: <span class="pg">109–10</span>).</b> Two concepts need not mean two things. Type-B materialists accept the conceptual claim and deny the metaphysical one: “the concept of consciousness is distinct from any physical or functional concepts, but we may discover empirically that these refer to the same thing in nature” (<span class="pg">115</span>). Even if he wins, he gets two kinds of property in one world, “basic properties over and above the properties invoked by physics” (<span class="pg">18</span>), not two entities.</p>
+  <p><b>On Hume he accepts the point rather than fighting it:</b> “one lesson from Hume and from modern science is that the same goes for any fundamental causal interactions, including those found in physics. Newtonian science reveals no causal nexus by which gravitation works” (CoC: <span class="pg">126</span>), and “there is something irreducible in the existence of laws and causation” (TCM: <span class="pg">86</span>). Locke is the closer ancestor: body, as far as we can conceive, is “only able to strike and affect body”, and God could “superadd” thinking to matter (<i>Essay</i> IV.iii.6) <span class="rep on">online</span>. Hume bites hardest in the other direction, on how experience causes behaviour: the constant conjunction “is nevertheless compatible with the absence of a causal connection”, and “if epiphenomenalism were true, we would have exactly the same evidence” (CoC: <span class="pg">131</span>).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 36</span><span class="st">“But then why does Chalmers say that my experience, what it is like to be me when sad, is not fully in a brain state, even mine? Say the mental state is M and the corresponding brain state is B. I cannot say for certain that B does not contain M, because B is outside the mental state, and what I can certainly speak about is only another mental state, M2. … For the reductionist, we have empirical evidence E1, E2 that leads to the conclusion that B contains M. But for Chalmers to say no, the only empirical evidence is his own reporting, that his M is more than B?” <i>(Shortened; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Chalmers does not claim to have looked into B and found M missing, and he concedes Charith’s point about B itself.</b> His premise compares two things inside the horizon, M and the physical description of B, and on Russellian monism B’s intrinsic nature, which physics does not describe, might contain M (CoC: <span class="pg">152</span>). But E1 and E2 do not show that B contains M either. Every stimulation and lesion result is predicted equally by “B is M” and by “B produces M by law”, and Chalmers accepts all of them in advance: “any two physically identical creatures will have qualitatively identical experiences” (TCM: <span class="pg">36–38</span>).</p>
+  <p><b>What tips reductionists toward identity is not the data but two further arguments.</b> One is simplicity, which Chalmers calls “a good reason” while holding that “when the arguments against materialism are there, Ockham’s razor cannot save it” (TCM: <span class="pg">169</span>). The other is causal closure, that “every microphysical state has a microphysical sufficient cause” (CoC: <span class="pg">125</span>), the reductionist’s strongest point. So the dispute is between two bridges beyond the horizon: inference to the best explanation for the reductionist, and the step from conceivable to possible for Chalmers.</p>
+</div>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p><b>A test case for A1.</b> Chalmers starts inside the epistemological horizon and leaves it by trusting the carrier: memory and report, “not radically incorrect, by and large”. His whole programme depends on what A1 says no moment gives (§09). A paragraph for §18 is proposed in C10.</p>
+  <p><b>A cost for §09.</b> The article treats H.M.’s words “at this moment everything looks clear to me” as evidence of what was given to him. If every other subject might be a zombie, the report is no evidence about experience at all, so the article needs the report principle Chalmers uses (TCM: <span class="pg">216–18</span>), stated as a premise rather than assumed.</p>
+  <p><b>P5a and P5b.</b> The parallel with E1 and E2 is exact. Interventions show dependence, which is P5a, “what the evidence shows most directly” (§08). Identity is P5b, “the stronger claim”, which §14 and §15 have to argue against rivals. Chalmers’s natural supervenience is an experiential form of such a rival: dependence by law, without identity.</p>
+</div>
+
+<h2 id="ch8"><span class="n">C8</span>Knowing what it is like: the passport colour</h2>
+<p class="lede">How anyone knows what a colour looks like, and why complete physical knowledge seems to leave something out.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 33</span><span class="st">“But then suddenly this problem came to my mind: how, or why, do I know what I know? For example, why or how do I know what it is like to see my passport’s cover colour? I might know the brain state and the physics of that colour, but still, as in Mary’s room, I am experiencing something more. How is that possible?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Knowing about a state and being in it are two different states.</b> The physics of the colour is known by description, in concepts carried in memory. The colour itself is had, and it is known only when one attends to it and forms a concept partly made of the experience. No description supplies that ingredient. What is disputed is whether the “something more” is a further fact about the world or only a further way of knowing the same brain state.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Chalmers · having is not yet knowing</div>
+  <p class="q">“No concepts are required to experience phenomenal redness, for example. Knowledge of facts requires belief, however, and belief requires the possession of concepts. So experience does not entail knowledge.” Knowing starts with attention: “a direct phenomenal concept is formed by attending to a quality and taking up that quality into a concept whose content mirrors the quality”. The experience is not evidence one reasons from: “the relation is partial constitution.”</p>
+  <div class="src">CoC: <span class="pg">300</span>, <span class="pg">268</span>, <span class="pg">302</span>.</div>
+  <div class="why">On this point Chalmers sides with P3 and with Metzinger, against Strawson’s “when it comes to experience, the having is the knowing” (2017: <span class="pg">3</span>). The passport gives a test. While one looks at it, the concept can be as fine as “a highly specific shade of phenomenal redness” is in Chalmers’s example; put away and recalled, what is left is vaguer: “Standing phenomenal concepts are usually more coarse-grained, picking out less specific qualities”, as “the difficulty of ‘holding’ in mind specific qualities as opposed to coarser categories when relevant visual experiences are not present” shows (CoC: <span class="pg">271</span>). Metzinger gives the reason: for the finest grain “we possess no transtemporal identity criteria” (2003: <span class="pg">604</span>). That is A1 in miniature: given now, known later, and known more coarsely.</div>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>What the “something more” is</th><th>The view</th></tr></thead>
+  <tbody>
+    <tr><td>A new fact</td><td>Physical truths do not entail it, so physicalism is false: Jackson 1982, who later gave up the conclusion, and Chalmers <span class="rep">reported</span></td></tr>
+    <tr><td>A new concept of an old fact</td><td>The gap “stems from the way we think about consciousness” (CoC: <span class="pg">305</span>); phenomenal concepts are special “because their referents—phenomenal states—serve as constituents of the concepts themselves” (<span class="pg">310</span>). Metzinger takes this line: what is presented is “that there currently is a certain brain state” (2003: <span class="pg">629</span>). Chalmers’s reply: for any proposed feature C, “either: 1. C is not physically explicable or 2. C does not explain our epistemic situation with regard to consciousness” (<span class="pg">312</span>)</td></tr>
+    <tr><td>A new ability</td><td>Knowing what it is like is being able to recognise, remember and imagine the colour (Lewis 1988; Nemirow 1990) <span class="rep">reported</span></td></tr>
+    <tr><td>The inside of the physical</td><td>Physics “says nothing about the intrinsic nature of these entities and properties”, and phenomenal properties are such that “arguably, they are the only intrinsic properties that we have direct knowledge of” (CoC: <span class="pg">133</span>, on Russell)</td></tr>
+    <tr><td>An illusion</td><td>The brain’s self-model depicts its own states as simple and ineffable, and the depiction misleads (Dennett 1991; Frankish 2016) <span class="rep">reported</span></td></tr>
+  </tbody>
+</table></div>
+
+<p>The brain evidence on how far colour knowledge reuses the colour system is mixed. Retrieving an object’s typical colour “does not require reactivation of brain regions that subserve color perception” (Chao &amp; Martin 1999), while a left fusiform region “highly responsive during color perception also showed greater activity for retrieving color than motor property knowledge” (Simmons et al. 2007) <span class="rep pm">PubMed</span>. Both studies tested people who learned colours by seeing them; a Mary’s knowledge would be verbal only.</p>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p>Chalmers and two of his physicalist opponents, Papineau and Block, share one picture of the concept: the experience is a constituent of it. Chalmers proposed it “without any associated ambition to support type-B materialism” (CoC: <span class="pg">310</span>). They agree on how the colour is known and disagree on what that shows. One pressure point for A1: Chalmers’s direct belief needs the experience present and attended, so it is his candidate for knowing inside the moment. The reply open to the article is Strawson’s, that introspection is “essentially retrospective—however short the time-lag” (2017: <span class="pg">142</span>).</p>
+</div>
+
+<h2 id="ch9"><span class="n">C9</span>Dependence without derivation</h2>
+<p class="lede">Why emergentism is not a middle way, how x can depend entirely on y without being explained by y, and Charith’s gold cube.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 34</span><span class="st">“So why is a non-reductionist yet related view, such as emergentism, not a viable option? Answer in 4–5 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Emergentism is possible, but it is not a middle way.</b> Weak emergence, as in flocking or life, works because the higher level can in principle be derived from the lower, which the zombie and Mary arguments deny for experience. Strong emergence “is best counted as a variety of property dualism”, since it “requires new fundamental laws in order that the emergent properties emerge” (TCM: <span class="pg">129–30</span>). It then meets Kim’s exclusion dilemma <span class="rep">reported</span>: either the emergent feeling acts on neurons, and “there is no evidence for such emergent principles of causation” (TCM: <span class="pg">378</span> n. 41), or it acts on nothing and is epiphenomenal. Either way it becomes, in Chalmers’s words, “a version of my view” (<span class="pg">378</span> n. 41).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 35</span><span class="st">“So what a red ball looks like cannot be explained by brain states. But we know that if we jumble a few molecules we will lose everything about what it is like to see red; it would change. So how do we explain this relation, where x depends entirely on y, yet we cannot completely explain x in terms of y? Are there any physical-world problems like this?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The relation is supervenience: dependence without derivation.</b> For Chalmers, “The necessary connection between physical structure and experience is ensured only by the laws of nature, and not by any logical or conceptual force” (TCM: <span class="pg">36–38</span>). Metzinger states the limit: supervenience “assumes asymmetrical bottom-up dependency without reducibility”, and “it is not an explanatory relation” (2003: <span class="pg">602</span>).</p>
+  <p><b>The dependence is real and fine-grained.</b> Stimulating colour-preferring sites in one patient’s brain “produced illusory ‘rainbows’” (Schalk et al. 2017), and one amino-acid difference in the red-cone pigment “explains the finding of two major groups in the distribution of colour matching among males with normal colour vision” (Winderickx et al. 1992) <span class="rep pm">PubMed</span>. Strictly, experience tracks the organized signal rather than particular molecules: a molecular change matters when it alters the signal, and any system with “the same fine-grained functional organization will have qualitatively identical experiences” (TCM: <span class="pg">248–49</span>).</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Physical case</th><th>Dependence without derivation?</th><th>What closes the gap</th></tr></thead>
+  <tbody>
+    <tr><td>The gas law, Chalmers’s own example</td><td>Pressure depends on temperature and volume by law, not by logic (TCM: <span class="pg">36–38</span>)</td><td>Derivation from molecular motion, so nothing is left over; hence “it is hard to find cases of natural supervenience on the set of physical properties without logical supervenience”</td></tr>
+    <tr><td>Newton’s gravity</td><td>The force depended exactly on mass and distance, with no mechanism offered (“hypotheses non fingo”) <span class="rep">reported</span></td><td>Nothing, at the bottom: physics takes some features as fundamental. When electromagnetism could not be explained mechanically, “Maxwell and others introduced electromagnetic charge and electromagnetic forces as new fundamental components”; of mass and space-time, “No attempt is made to explain these features in terms of anything simpler” (CoC: <span class="pg">16–17</span>)</td></tr>
+    <tr><td>Molecular shape</td><td>Chemistry depends entirely on quantum mechanics, yet Hund’s paradox “concerns the quantum mechanical explanation of handedness (chirality) of enantiomers” (Franklin &amp; Seifert), and on Lombardi’s objection the Born–Oppenheimer approximation “presumes the chemical fact (shape) that it sets out to explain” (as a 2023 review puts it) <span class="rep on">online</span></td><td>Disputed. Hendry argues that molecular structure strongly emerges; Franklin and Seifert reply that “a significant set of hurdles to reductionism can be overcome” <span class="rep on">online</span></td></tr>
+  </tbody>
+</table></div>
+
+<p>Chalmers’s reason why the parallels do not carry over: in each physical case what is missing is more structure, and what needs explaining is itself structure, but “from truths about structure and dynamics, one can deduce only further truths about structure and dynamics”, and “truths about consciousness are not truths about structure and dynamics” (CoC: <span class="pg">120</span>). That is also why vitalism collapsed: once physical processes “could perform the relevant functions, vitalist doubts melted away” (<span class="pg">15</span>).</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 37</span><span class="st">“But let’s take a gold cube and a ring. At the atomic level you cannot separate the cube from the ring, but primarily it is just gold. We would not say there is more than gold?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Chalmers agrees about the gold.</b> No atom is cube-shaped; shape belongs to the arrangement, and fixing “the distribution of every last particle across space and time” fixes “the macroscopic shape of all the objects in the world” (TCM: <span class="pg">35–36</span>). The test is whether, with every gold atom in place, the object could coherently be imagined a ring; it cannot. With every particle of a sad brain in place, Chalmers says the absence of the feeling can be imagined, and that is the crux. If it cannot, as Dennett holds, sadness is like shape; if it can, the physicalist must fall back on an identity that cannot be derived, like water and H₂O.</p>
+</div>
+
+<div class="box gold">
+  <h4>In the article’s terms (proposed)</h4>
+  <p>The cube and the atoms are both known: both are structure, reached from outside through carried concepts. Sadness and the brain are a different pair, one given and one known. The gold case compares known with known, and the mind case compares given with known, which is why the gold case feels so clean. The split of P5 into P5a and P5b already keeps the difference in view (C7).</p>
+</div>
+
+<h2 id="ch10"><span class="n">C10</span>What this page shows, and what it proposes</h2>
+<p class="lede">The findings of the Chalmers conversation, the changes they suggest for Parts One to Six of the article, and the reading it asked for.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Finding</th><th>Where it bears</th></tr></thead>
+  <tbody>
+    <tr><td>Chalmers holds that having an experience is not knowing it (CoC: <span class="pg">300</span>)</td><td>Support for P3 against Strawson 2017: <span class="pg">3</span> (§06)</td></tr>
+    <tr><td>Direct phenomenal concepts need the experience present; standing ones persist and are coarser (CoC: <span class="pg">268</span>, <span class="pg">271</span>)</td><td>A1, “given now, known later” (§09), with the pressure that a direct belief is formed inside the moment</td></tr>
+    <tr><td>His science of consciousness trusts memory and report as “not radically incorrect, by and large” (TCM: <span class="pg">216–18</span>)</td><td>A test case for A1 and the carrier (§09, §11, §18)</td></tr>
+    <tr><td>Treating H.M.’s words as evidence of what was given to him needs the same report principle</td><td>§09</td></tr>
+    <tr><td>Evidence of dependence cannot decide between identity and lawful dependence (TCM: <span class="pg">36–38</span>)</td><td>The split of P5 into P5a and P5b (§08, §14, §15)</td></tr>
+    <tr><td>Only one’s own case gives the pure phenomenal concept (CoC: <span class="pg">255–56</span>)</td><td>The epistemological horizon, in Chalmers’s vocabulary</td></tr>
+    <tr><td>The zombie premise rests on ideal conceivability, a standpoint no actual subject occupies (CoC: <span class="pg">143–45</span>)</td><td>Where the argument is weakest, in the article’s terms (C4)</td></tr>
+  </tbody>
+</table></div>
+
+<div class="box gold">
+  <h4>Proposals for the article’s Parts One to Six (not adopted)</h4>
+  <p><b>§18, a test case.</b> A paragraph for the precedents: ‘Chalmers is not a correlationist but a test case. His starting point is the epistemological horizon: our knowledge that experience exists “derives primarily from our own case” (TCM 102). He then crosses the horizon by trusting the carrier, relying on the principle “that people’s memories of their experiences are not radically incorrect, by and large” (TCM 216–18), and he concedes that “rigorous intersubjective testing is impossible” (TCM 218). His science of consciousness depends at every step on what A1 says no moment gives.’</p>
+  <p><b>§09, the report principle.</b> Where §09 treats H.M.’s words as evidence of what was given to him, state the principle the inference needs: that reports of experience are by and large accurate, which Chalmers calls “not a principle that we can prove to be true” (TCM 216–17).</p>
+  <p><b>§06, P3.</b> Add Chalmers to the support: “So experience does not entail knowledge” (CoC 300), against Strawson’s “the having is the knowing”. Note the pressure from his direct phenomenal beliefs (CoC 268, 302) and the reply from Strawson 2017: 142.</p>
+  <p><b>§08, P5.</b> Note that the evidence for P5a is predicted equally by lawful dependence without identity, which Chalmers calls natural supervenience (TCM 36–38), so P5b must be argued, as §14 and §15 already do, and not read off P5a.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 28</span><span class="st">“More advanced and critical books on and against the hard problem of consciousness that are not in the folders.” <i>(Asked with an earlier reading list attached; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Both folders were checked first, and most of the standard secondary literature is already held.</b> The books that are not are listed under <a href="#reading">Further reading</a>, as “On and against the hard problem”. If only three: the Block and Stalnaker article with Soames, then Kammerer, then Gendler and Hawthorne.</p>
+</div>
+
+<div class="card kh">
+  <div class="tag">To check before use</div>
+  <p>The TCM page numbers, located through the index because the held 2021 reprint prints none. Chalmers 2023 against the published <i>Boston Review</i> text. The molecular-structure claims against Hendry, Lombardi, and Franklin and Seifert. Hume, Kripke, Lewis, Loar, Papineau, Stoljar, Dennett and Frankish against held editions. The project notes <i>chalmers-hard-problem-verified-passages</i> and <i>chalmers-phenomenal-concepts-verified-passages</i> hold the passages, the second for C8.</p>
+</div>
+
+<h2 id="reading"><span class="n">C11</span>Further reading</h2>
+<p class="lede">The two Chalmers books in the library, and the books on and against the hard problem that are not in it yet.</p>
+
+<h3 class="br">In the library</h3>
+<div class="reads">
+  <div class="rc bk"><span class="rk">Consciousness</span><span class="rt">Chalmers (1996)</span><span class="rd"><i>The Conscious Mind</i>, 2021 reprint. Natural supervenience, the paradox of phenomenal judgement, other minds.</span></div>
+  <div class="rc bk"><span class="rk">Consciousness</span><span class="rt">Chalmers (2010)</span><span class="rd"><i>The Character of Consciousness</i>. The three arguments, conceivability, phenomenal concepts.</span></div>
+</div>
+
+<h3 class="br">On and against the hard problem · not in the library</h3>
+<div class="reads">
+  <div class="rc nx"><span class="rk">Method</span><span class="rt">Block &amp; Stalnaker (1999)</span><span class="rd">“Conceptual Analysis, Dualism, and the Explanatory Gap”, <i>Philosophical Review</i> 108: 1–46. Charith’s mismatch objection in its strongest form (C3).</span></div>
+  <div class="rc nx"><span class="rk">Method</span><span class="rt">Block (2007)</span><span class="rd"><i>Consciousness, Function, and Representation</i>, vol. 1. His physicalism, and “the harder problem”.</span></div>
+  <div class="rc nx"><span class="rk">Method</span><span class="rt">Stalnaker (2008)</span><span class="rd"><i>Our Knowledge of the Internal World</i>. The knowledge argument, acquaintance and essence.</span></div>
+  <div class="rc nx"><span class="rk">Method</span><span class="rt">Soames (2005)</span><span class="rd"><i>Reference and Description</i>. Against the two-dimensional semantics behind premise 3 (C4).</span></div>
+  <div class="rc nx"><span class="rk">Modality</span><span class="rt">Gendler &amp; Hawthorne (eds.) (2002)</span><span class="rd"><i>Conceivability and Possibility</i>. Chalmers, Yablo and Stalnaker on the step from conceivable to possible (C4).</span></div>
+  <div class="rc nx"><span class="rk">Zombies</span><span class="rt">Kirk (2005, 2013)</span><span class="rd"><i>Zombies and Consciousness</i>; <i>The Conceptual Link from Physical to Mental</i>. The philosopher who introduced zombies argues they are impossible.</span></div>
+  <div class="rc nx"><span class="rk">Physicalism</span><span class="rt">Perry (2001)</span><span class="rd"><i>Knowledge, Possibility, and Consciousness</i>. Physicalist replies to the zombie and Mary.</span></div>
+  <div class="rc nx"><span class="rk">Illusionism</span><span class="rt">Kammerer (2026)</span><span class="rd"><i>House of Mirrors: The Illusion of Phenomenal Consciousness</i>. Its “Meta-Cartesianism” is a direct opponent of the epistemological horizon.</span></div>
+  <div class="rc nx"><span class="rk">Illusionism</span><span class="rt">Frankish (ed.) (2017)</span><span class="rd"><i>Illusionism as a Theory of Consciousness</i>. The target paper, with replies.</span></div>
+  <div class="rc nx"><span class="rk">Illusionism</span><span class="rt">Dennett (2005)</span><span class="rd"><i>Sweet Dreams</i>. Against the “zombic hunch” and Mary.</span></div>
+  <div class="rc nx"><span class="rk">Physicalism</span><span class="rt">Carruthers (2019)</span><span class="rd"><i>Human and Animal Minds</i>. A global workspace with phenomenal concepts, and no extra fact left over.</span></div>
+  <div class="rc nx"><span class="rk">Physicalism</span><span class="rt">Pereboom (2011)</span><span class="rd"><i>Consciousness and the Prospects of Physicalism</i>. Introspection may misrepresent experience; Russellian monism taken seriously.</span></div>
+  <div class="rc nx"><span class="rk">Mary</span><span class="rt">Ludlow, Nagasawa &amp; Stoljar (eds.) (2004)</span><span class="rd"><i>There’s Something About Mary</i>. The standard collection, with Jackson’s later papers.</span></div>
+  <div class="rc nx"><span class="rk">Monism</span><span class="rt">Alter &amp; Nagasawa (eds.) (2015)</span><span class="rd"><i>Consciousness in the Physical World</i>. Russellian monism, the option Chalmers leaves open (C4).</span></div>
+  <div class="rc nx"><span class="rk">Monism</span><span class="rt">Goff (2017)</span><span class="rd"><i>Consciousness and Fundamental Reality</i>. The academic version of <i>Galileo’s Error</i>.</span></div>
+  <div class="rc nx"><span class="rk">Panpsychism</span><span class="rt">Brüntrup &amp; Jaskolla (eds.) (2017)</span><span class="rd"><i>Panpsychism: Contemporary Perspectives</i>, with Chalmers on the combination problem.</span></div>
+  <div class="rc nx"><span class="rk">Panpsychism</span><span class="rt">Roelofs (2019)</span><span class="rd"><i>Combining Minds</i>. How small experiences could add up to one subject.</span></div>
+  <div class="rc nx"><span class="rk">Dualism</span><span class="rt">Koons &amp; Bealer (eds.) (2010)</span><span class="rd"><i>The Waning of Materialism</i>. The strongest anti-materialist anthology.</span></div>
+  <div class="rc nx"><span class="rk">Dualism</span><span class="rt">Robinson (2016)</span><span class="rd"><i>From the Knowledge Argument to Mental Substance</i>. From Mary to substance dualism.</span></div>
+  <div class="rc nx"><span class="rk">Mysterianism</span><span class="rt">McGinn (1991)</span><span class="rd"><i>The Problem of Consciousness</i>. The problem is real, and may be beyond us.</span></div>
+  <div class="rc nx"><span class="rk">Subjectivity</span><span class="rt">Nagel (1986, 2012)</span><span class="rd"><i>The View from Nowhere</i>; <i>Mind and Cosmos</i>. The split behind the epistemological horizon.</span></div>
+  <div class="rc nx"><span class="rk">Phenomenology</span><span class="rt">Thompson (2007)</span><span class="rd"><i>Mind in Life</i>. The explanatory gap recast as a body–body problem.</span></div>
+  <div class="rc nx"><span class="rk">Phenomenology</span><span class="rt">Mensch (2026)</span><span class="rd"><i>An Ontological Solution to the Mind–Body Problem: Consciousness and Recursion</i>. New, and not yet reviewed.</span></div>
+  <div class="rc nx"><span class="rk">Reference</span><span class="rt">Kriegel (ed.) (2020)</span><span class="rd"><i>The Oxford Handbook of the Philosophy of Consciousness</i>. Survey chapters from both sides.</span></div>
+</div>
+
+<h2 id="todo"><span class="n">C12</span>What remains to do</h2>
+<p class="lede">A decision for Charith, and the checks to make before anything here goes into the article.</p>
+
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Decide on Chalmers in §18.</b><span>Add the test-case paragraph proposed in C10, and state the report principle that §09’s use of H.M. needs.</span></div><div class="v mid">Charith’s call</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Check this page’s sources.</b><span>The TCM pages against an edition that prints them; Chalmers 2023 against the <i>Boston Review</i> text; the papers on molecular structure; the philosophers marked reported against held editions (C10).</span></div><div class="v ok">To check</div></div>
+
+<div class="foot" id="sources">
+  <h4>Books in the library</h4>
+  <ul>
+    <li>Chalmers, D. J. 2021 [1996]. <i>The Conscious Mind: In Search of a Fundamental Theory</i>. New York: Oxford University Press. Cited by the 1996 page numbers, located through the book’s index.</li>
+    <li>Chalmers, D. J. 2010. <i>The Character of Consciousness</i>. New York: Oxford University Press. Chapter 7 with F. Jackson.</li>
+    <li>Metzinger, T. 2003. <i>Being No One: The Self-Model Theory of Subjectivity</i>. Cambridge, MA: MIT Press. Quoted from verified project notes.</li>
+    <li>Strawson, G. 2017. <i>The Subject of Experience</i>. Oxford: Oxford University Press. Quoted from verified project notes.</li>
+  </ul>
+  <h4 style="margin-top:22px">Checked on PubMed (abstracts)</h4>
+  <ul class="doi">
+    <li>Bryant, R. A. and McConkey, K. M. 1989. <i>Journal of Abnormal Psychology 98</i>. <a href="https://doi.org/10.1037//0021-843x.98.3.326">doi:10.1037//0021-843x.98.3.326</a></li>
+    <li>Chao, L. L. and Martin, A. 1999. <i>Journal of Cognitive Neuroscience 11</i>. <a href="https://doi.org/10.1162/089892999563229">doi:10.1162/089892999563229</a></li>
+    <li>Edwards, M. J. et al. 2012. <i>Brain 135</i>. <a href="https://doi.org/10.1093/brain/aws129">doi:10.1093/brain/aws129</a></li>
+    <li>Feinstein, J. S. et al. 2011. <i>Current Biology 21</i>. <a href="https://doi.org/10.1016/j.cub.2010.11.042">doi:10.1016/j.cub.2010.11.042</a></li>
+    <li>Feinstein, J. S. et al. 2013. <i>Nature Neuroscience 16</i>. <a href="https://doi.org/10.1038/nn.3323">doi:10.1038/nn.3323</a></li>
+    <li>ffytche, D. H. and Zeki, S. 2011. <i>Brain 134</i>. <a href="https://doi.org/10.1093/brain/awq305">doi:10.1093/brain/awq305</a></li>
+    <li>Henningsen, P. et al. 2018. <i>Psychosomatic Medicine 80</i>. <a href="https://doi.org/10.1097/PSY.0000000000000588">doi:10.1097/PSY.0000000000000588</a></li>
+    <li>Perez, D. L. et al. 2021. <i>NeuroImage: Clinical 30</i>. <a href="https://doi.org/10.1016/j.nicl.2021.102623">doi:10.1016/j.nicl.2021.102623</a></li>
+    <li>Raviskanthan, S. et al. 2022. <i>Survey of Ophthalmology 67</i>. <a href="https://doi.org/10.1016/j.survophthal.2021.03.002">doi:10.1016/j.survophthal.2021.03.002</a></li>
+    <li>Schalk, G. et al. 2017. <i>PNAS 114</i>. <a href="https://doi.org/10.1073/pnas.1713447114">doi:10.1073/pnas.1713447114</a></li>
+    <li>Simmons, W. K. et al. 2007. <i>Neuropsychologia 45</i>. <a href="https://doi.org/10.1016/j.neuropsychologia.2007.05.002">doi:10.1016/j.neuropsychologia.2007.05.002</a></li>
+    <li>Sincich, L. C. et al. 2004. <i>Nature Neuroscience 7</i>. <a href="https://doi.org/10.1038/nn1318">doi:10.1038/nn1318</a></li>
+    <li>Vuilleumier, P. et al. 2001. <i>Brain 124</i>. <a href="https://doi.org/10.1093/brain/124.6.1077">doi:10.1093/brain/124.6.1077</a></li>
+    <li>Werring, D. J. et al. 2004. <i>Psychological Medicine 34</i>. <a href="https://doi.org/10.1017/S0033291703008985">doi:10.1017/S0033291703008985</a></li>
+    <li>Winderickx, J. et al. 1992. <i>Nature 356</i>. <a href="https://doi.org/10.1038/356431a0">doi:10.1038/356431a0</a></li>
+    <li>Zeki, S. and ffytche, D. H. 1998. <i>Brain 121</i>. <a href="https://doi.org/10.1093/brain/121.1.25">doi:10.1093/brain/121.1.25</a></li>
+  </ul>
+  <h4 style="margin-top:22px">Checked online</h4>
+  <ul>
+    <li>Chalmers, D. J. 2023. “Could a Large Language Model Be Conscious?” <i>Boston Review</i>, 9 August 2023; arXiv:2303.07103 (<a href="https://arxiv.org/abs/2303.07103">arxiv.org</a>). Quoted from the abstract and a fetched copy of the arXiv text.</li>
+    <li>Locke, J. <i>An Essay Concerning Human Understanding</i> IV.iii.6, as quoted in the supplement to “John Locke”, <i>Stanford Encyclopedia of Philosophy</i> (<a href="https://plato.stanford.edu/entries/locke/supplement.html">plato.stanford.edu</a>).</li>
+    <li>Franklin, A. and Seifert, V., on the problems of molecular structure and the measurement problem (<a href="https://doi.org/10.1086/715148">doi:10.1086/715148</a>; preprint at <a href="https://philarchive.org/archive/FRATPO-82">philarchive.org</a>).</li>
+    <li>A 2023 review of Hendry’s and Lombardi’s arguments for emergence in chemistry, <i>Foundations of Chemistry</i> (<a href="https://doi.org/10.1007/s10698-023-09479-6">doi:10.1007/s10698-023-09479-6</a>).</li>
+    <li>Seifert, V., on Hendry’s account of the strong emergence of molecular structure (<a href="https://philarchive.org/archive/SEITSE">philarchive.org</a>).</li>
+  </ul>
+  <h4 style="margin-top:22px">Reported, not checked here</h4>
+  <ul>
+    <li><span class="rep">reported</span> From the conversation or general knowledge, not checked here: Block 1995 on access and phenomenal consciousness; Block and Stalnaker 1999, as discussed in CoC chapter 7; Dennett 1991, <i>Consciousness Explained</i>, held but not checked; Frankish 2016, “Illusionism as a Theory of Consciousness”, and 2007, “The Anti-Zombie Argument”; Hume, <i>Enquiry concerning Human Understanding</i> §2 and <i>Treatise</i> 1.2.2.8; Jackson 1982, “Epiphenomenal Qualia”, and his later rejection of its conclusion; Kim on causal exclusion; Kripke 1980, <i>Naming and Necessity</i>; Lewis 1988, “What Experience Teaches”; Loar 1990, “Phenomenal States”; Nemirow 1990; Newton, the General Scholium of 1713; Papineau 2002, <i>Thinking about Consciousness</i>, held but not checked; Stoljar 2006, <i>Ignorance and Imagination</i>, held but not checked; the facts about H.M., for which Corkin 2013 is held but was not checked here.</li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>Charith’s questions 18–43 are his, including the mismatch objection (C3), the four-point critique, the claim that Chalmers can coherently say no more than the epistemological horizon allows, the M–B asymmetry (C7) and the gold cube (C9). The framework the page applies, tp, the epistemological horizon, the given/known split, P1–P5 and A1–A5, is set out in <i>The Correlationist Moment</i>, with its own attribution. The answers, the reading of Chalmers as a test case for A1 and the organisation of this page were worked out with Claude in November 2026, from <i>The Conscious Mind</i> and <i>The Character of Consciousness</i>, abstracts checked on PubMed and the sources checked online.</p>
+</div>
+
+</div>
+<script>
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&]notes=on(&|$)/.test(q)) localStorage.setItem('lyceum-notes', 'on');
+    if (/[?&]notes=off(&|$)/.test(q)) localStorage.removeItem('lyceum-notes');
+    if (localStorage.getItem('lyceum-notes') !== 'on') return;
+  } catch (e) { return; }
+  var c = document.createElement('script');
+  c.type = 'application/json'; c.className = 'js-hypothesis-config';
+  c.textContent = JSON.stringify({ openSidebar: false, showHighlights: 'always' });
+  document.head.appendChild(c);
+  var s = document.createElement('script');
+  s.src = 'https://hypothes.is/embed.js'; s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

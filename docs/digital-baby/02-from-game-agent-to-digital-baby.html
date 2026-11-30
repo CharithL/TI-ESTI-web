@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Game Agent to Digital Baby — AlphaGo, core knowledge and the womb</title>
+<meta name="description" content="Charith’s 75 messages from the conversation that turned CHARITH from an ARC game agent into a digital baby: AlphaZero, how people learn concepts, core knowledge, and the design and testing of a simulated womb.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* evidence labels, as the chat used them */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  /* page 02: the Stage 0 figure */
+  .fig .lay{stroke-width:1.4}
+  .fig .lay.w{fill:var(--vl-bg);stroke:var(--vl)}
+  .fig .lay.b{fill:var(--rule-2);stroke:var(--ink-3)}
+  .fig .lay.r{fill:var(--kh-bg);stroke:var(--kh)}
+  .fig .lay.e{fill:var(--panel);stroke:var(--ink-3);stroke-dasharray:6 5}
+  .fig .it{font-size:12.5px;font-weight:700;fill:var(--ink)}
+  .fig .i{font-size:12px;fill:var(--ink-2)}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+  .fig .ar.d{stroke-dasharray:4 4}
+  .fig .al{font-size:11px;font-weight:600;fill:var(--ink-3)}
+  .fig .ahp{fill:var(--ink-3)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<style>
+.baby-banner{position:relative;display:block;width:100%;height:clamp(190px,27vw,320px);
+margin:0 0 28px;overflow:hidden;background:#1f130a;isolation:isolate}
+.baby-banner img{border:0;max-width:none}
+.baby-banner .baby-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+filter:blur(1.5px) saturate(.8) brightness(.42)}
+.baby-banner .baby-fg{position:absolute;top:0;bottom:0;right:clamp(14px,7vw,110px);height:100%;width:auto;
+max-width:52%;object-fit:contain;box-shadow:0 0 48px rgba(0,0,0,.55)}
+.baby-banner .baby-shade{position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(20,11,4,.82),rgba(20,11,4,.16) 58%),
+linear-gradient(0deg,rgba(20,11,4,.5),transparent 42%)}
+.baby-banner .baby-home{position:absolute;z-index:2;left:clamp(16px,4.5vw,52px);top:50%;transform:translateY(-50%);
+font:700 clamp(2rem,4.8vw,3.5rem)/1 Constantia,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+color:#fbf2e3;text-decoration:none;text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.baby-banner .baby-home span{color:#e8b27a;font-weight:400}
+.baby-banner .baby-home:hover{color:#e8b27a}
+.baby-banner .baby-cap{position:absolute;z-index:2;right:14px;bottom:9px;margin:0;max-width:62%;text-align:right;
+font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacing:.04em;color:rgba(247,236,218,.7)}
+@media (max-width:640px){
+.baby-banner{height:clamp(150px,42vw,210px)}
+.baby-banner .baby-fg{max-width:60%;right:10px}
+.baby-banner .baby-home{font-size:1.75rem;left:15px}
+.baby-banner .baby-cap{display:none}}
+@media print{.baby-banner{display:none}}
+</style>
+<div class="baby-banner">
+  <img class="baby-bg" src="assets/banner-bg.jpg" alt="" aria-hidden="true">
+  <img class="baby-fg" src="assets/banner/02-from-game-agent-to-digital-baby.jpg" alt="Robert Fludd, the threefold vision of the soul, from Utriusque cosmi historia, 1619">
+  <div class="baby-shade"></div>
+  <a class="baby-home" href="./" title="Digital Baby — all pages">Digital <span>Baby</span></a>
+  <p class="baby-cap">Robert Fludd, the threefold vision of the soul, from Utriusque cosmi historia, 1619</p>
+</div>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">CHARITH</span> <span class="ch">Research chat · 2</span> <span class="nm">From Game Agent to Digital Baby</span></h1>
+  <p class="sub">The conversation that turned CHARITH from an ARC game agent into a digital baby: what it shares with AlphaZero, how people learn concepts, what babies know before language, and how a simulated womb was designed, built and tested.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">CHARITH began this conversation as a game-playing agent and ended it as a digital baby. The turn came from the evidence: people build concepts from a few built-in core systems and a caregiver, not from frozen text. So the language model became the parent, and the first stage became a womb in which CHARITH learns its own body before it hears a word.</p>
+  <p>The page records Charith’s 75 messages in the conversation “AlphaGo and AlphaZero models”, held in this project in November 2026 and last updated on 27 November. On 17 November, partway through, Charith abandoned the ARC-AGI-3 game to build the language baby, and the project was rewritten around it. Substantive questions are quoted and answered. Messages that only moved the work along, such as “continue”, an attached report or a request for a message to Claude Code, are summarised in the tables headed “working steps”.</p>
+  <p><b>Citations.</b> Book page numbers are printed pages of books in Charith’s neuro, cognitive-development and robotics folders, as quoted in the chat; they were not re-checked here. Papers listed under Sources with a DOI, PubMed or PMC identifier were looked up on PubMed on 29 November 2026. Seven research reports were reviewed in the chat; they are summarised, not reproduced. Results from the ARC agent and from Stage 0 are as measured in the chat or as Claude Code reported them; the Stage 0 code is in Charith’s local repository and was not inspected for this page. Evidence labels, where the chat used them: <span class="ev e">Established</span> <span class="ev s">Supported</span> <span class="ev p">Speculative</span> <span class="ev o">Overclaimed</span> <span class="ev c">Contested</span>. Charith’s questions are his; spelling is lightly edited.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> It does not show that CHARITH can learn language, or that the womb stage works: when the conversation ended, the central Stage 0 result, whether the womb teaches the body map anything that spontaneous activity alone does not, was still being tested. The ARC numbers were measured offline with the goals supplied. Design proposals are the chat’s; B10 says which of them Charith adopted.</div>
+
+<div class="reads">
+  <a class="rc" href="01-the-red-rose-and-the-shared-membrane.html"><span class="rk">The other chat</span><span class="rt">The Red Rose and the Shared Membrane</span><span class="rd">Hebbian learning: why an association needs a shared neuron, and how the brain builds its sensory maps. Question 46 here quotes its last answer.</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The questions</div>
+  <ol>
+    <li><a href="#b1"><b>B1</b>AlphaGo, AlphaZero and a symbolic MuZero</a></li>
+    <li><a href="#b2"><b>B2</b>How people learn concepts, and the causal core</a></li>
+    <li><a href="#b3"><b>B3</b>Core knowledge</a></li>
+    <li><a href="#b4"><b>B4</b>The turn: from game agent to digital baby</a></li>
+    <li><a href="#b5"><b>B5</b>The self, the womb, and what birth hands on</a></li>
+    <li><a href="#b6"><b>B6</b>Designing Stage 0</a></li>
+    <li><a href="#b7"><b>B7</b>Running Stage 0</a></li>
+    <li><a href="#b8"><b>B8</b>What makes humans human</a></li>
+    <li><a href="#b9"><b>B9</b>A different bet: Agüera y Arcas</a></li>
+    <li><a href="#b10"><b>B10</b>What the chat decided</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol>
+    <li><a href="#reading"><b>B11</b>Further reading</a></li>
+    <li><a href="#todo"><b>B12</b>What remains to do</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ B1 -->
+<h2 id="b1"><span class="n">B1</span>AlphaGo, AlphaZero and a symbolic MuZero</h2>
+<p class="lede">Where the conversation started: how DeepMind’s game players differ from CHARITH, and the one idea worth taking from them.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 1</span><span class="st">“So what are AlphaGo and AlphaZero models? Are they different from my architecture?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Very different: close to opposite bets about where intelligence comes from. But Path 6 has the same basic shape as MuZero.</b> All four combine a network’s intuition with tree search. AlphaGo (2016) learned from about 30 million positions of expert games, then from self-play, with a value network guiding Monte Carlo tree search, and beat Lee Sedol 4–1. AlphaGo Zero (2017) used no human games, only the rules, and beat the original 100–0. AlphaZero (2017–18) played chess, shogi and Go, running about 800 simulated futures per move during self-play over tens of millions of games, about 44 million for chess. MuZero (2019–20) is not given the rules: it learns its own model of what happens when it acts, and plans inside that model.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th></th><th>AlphaZero and MuZero</th><th>CHARITH, Path 6</th></tr></thead>
+  <tbody>
+    <tr><td>Rules</td><td>AlphaZero is handed a perfect simulator; MuZero learns an unreadable neural model</td><td>Worked out during play, as C2 hypotheses and C1 expansions</td></tr>
+    <tr><td>Goal</td><td>Given</td><td>Must be discovered</td></tr>
+    <tr><td>Starting knowledge</td><td>Nothing beyond the rules</td><td>Core-knowledge priors, and the language model’s pretraining</td></tr>
+    <tr><td>Practice</td><td>Tens of millions of games per game</td><td>Tens of actions per level; a human takes about 21</td></tr>
+    <tr><td>Perception</td><td>Raw board numbers into a deep network</td><td>Objects and relations, translated into text</td></tr>
+    <tr><td>Lookahead</td><td>Tree search over hundreds of simulations</td><td>The Planner: one language-model call imagining the sequence</td></tr>
+    <tr><td>Learns from</td><td>Results across millions of games</td><td>The prediction ledger against what happened, within one episode</td></tr>
+    <tr><td>Generality</td><td>One method, but each trained network knows one game</td><td>One agent for unseen games</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ans">
+  <p><b>The real difference is the question each answers.</b> AlphaZero asks how to play a known game superbly given unlimited practice. ARC-AGI-3 asks what the game is, what counts as winning, and whether you can get there in about as many moves as a human; even the sample-efficient EfficientZero needs about 100,000 moves, some two hours of play, per Atari game. Raw grids work for AlphaZero, which sees one kind of board millions of times, and fail for a language model that gets one look, so CHARITH’s structured perception does the job AlphaZero’s training does. Paths 3 and 4 were closest to this family and hit its limits: no transfer, and a training-compute bottleneck.</p>
+  <p><b>The overlap:</b> CHARITH’s core-knowledge perception is MuZero’s representation network, the Modeler its dynamics model (in words, from a handful of actions), the Planner its tree search, and the Validator and prediction ledger its training loss. CHARITH is, in effect, a symbolic MuZero that learns from a few examples.</p>
+  <p><b>The idea worth borrowing:</b> AlphaZero’s lookahead is carried out, not imagined, because the search runs a simulator. CHARITH’s Planner was a language model simulating in its head, and tracking state over many steps is where language models are weakest: Path 5 would say “move right” while cycling through actions 1-2-3-4. The fix is for the Modeler to write its world model as code, a <code>step(state, action)</code> and an <code>is_goal(state)</code>, plan over it with ordinary search, and test the code against the prediction ledger. Code World Models, in which a language model turns rules and trajectories into an executable Python model solved by search, matched or beat Gemini 2.5 Pro in 9 of 10 games, though it was given written rules; WorldCoder (NeurIPS 2024) builds such a program from interaction alone.</p>
+  <p><b>Where ARC-AGI-3 stood.</b> The 2025 preview was won by StochasticGoose (Tufa Labs) at 12.58%, with reinforcement learning on convolutional networks. By the 2026 Milestone 1 the same team had switched: its agent ran Qwen 3.6 27B locally, with the game state held as Python variables in a live code session, and found that hand-crafted tools reduced performance while multimodality and better base models helped. The ARC Prize results page, as the chat read it, listed Claude Haiku 5.5 at 2.82%, Claude Sonnet 5.5 at 72.44% and Claude Fable 5.2 at 97.72%, and GPT-6 Astra at 62.7% on the standard harness against 99.9% with its provider’s adapter: evidence that architecture and scale both matter.</p>
+</div>
+
+<!-- ============================================================ B2 -->
+<h2 id="b2"><span class="n">B2</span>How people learn concepts, and the causal core</h2>
+<p class="lede">What the neuro folder says about learning, storing and using concepts, what was built from it, and what it did to the game agent.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 2</span><span class="st">“So how would a human learn concepts, memorise them and use them? Read the folder and try to find useful facts that can be implemented here.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>People start with a few built-in concepts and a library of schemas, general patterns from past situations.</b> They act to test one guess at a time, and surprise, the gap between what they predicted and what happened, decides what they learn, where they explore next and when an event ends. New facts are stored quickly as specific episodes and then replayed offline into general rules. When a new situation fits a schema they already have, one exposure is enough. To use a concept they pull out only the part the current goal needs, and imagine the outcome before acting. Eleven findings, each matched to a part of CHARITH:</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Finding</th><th>In people</th><th>For CHARITH</th></tr></thead>
+  <tbody>
+    <tr><td>1 · Surprise teaches</td><td>A cue that adds nothing to an existing prediction learns almost nothing, “blocking” (<i>Oxford Handbook of Human Memory</i>, ch. 12: <span class="pg">335–37</span>).</td><td>Credit an effect to an action only if it follows that action more often than others; whatever changes after every action, such as a step counter, is background; one ledger row per action and context.</td></tr>
+    <tr><td>2 · Explore where the map is wrong</td><td>O’Keefe and Nadel’s “misplace” signal drives exploration toward a mismatch until the map is updated (<span class="pg">2</span>, <span class="pg">94–95</span>); rats that explored a maze without food did as well as fed rats once food appeared (<i>Learning and Memory</i>, ch. 1.06: <span class="pg">88</span>).</td><td>Keep a list of objects the model cannot yet predict, act to clear it, stop exploring when it is empty, and save the state graph to plan as soon as the goal is known.</td></tr>
+    <tr><td>3 · Knowledge first, data for the rest</td><td>With a hint that activated relevant knowledge, people learned the rule it supported in about 8 examples and one it did not in about 28 (Murphy: <span class="pg">148–50</span>); COVIS runs an explicit rule-tester beside an implicit learner (<i>Handbook of Categorization</i>, ch. 25: <span class="pg">552–61</span>).</td><td>The language model explains what it can and only the leftovers go to a cheap statistical learner; weight the two by how well each predicts.</td></tr>
+    <tr><td>4 · One rule at a time</td><td>In the Wisconsin Card Sorting Test the rule switches unannounced, and prefrontal patients keep the old one (Funahashi: <span class="pg">230–32</span>).</td><td>One active hypothesis with three to five candidates ready; when an action’s effects are inconsistent, look for one context variable that splits them, the tr87 dial case.</td></tr>
+    <tr><td>5 · Group by what things do</td><td>Things that play the same role come to be represented alike (<i>Oxford Handbook</i>, ch. 7: <span class="pg">185–96</span>); people generalise along the features that varied (Tenenbaum &amp; Griffiths 2001: <span class="pg">633–34</span>).</td><td>Tag objects by role (blocks, changes when touched, moves with the player) as well as by colour and shape.</td></tr>
+    <tr><td>6 · Fast episodes, slow rules</td><td>The hippocampus stores episodes quickly and cortex extracts rules slowly (<i>Oxford Handbook</i>, ch. 8: <span class="pg">226–32</span>); rats with a schema learned new pairs in one trial (<i>Learning and Memory</i>, ch. 3.08: <span class="pg">127</span>).</td><td>An append-only episode log beside the rules; load the best-matching schema before exploring.</td></tr>
+    <tr><td>7 · Events end where predictions fail</td><td>People keep their model of an event while it predicts well (<i>Oxford Handbook</i>, ch. 18: <span class="pg">499–512</span>).</td><td>While ledger error is low, act without calling the language model; when it spikes, summarise the event and call the Modeler.</td></tr>
+    <tr><td>8 · Update in use; archive, don’t delete</td><td>Recalling a memory makes it open to change (Rudy, ch. 14: <span class="pg">271–75</span>).</td><td>Update the rule just used in place; archive a failed rule with its context.</td></tr>
+    <tr><td>9 · What mattered is decided afterwards</td><td>A later significant event improves memory for earlier related items (<i>Oxford Handbook</i>, ch. 20: <span class="pg">561–64</span>; <i>Engrams</i>: <span class="pg">119</span>, <span class="pg">134</span>).</td><td>When a level completes, link it to the events just before it.</td></tr>
+    <tr><td>10 · Sleep between levels</td><td>People who slept were twice as likely to find a hidden shortcut rule (<i>Learning and Memory</i>, ch. 2.31: <span class="pg">590–91</span>).</td><td>Between levels, replay the episodes, keep what the successful sequences share, and ask for the shortest rule; it costs no game actions.</td></tr>
+    <tr><td>11 · Take the relevant slice, then simulate</td><td>A control system picks what the goal needs (<i>Oxford Handbook</i>, ch. 7); images make spatial relations explicit (Kosslyn: <span class="pg">71</span>); computation needs readable variables (Gallistel &amp; King, preface).</td><td>Run the Modeler’s rules as code on a copy of the grid, with position, inventory and dial states as real variables: the AlphaZero conclusion again, reached from neuroscience.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 5</span><span class="st">“Is my C1/C2 balloon expansion triggered when the errors are structured? Answer in 4–5 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Not the C1 balloon itself.</b> In Path 5 a new C1 concept was added whenever the language model wrote an expansion line in its reply, and nothing checked the errors first. The structured-error check existed only in the full-stack branch: once at least 20 predictions were logged, it ran the HIMARI tests for runs of errors and for errors clustering by previous action, and only if one fired did it ask the model to choose an explanation, which added memory to the table model, not a new concept. Even that check rarely saw real errors, because a broken monitor logged every executed step as a correct prediction. To match the theory, the tests firing with no existing rule explaining the errors should be the only way into C1 expansion.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 6</span><span class="st">“So in humans, is semantic memory the analogue of the LLM in the CHARITH system? Answer in 3–4 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly.</b> The language model is like the semantic knowledge and schemas a person brings to a new game: general facts about walls, keys, matching and goals, learned long before, which make sense of a situation after one exposure. The difference is that human semantic memory keeps being rebuilt from new experience, while the model’s weights never change from playing, so it cannot learn a game’s rules. In CHARITH that game-specific knowledge is the rule table, built from the log of transitions, which plays the hippocampus’s part as episodic memory.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 7</span><span class="st">“Can’t we add an LLM that can change its weights dynamically? Answer in 3–4 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes: test-time training,</b> fine-tuning small adapters on what the agent sees while it plays, which is how the top ARC Prize 2024 teams reached their best ARC-AGI-1 scores. The catches: one game gives only a few hundred noisy transitions, each update needs real GPU time, and fast weight updates tend to overwrite what the model knew. The brain avoids the last by splitting learning between a fast hippocampus and a slow neocortex, and CHARITH already has the fast half in its rule table. Test-time training makes more sense later, for rules that hold across many games.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 8</span><span class="st">“So can’t we add a slow, neocortex-like thing?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, and ARC-AGI-3 suits it,</b> since each game’s levels share mechanics. The slow part would be a library of schemas that learns only between levels and games, never mid-move, and stores abstract rules with a count of the games in which they held: whether a move is blocked depends on what is in the destination; touching a marker changes the player; a cell that changes every N steps is a clock. It learns by replaying the whole log, old games beside new ones so as not to overwrite them, and is used at the start of a level to seed the rule table and suggest likely goals. Start it as a plain JSON file; only with logs from dozens of games does it become real slow weights. It needs an on/off flag, tested both ways, so it does not end up like the Mirror, present but changing nothing.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 9</span><span class="st">“So are there studies of how the brain works in a completely strange environment, and on solving maths problems? Answer in 3–4 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, on both.</b> People learned a simple platform game quickly, but when its graphics were changed so that objects, ladders and enemies no longer looked like anything familiar they became much slower, while a standard reinforcement-learning agent barely noticed: human speed in a strange world comes from built-in assumptions (Dubey 2018). An agent that guesses what each kind of object does and runs small experiments to test its guesses matched human learning speed on 90 new video games (Tsividis 2021), close to what CHARITH does. For maths, professional mathematicians use a parietal–frontal network separate from the language areas even for advanced statements (Amalric &amp; Dehaene 2016), and children learning arithmetic lean first on the hippocampus and shift to neocortex as facts settle (Qin 2014), the same fast–slow split.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 10</span><span class="st">“Go to the ‘computational neuroscience and cortex’ folder and read these new books for new insights.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Five of the books gave nine new ideas; the other eight had nothing for CHARITH.</b> The five that mattered most:</p>
+  <ol>
+    <li><b>Raven-style reasoning does not run on language:</b> people with damaged language areas keep their fluid intelligence (Wang: <span class="pg">462–63</span>), which supports an inner loop of search with the language model called only on surprise. And log what actually chose each action, since the brain’s language system makes up reasons for actions it did not cause (Rolls: <span class="pg">796</span>), as Path 5 did.</li>
+    <li><b>Symmetry gives free examples:</b> learning that is invariant to a transformation needs fewer examples, roughly by the number of copies one example stands for (Anselmi &amp; Poggio: <span class="pg">5</span>). One bump against a wall should teach all four directions.</li>
+    <li><b>Write goals as small programs</b> from reusable parts (Wang: <span class="pg">453–54</span>), such as <code>TOUCH(marker) THEN REACH(template)</code>, which the planner can search directly.</li>
+    <li><b>Test new concepts on cases they were not learned from</b> (Wang: <span class="pg">441–43</span>) before a C1 expansion goes in.</li>
+    <li><b>Set the evidence bar from what an action costs:</b> the optimal stopping rule commits when evidence crosses a threshold set by the cost of waiting against the cost of being wrong (Chen &amp; Perona: <span class="pg">111–13</span>).</li>
+  </ol>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 11</span><span class="st">“Yes, add these.”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A guide for Claude Code with a tested patch.</b> The four main changes became sections S0–S5 and the new ideas S6–S10, each with an on/off switch. Five ideas were built and measured offline; cost-based evidence thresholds and the slow cross-level memory were written up but not built. The patch only added files; its 72 new tests passed, and on a fresh copy of the full-stack branch the suite gave 321 passed and one failure that predated it.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Change</th><th>Offline result, with goals supplied and no language model</th></tr></thead>
+  <tbody>
+    <tr><td>The four main changes</td><td>ls20 level 1 finished in 23 actions (the shortest possible is 13); without context splits it fails. Prediction accuracy across 16 keyboard games 0.74, against 0.66 without splits.</td></tr>
+    <tr><td>Colour roles</td><td>One bump teaches all four directions: ls20 from 23 to 21 actions and from 3 to 2 language-model calls; accuracy from 0.88 to 0.97 on ls20 and from 0.89 to 0.96 on ka59.</td></tr>
+    <tr><td>Rotation detection</td><td>ls20’s marker rotates the key shape, and cn04, sc25 and wa30 have rotate actions: rotation is common.</td></tr>
+    <tr><td>Goal programs</td><td><code>TOUCH marker THEN REACH template</code> completes ls20 level 1 as one program.</td></tr>
+    <tr><td>Go / Explore / NoGo</td><td>The book’s version kept overshooting on a dial puzzle and solved 24 of 63 starting positions; after two fixes, 60 of 63 within 40 steps.</td></tr>
+    <tr><td>Click games</td><td>Clicking objects instead of random pixels raised useful clicks from 0.15 to 0.27 and completed levels from 0 to 5; a smarter choice of object did not beat random, so it is off by default.</td></tr>
+    <tr><td>Held-out test for concepts</td><td>No change in accuracy; kept as the check a new C1 concept must pass.</td></tr>
+  </tbody>
+</table></div>
+<p>Building it confirmed two bugs in the repository, an action 8 sent to four-action games and one ls20 level that made 16 language-model calls against a budget of 8, and found the biggest open problem: every success was handed its goals.</p>
+
+<h3 class="kh">Working steps</h3>
+<div class="tw"><table>
+  <thead><tr><th>Message</th><th>What was done</th></tr></thead>
+  <tbody>
+    <tr><td class="nw">3 · “What do you think? Do this.”</td><td>Cloned the ARC repository and ran two games offline; because the game code is obfuscated, found a real level-1 solution by breadth-first search over copies of the environment, as ground truth; built the first modules, turning a before-and-after grid pair into effect atoms with no absolute coordinates.</td></tr>
+    <tr><td class="nw">4 · “Continue.”</td><td>Found that the newest pushed commit was from 10 April, so the Path 6 work from July was not on GitHub; traced why reliable rules kept breaking when only 1 of 5 seeds completed the level; consolidated the modules as tests.</td></tr>
+    <tr><td class="nw">12 · A message for Claude Code</td><td>A paste-in prompt: back up the Path 6 work, apply the patch on a new branch, run the tests, then one section at a time with a commit and numbers after each; no push without asking; changes to language-model behaviour accepted only on live runs; every component must change behaviour when its flag is off.</td></tr>
+    <tr><td class="nw">13 · “?” · 14 · the S1 report</td><td>S0 went well: the live baseline with a local model was 113 actions, 19 language-model calls and no level completed. Claude Code’s catches were sound: a click action without coordinates silently clicks the top-left corner, and a large repaint is not always a level completion. One fix sent back: a surprise check should ask whether the action did its usual thing, not whether it matched the model’s latest, already adapted, prediction.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 15</span><span class="st">“I have installed Ollama; use one of those models. By the way, what is the status now? Is it beating the game since we added the new human-brain-inspired models?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Not yet, as expected at this stage.</b> Two of eleven steps were done, the plumbing and recording what really happened, and the agent still planned by asking the language model: live, it went from 113 actions, 19 calls and no level before to 113, 18 and none after. The brain-inspired parts were in code and tested offline but not switched on live. The first live level was expected at S3, when the planner searches learned rules instead of asking the model, and the main risk was whether a local model names the right goal.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 16</span><span class="st">“At the beginning we talked about changing the LLM’s weights based on experience. You said we had the fast hippocampal part but not the slow neocortex part. Did we add it? Answer in 3–4 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No, not yet.</b> Only the fast part is built: the episodic log and the rule table, which learn instantly within one game. The slow part is only written up, as S10.2, a JSON schema store that replays the log after each level and keeps what held across levels; nothing changes the language model’s weights. Fine-tuning an adapter only makes sense once there are logs from dozens of games.</p>
+</div>
+
+<!-- ============================================================ B3 -->
+<h2 id="b3"><span class="n">B3</span>Core knowledge</h2>
+<p class="lede">What humans know without being taught, whether everything is built on it, and how to build it into CHARITH.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 17</span><span class="st">“There are children, called feral children, who raised themselves in the forest and did not acquire normal human concepts. Would they be able to score on these games?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Probably some, but well below normal adults.</b> ARC-AGI-3 is built to need only core knowledge, of objects, space, number and agents with goals, which babies and many animals show and forest survival needs. What they would lack is the idea of a game (that someone set a goal, and that pictures stand for things), years of play, and trained attention and planning. The real cases are few and murky: several are poorly documented, and some children may have had developmental problems before they were abandoned, as well as severe trauma. For CHARITH the parallel is exact: its core perception and rule store are what a feral child would have, and what games usually want beyond that is what it asks the language model for.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 18</span><span class="st">“So without external acquisition we have core, instinctive knowledge. What is it? Is there research on it? Is our whole cognitive structure built on it?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>This is core-knowledge theory, from Elizabeth Spelke and Susan Carey.</b> Spelke’s <i>What Babies Know</i> (2022) names six systems, each narrow and each shared with other animals:</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>System</th><th>What it covers</th><th>Example of the evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Objects</td><td>Solid bodies that move continuously and act on contact</td><td>Infants of 3–4 months look longer when a toy seems to pass through a wall</td></tr>
+    <tr><td>Places</td><td>The geometry of the surroundings</td><td>Toddlers and rats reorient by the shape of a room and ignore a coloured wall (Hermer &amp; Spelke 1994)</td></tr>
+    <tr><td>Number</td><td>Rough quantities and small exact sets</td><td>Six-month-olds tell 8 dots from 16 but not from 12 (Xu &amp; Spelke 2000); newborns match sounds to dots by approximate number (Izard 2009)</td></tr>
+    <tr><td>Forms</td><td>Two-dimensional shape: angles and lengths</td><td></td></tr>
+    <tr><td>Agents</td><td>Goal-directed, efficient action</td><td>Infants encode what a hand reaches for, not how it moves (Woodward 1998)</td></tr>
+    <tr><td>Social beings</td><td>Who is like me, and whom to learn from</td><td></td></tr>
+  </tbody>
+</table></div>
+
+<div class="ans">
+  <p><b>How it is studied:</b> looking time; controlled rearing, as in chicks raised without seeing objects that still expect them to persist; and people with little schooling, such as the Munduruku, who have intuitions of geometry and approximate number (Pica 2004; Dehaene 2006). <b>Is everything built on it?</b> The influential view says yes: core systems are the bricks, and what is uniquely human is combining them through language and symbols, as in Carey’s account of counting words joining small-number tracking and rough quantity into exact number. It is contested by Piagetians and connectionists, who hold that the knowledge is learned very fast, by neural networks that learn some intuitive physics from video, and by debated findings such as babies preferring “helpers”. For CHARITH: ARC was designed on these priors; its perception covered objects, space, number and agency, forms only partly and places not at all; and Carey’s bootstrapping is the developmental version of C1 balloon expansion.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 21</span><span class="st">“So what do these books tell us about how we develop our concepts? What are the basic building blocks? How do they develop into abstract mathematics? What are the mechanisms? How is this shaped by evolution?” <i>(Asked after a research prompt, question 19, and a request for more books, question 20; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The books agree on a surprising starting point: knowledge begins abstract, not concrete.</b> Babies do not start from raw sensations but from a few narrow, abstract systems that evolution built long ago, each picking up a few properties and ignoring everything else. Other animals have all six; what is uniquely human is combining them and going beyond them.</p>
+  <p><b>Four routes to new concepts.</b> Language (Spelke): words join pieces from different core systems that attention would otherwise keep apart, and because children learn from speakers who talk about useful things, they meet useful concepts first. Bootstrapping (Carey): symbols are learned first as empty placeholders, then filled with meaning by analogy and testing. Clashing perspectives (Tomasello): when viewpoints conflict children rebuild their concepts, which by about three produces “objective” thinking. Tools (Overmann): fingers, tallies and notation are part of the thinking.</p>
+  <p><b>To abstract maths,</b> number is the best-documented case. Infants have exact small sets up to three or four and a rough sense of quantity; at about two, children recite “one, two, three” as a meaningless list; by about three and a half the analogy clicks that the next word means one more, which leads to the integers. Fractions need a second rebuild, which many people never complete. Geometry follows the same pattern, with the systems for layout and for shape joined through language, maps and school.</p>
+  <p><b>Evolution,</b> on Bennett’s ladder: steering in early worm-like animals, reinforcement learning in early vertebrates, simulating the world in mammals, modelling minds in primates, and language in humans. Possible tallies appear on notched bones about 42,000 years ago, and written numbers about 5,000 years ago.</p>
+  <p><b>For CHARITH, three lessons:</b> keep C1 small on purpose, since an unlimited set of concepts makes learning harder; treat balloon expansion as placeholder-then-test rather than a single guess; and trigger expansion when two trusted rules contradict each other.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 22</span><span class="st">“So should we first embed those core systems as basic blocks, as babies have them, abstract?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, but much of it is already in place; how they are embedded matters more.</b> Objects, number, agency and partly forms were there; places, the layout of walls and open paths, were weak; social beings do not matter for ARC. Five rules for embedding them as babies have them:</p>
+  <ol>
+    <li><b>Abstract, not specific:</b> principles such as “things persist, cannot pass through walls and act on contact”, never facts such as “colour 3 is a wall”, and independent of position, colour and rotation, so they work in every game. That is why evolution kept them.</li>
+    <li><b>Predictions, not labels:</b> infants show core knowledge by being surprised when it is violated, so each core system should predict what happens next before any game rule is learned.</li>
+    <li><b>Small and separate:</b> key, door and switch are built through balloon expansion, never hard-coded.</li>
+    <li><b>Overridable, with surprise as the signal:</b> puzzle games bend the rules, so keep the core prediction running, let learned rules override it, and use each violation of a core expectation as the main trigger for a new concept.</li>
+    <li><b>Prove each one:</b> an on/off flag, kept only if switching it off makes CHARITH worse.</li>
+  </ol>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 23</span><span class="st">“So do we have a basic version of a guide that explains the principles and instructions? If not, first create it.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>There was none, so the Foundations Guide was written:</b> grid, then core systems, events, rules and concepts, with surprise and contradiction opening a gate to the language model, which proposes and never acts unchecked. Its ten principles became the project’s P1–P10:</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Principle</th><th>Source in the books</th></tr></thead>
+  <tbody>
+    <tr><td>P1 · Build in abstract principles, never game facts</td><td>Spelke: <span class="pg">191–94</span></td></tr>
+    <tr><td>P2 · Core knowledge predicts, even with no learned rule</td><td>Spelke: infants show core knowledge by surprise when it is violated</td></tr>
+    <tr><td>P3 · Keep the core small and separate</td><td>Spelke: <span class="pg">196–98</span>, the “curse of a compositional mind”; Griffiths, Chater &amp; Tenenbaum: <span class="pg">510–11</span></td></tr>
+    <tr><td>P4 · The core is a default, not a law; violations are the signal</td><td>Spelke: <span class="pg">193–94</span></td></tr>
+    <tr><td>P5 · Explain with what you have before inventing: C2 before C1</td><td>Boden: <span class="pg">6–7</span>; Carey on belief revision and conceptual change</td></tr>
+    <tr><td>P6 · New concepts are built and tested, not just named</td><td>Carey: <span class="pg">475–77</span>, Quinian bootstrapping</td></tr>
+    <tr><td>P7 · Contradictions trigger rethinking</td><td>Tomasello: <span class="pg">326–27</span>; Carey: <span class="pg">478</span></td></tr>
+    <tr><td>P8 · Language proposes, the simulator checks</td><td>Spelke: <span class="pg">444</span>; Bennett, ch. 22</td></tr>
+    <tr><td>P9 · Learn abstract-first, across games</td><td>Griffiths, Chater &amp; Tenenbaum: <span class="pg">23</span>, the “blessing of abstraction”</td></tr>
+    <tr><td>P10 · Every part must earn its place</td><td>The project’s own lesson from the Mirror, a part that ran but changed nothing</td></tr>
+  </tbody>
+</table></div>
+<p>Writing it found five gaps in the code: the number prior counted pixels rather than objects; spatial relations were computed for every pair; nothing predicted without a learned rule; the old balloon expansion added concepts with no test; and nothing flagged two trusted rules that disagreed.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Message</th><th>Working steps</th></tr></thead>
+  <tbody>
+    <tr><td class="nw">19 · A research prompt</td><td>A prompt on the current understanding of core knowledge: each system with its replications and disputes, innate versus rapidly learned, persistence in adults, how systems compose, critiques, neural basis, and what AI should hard-code; strength of evidence marked throughout.</td></tr>
+    <tr><td class="nw">20 · More books</td><td>Spelke, Carey, Karmiloff-Smith, Dehaene, and the other side in Elman et al. and Heyes; on evolution Bennett, Tomasello, Mithen, Henrich, and Ginsburg and Jablonka; listed in <a href="#reading">B11</a>.</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============================================================ B4 -->
+<h2 id="b4"><span class="n">B4</span>The turn: from game agent to digital baby</h2>
+<p class="lede">The question that changed the project, the decision of 17 November, and why words must be learned inside perception.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 24</span><span class="st">“So beyond the ARC agent, say we develop it to the level of a baby: what should change? For example, language acquisition: how do we make it like a baby’s? Read the folder.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The biggest change is a role swap.</b> A pretrained language model was CHARITH’s language brain. A baby has no pretrained language: it has a few built-in biases and a parent who talks to it. So the language model should become the parent, and CHARITH should grow its own words, tied to its core systems.</p>
+  <p><b>What else separates a baby from CHARITH:</b> perception that grows with use (monkeys raised without faces never develop face areas); a body (toddlers in head-camera studies learned a word when the object filled their own view and they were holding it, and naming it more often did not help); a live partner (infants learned Mandarin speech sounds from a person in the room, not from video of the same person); a whole life in stages, with windows that close; two memory systems and sleep; and concepts that start broad and get finer.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Age</th><th>How babies acquire language</th></tr></thead>
+  <tbody>
+    <tr><td>Before birth</td><td>The womb lets through rhythm and melody, so newborns already prefer their mother’s voice and their native language.</td></tr>
+    <tr><td>6–12 months</td><td>They stop hearing sound differences their language does not use, find word boundaries from which syllables follow which, tell grammatical words from content words by about 8 months, and share attention with an adult from about 9 months.</td></tr>
+    <tr><td>12–24 months</td><td>First words. A new word goes to the object that has no name yet, and by about two one hearing is enough.</td></tr>
+    <tr><td>18–30 months</td><td>Two-word phrases. Grammar grows with vocabulary, not age: vocabulary explains 32% of grammatical complexity, age under 1%.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ans">
+  <p><b>How CHARITH could do it:</b> learn the rhythm, word boundaries and grammatical words of the parent’s speech before any meanings; store a word–thing pair only if the thing fills CHARITH’s attention, the parent attends to it too, and the parent is responding to what CHARITH just did; tie nouns to objects and shapes, <i>in</i>, <i>on</i> and <i>up</i> to core relations, verbs to effect atoms such as MOVE and TURN, and number words to small exact sets and “one more”, so that every sentence can be checked by simulating it; let grammar grow out of the vocabulary; and use language as a tool for combining core systems and building new concepts.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 25</span><span class="st">“No, I am abandoning the game. I want to develop this language-baby thing. Change the project memory and instructions to that. So instead of an LLM training on frozen data, we can train the CHARITH core for language, a sort of digital-baby raising. We can use the LLM for training, gradually.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">What was done</span>
+  <p><b>The project was rewritten around the digital baby on 17 November 2026.</b> The project memory now records the turn from the ARC-AGI-3 game to the language baby; the old project knowledge was archived as the ARC version; and the project knowledge was rewritten as the Digital Baby design, with the language model as the parent and CHARITH’s own core as the learner. The next milestone became the nursery.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 26</span><span class="st">“WAIT. In a baby’s language acquisition, perception and everything are tied together. Just simulating the language is not enough? Answer in 4–5 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, you are right: simulating language on its own is not enough.</b> In babies words are learned inside perception and action: a name sticks when the object fills the child’s view and the child is holding it, and seeing faces and objects helps them hear speech sounds. A live, responsive person works; the same speech on video does not. So CHARITH needs a world it perceives and acts in, with the caregiver talking about the same scene at the same moment; a text-only stream would just make another language model. It runs the other way too, since words reshape perception. It does not need a real body: a simple simulated nursery, with objects, actions, attention and a caregiver sharing that attention, should be enough, and building it is milestone 1.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 27</span><span class="st">“Does the neuro folder have enough scientific facts for this?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly.</b> The folder supports the ingredients: attention (Yu’s head-camera studies), a live partner, action, and the point that the particular body matters less, since sign language uses the same left-hemisphere network as speech (de Haan et al.: <span class="pg">153–54</span>). But “a simulated nursery is enough” is an engineering bet, not a finding in those books, which test no machine learner. The nursery should test the bet directly, for example by switching off CHARITH’s control of its own view and seeing whether word learning drops. Three books would fill the gap: Cangelosi and Schlesinger, Tomasello’s <i>Constructing a Language</i>, and Frank et al. on Wordbank.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 28</span><span class="st">“Check this folder.” <i>(The robotics folder.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The robotics folder fills most of the gap, and points to three changes.</b> The Stage B gate, binding a word to whatever CHARITH looks at, fits only the first months: from about 18 months children link a word to what the speaker means, even while looking elsewhere, so the gate needs later stages, first following the caregiver’s gaze, then working out what the caregiver means. First words in 15 languages are people, routines and sounds, such as mommy, bye, peekaboo and woof woof, not object names, so the nursery should start with routines. And grammar starts as patterns built around single words, <i>more ___</i> and <i>___ gone</i>, not general rules. None of the books shows a simulated nursery is enough; one chapter argues that a robot learning from real interaction has to work around the language model, which backs the “parent, not brain” rule; and no study uses a language model as the caregiver.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 29</span><span class="st">“What do you mean?” <i>(About the integration warning in the previous answer.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Most robot studies build a separate model for each skill.</b> Naming robots are usually handed ready-made words by an off-the-shelf speech recogniser (Cangelosi &amp; Schlesinger: <span class="pg">241</span>), and almost none shows one learner whose babbling stage feeds its word stage, let alone grammar: the trap of Paths 3.5 and 6. CHARITH has the same risk. A language-model caregiver writes text with spaces, so words would arrive already split, Stage A would have nothing to do, and Stage B would not depend on it. The fix: feed the caregiver’s speech as an unbroken stream with no spaces, let Stage B use only the boundaries Stage A finds, and test it by switching Stage A off.</p>
+</div>
+
+<!-- ============================================================ B5 -->
+<h2 id="b5"><span class="n">B5</span>The self, the womb, and what birth hands on</h2>
+<p class="lede">How a sense of self is held in place, why the womb matters, and what an unborn brain stores and carries forward.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 30</span><span class="st">“OK, so the next question is about the self. As I understand it, being the centre, the invariant of experience, is one of the key factors giving the being of a self. Are there any studies changing those, and the self or agency, in animals?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes. The centre is not fixed at birth; it is held in place by two matches:</b> between what an animal does and what it senses, and between vision, touch and body position. Break either and self-location, body ownership or control shift or fail to develop.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Animal</th><th>What was changed</th><th>What happened</th></tr></thead>
+  <tbody>
+    <tr><td>Flies</td><td>Head twisted through 180°</td><td>Turned in circles without stopping: their own turns looked like the world turning the other way (von Holst &amp; Mittelstaedt).</td></tr>
+    <tr><td>Kittens</td><td>Carried passively or exploring actively, with the same visual input</td><td>Only the active explorers developed normal visually guided behaviour (Held &amp; Hein 1963).</td></tr>
+    <tr><td>Mice</td><td>Raised in virtual reality with running and vision linked normally or at random</td><td>Mismatch responses in visual cortex depended strongly on that experience (Attinger, Wang &amp; Keller 2017).</td></tr>
+    <tr><td>Rats</td><td>Landmarks moved in proportion to the rat’s own movement</td><td>Place cells recalibrated, and stayed recalibrated after the landmarks were switched off (Jayakumar 2019).</td></tr>
+    <tr><td>Monkeys</td><td>Raised unable to see their own bodies, then shown one hand at 35 days</td><td>Stared at it and reached poorly; reaching improved over ten hours, but barely for the unseen hand (Held &amp; Bauer 1967).</td></tr>
+    <tr><td>Mice</td><td>A rubber tail stroked in time with their own</td><td>Reacted to the rubber tail being pinched as if it were theirs; out-of-time stroking weakened this (Wada 2016).</td></tr>
+    <tr><td>Rhesus monkeys</td><td>Trained to touch a laser spot visible only in a mirror</td><td>After several weeks all three passed the face-mark test (Chang 2017).</td></tr>
+    <tr><td>Mice</td><td>Marked with ink after getting used to a mirror</td><td>Groomed the mark only when it gave matching sight and touch; needed ventral hippocampal neurons; isolated mice did not. The authors claim noticing a change in appearance, not self-awareness (Yokose 2024).</td></tr>
+    <tr><td>Chimpanzees</td><td>Two cursors, one under their control, one replaying their earlier movements</td><td>Picked the one they controlled (Kaneko &amp; Tomonaga 2011).</td></tr>
+    <tr><td>Humans</td><td>Cameras and virtual reality</td><td>People felt they were watching themselves from outside (Lenggenhager 2007; Ehrsson 2007).</td></tr>
+  </tbody>
+</table></div>
+
+<div class="box baby">
+  <h4>The chat’s note for CHARITH</h4>
+  <p>The self is whatever its own effect atoms predictably change, and the simulator’s prediction plays the part of the efference copy. Two tests copied from the studies: a yoked twin that sees what CHARITH sees but controls nothing, as with the kittens, and briefly freezing the world while CHARITH acts, as with the mice.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 31</span><span class="st">“You said before that in the uterus babies hear the rhythm, so they are learning the language. What is the relevance of this womb period? Babies know something about sound, touch and light before they come into the world. So should we start from that point too?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, start there, but give the womb a different job from language: it teaches no words.</b> It does three things. It builds the body and a first sense of self: touch is the first sense, just before eight weeks of pregnancy; around weeks 24–27 fetuses often touch their faces with their hands (Cangelosi &amp; Asada: <span class="pg">44</span>); and in Kuniyoshi’s fetus simulations, the body’s own movement inside the cramped womb produced coordinated movement and a body map, which a body without the womb’s limits did not (Cangelosi &amp; Schlesinger: <span class="pg">68</span>). It tunes hearing to rhythm and voice: fetuses hear from about 24–28 weeks, the womb filters out high sounds, and speech arrives as melody and rhythm with most consonants lost (Ladányi &amp; Gervain: <span class="pg">620</span>), so newborns prefer their mother’s voice, their native language and a story heard in the womb (<span class="pg">621</span>). And it pre-trains the senses with the brain’s own activity, as retinal waves help wire vision before light (Spelke: <span class="pg">31–32</span>).</p>
+  <p><b>A caution:</b> the womb helps but is not required. Deaf children of signing families hear no language before birth, yet learn sign language as readily (Spelke: <span class="pg">394–95</span>).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 32</span><span class="st">“Now the most important thing is how these changes are stored in the unborn brain and used in the next developmental stage. What we can mimic is achieving those internal changes. For example, what changes would touch inside the womb cause in the brain? How does this carry forward to the next stage? Then the other senses, and so on.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The womb does not store facts. It leaves four kinds of internal change, each the starting point of the next stage:</b> maps (which neuron stands for which body part, visual spot or pitch), predictions (what one’s own movements will feel like), familiarity (traces of particular sounds and flavours that steer attention after birth), and a timetable (when each sense stops learning from the brain’s own activity and starts learning from the world). Two rules do the work: firing together builds maps, and prediction errors build predictions.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Sense</th><th>In the womb</th><th>Carried forward</th></tr></thead>
+  <tbody>
+    <tr><td>Touch and movement, from ~8 weeks</td><td>In babies born at 29–31 weeks, single hand and foot movements set off bursts in the matching cortex (Milh 2007); in newborn rats, twitches set off spindle bursts in somatosensory cortex (Khazipov 2004), and feedback from sleep twitches drives motor cortex while waking movements do not (Tiriac 2014; Tiriac &amp; Blumberg 2016). Fetuses scanned from 24 to 36 weeks opened their mouths before the hand arrived more often each week, about 8% a week (Reissland 2014).</td><td>Within a day of birth, newborns root more when someone else touches their cheek than when their own hand does (Rochat &amp; Hespos 1997): a body map, a prediction of their own touch and a first split of self from other.</td></tr>
+    <tr><td>Hearing, from ~24–28 weeks</td><td>Before any sound, the cochlea fires spontaneous bursts that refine the frequency map (Tritsch 2007). Fetuses exposed hundreds of times to a recorded word had brains tuned, as newborns, to the speech features they had heard (Partanen 2013).</td><td>A preference for the mother’s voice, the native language and a familiar story.</td></tr>
+    <tr><td>Vision, eyes open ~26 weeks</td><td>Retinal waves refine the visual maps; in mice the waves flow in the pattern a forward-moving scene makes, and disrupting their direction impaired later motion responses (Ge 2021).</td><td>Mice see objects and detect motion as soon as their eyes open; a model trained on such activity before “birth” grew face-responsive cells (Cangelosi &amp; Schlesinger: <span class="pg">132</span>).</td></tr>
+    <tr><td>Taste and smell</td><td>The mother’s diet flavours the amniotic fluid.</td><td>Babies exposed to carrot made fewer negative faces at carrot cereal (Mennella 2001).</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ans">
+  <p><b>The handover.</b> Early on the brain’s own activity and real input drive cortex about equally; as inhibition matures it suppresses spontaneous activity more than patterned input, which opens the window for learning from experience (Finnie, Bear &amp; Cooke: <span class="pg">246</span>), and each sense’s window has its own timing (<span class="pg">238</span>). For CHARITH this gave five handovers at birth: a body and action map, a forward model with a self/other tag, pre-trained perception, familiarity with the caregiver’s voice and rhythm, and a plasticity schedule set sense by sense. One rule to copy exactly from the twitch studies: in sleep, run random actions with self-cancellation off, so that their full effects train the maps; awake, cancel predicted effects so that surprises stand out. The brain mechanisms come mostly from rats and mice, and each handover needs an ablation and a check that later stages use it.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 33</span><span class="st">“It was a typo. My question was how these external stimuli in the womb would be stored as memory for the unborn. Answer in 4–5 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Nothing is saved like a recording.</b> A sound heard again and again makes the same neurons fire together, so the connections between them strengthen and unused ones fade; the memory is that changed wiring. Its simplest sign is habituation: the fetus reacts less to a sound it has heard many times, and reacts again when something new comes along. With enough repetition the hearing cortex itself is tuned, as in the newborns who held traces of the exact speech features heard before birth. These memories are familiarity and preference, not recall of events, because the hippocampal system for events matures after birth. So for CHARITH, Stage 0 memory should be weight changes plus a “this is familiar” signal, not stored episodes.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 34</span><span class="st">“Say a grown man’s whole cognitive sphere is built on core bricks, concepts built when he was a child, and on these he builds with life experience. Are these basic core concepts formed during his fetal period, or are they determined by the genome?” <i>(Shortened; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Neither alone: the genome builds the machinery, the fetal period tunes it, and the concepts are stored in neither.</b> Genes switched on in the right places at the right times lay down structure and wiring before any activity (Spelke: <span class="pg">31</span>), but some 20,000 genes cannot spell out some 100 trillion connections; what is inherited is a recipe for growing a brain, plus its learning rules. The fetal period runs that machinery on practice data, retinal waves and twitches (<span class="pg">31–32</span>), and at birth the core systems already work. That is all Spelke means by innate: present and working the first time, not written in DNA or fixed for ever (<span class="pg">71</span>). For CHARITH the split is the same: its code is the genome (core systems, learning rules, simulator), Stage 0 is fetal tuning on self-generated data, and the nursery is childhood.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 35</span><span class="st">“If this is the case, do animals that have the same machinery, evolutionarily close animals, also have at least some resemblance of these concepts? Because at some stage of life we have only the machinery, like any close ancestor?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes: that is Spelke’s central claim. The core systems are ancient, shared even with birds.</b> Chicks soon after hatching expect an object to exist behind a screen and to be solid (<span class="pg">73</span>), reorient by the shape of a space as children do (<span class="pg">110</span>; a later report flagged this as possibly a paraphrase error), and treat things that start moving on their own as causes (<span class="pg">297</span>); newborn humans, monkeys and chicks notice a face looking straight at them (<span class="pg">308</span>). The twist is that a newborn human shows less than a newborn chick (<span class="pg">76</span>), partly because chicks hatch far more mature. The real difference lies in shared attention, which Tomasello holds is uniquely human (<span class="pg">405</span>), and in language combining core systems into new concepts, which answers the “curse of a compositional mind”: a mind that can combine everything faces too many concepts, and other people’s words point to the useful ones (<span class="pg">197</span>, <span class="pg">200</span>). For CHARITH, the core systems are the part any animal has; the human part to engineer is shared attention and learning from language.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 36</span><span class="st">“So how does this show in the human versus the non-human nervous system?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The core systems run on regions shared with other animals; what is distinctly human is in connections, developmental timing and a few control pathways.</b></p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Difference</th><th>What is known</th><th>For CHARITH</th></tr></thead>
+  <tbody>
+    <tr><td>A stronger language highway</td><td>The arcuate fasciculus linking frontal and temporal language areas is far weaker in monkeys and apes, strong and left-sided in humans (<i>Neurobiology of Language</i>: <span class="pg">311</span>), reaches further into the temporal lobe (<span class="pg">341</span>), and its branch to Broca’s area grows during childhood (<span class="pg">351</span>).</td><td>A strong link between the sequence learner and word meanings</td></tr>
+    <tr><td>Direct control of the voice</td><td>Human laryngeal motor cortex has direct connections to the larynx’s motor neurons; in monkeys the connection is indirect, and destroying the area has essentially no effect on their natural calls (Simonyan 2014).</td><td>A fine-grained babbling channel</td></tr>
+    <tr><td>Sequence learning</td><td>Two changes in the FOXP2 protein on the human line (<span class="pg">20</span>); mice given the human version learned faster when place-based and habit-based learning could interfere (Schreiweis 2014).</td><td>A handover from declarative to procedural learning</td></tr>
+    <tr><td>A longer childhood brain</td><td>Myelination continues beyond adolescence in humans, while a chimpanzee’s reaches adult levels at sexual maturity (<i>Oxford Handbook of Developmental Cognitive Neuroscience</i>: <span class="pg">76</span>).</td><td>A long plastic childhood</td></tr>
+    <tr><td>Shared attention starts in the body</td><td>Of more than 200 primate species only humans have white sclera, which Tomasello argues evolved for cooperative eye-following (<i>Becoming Human</i>: <span class="pg">51</span>).</td><td>Attention that both partners can see, in the logs</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 37</span><span class="st">“So how does this structure cause a functional difference? How do these additional developments make us more human? When a human hears a voice we have a meaning for it; when two concepts combine we have a new one. How does this work? Can we represent it in a model?” <i>(Asked with the first two points of the previous answer pasted in; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The structures add no new kind of computation; the learning rule is the same everywhere, firing together wiring together.</b> The extra wiring changes which areas can learn to fire together, and how strongly.</p>
+  <p><b>How a heard word gets its meaning:</b> a child hears “ball” while seeing and holding a ball, so cells for the sound, for saying it, for the look and for the feel fire together and become one circuit across areas; later the sound alone re-ignites the whole circuit, and that re-ignition is the meaning (<i>Neurobiology of Language</i>: <span class="pg">316</span>). A modelling study compared monkey-like and human-like wiring: the human-like version, with stronger long-range links, gave working memory for syllables and word forms, from the wiring itself rather than extra training (Schomers, Garagnani &amp; Pulvermüller 2017).</p>
+  <p><b>How two concepts combine:</b> “red boat” against “boat” after a meaningless string engages not the classic language areas but left anterior temporal lobe at about 200–250 ms and ventromedial prefrontal cortex at about 400 ms (Bemis &amp; Pylkkänen 2011). Adults found a hidden object using “left of the blue wall”, joining geometry and colour, and failed when shadowing speech but not when repeating a rhythm (Hermer-Vazquez, Spelke &amp; Katsnelson 1999; later studies dispute how general this is). A combination is not the sum of its parts: a “pet fish” has typical features neither word predicts.</p>
+  <p><b>Models at three levels:</b> brain-based circuit networks that reproduce the human–monkey difference; hub-and-spoke models, where a new combination is a new hub pattern; and vector binding, in which two vectors bind into a third from which the parts can be recovered.</p>
+</div>
+<div class="box baby">
+  <h4>The chat’s note for CHARITH</h4>
+  <p>Meaning is a lexicon entry co-firing with core-system identities, plus the simulator re-running the scene; a combination is a binding step over grounded items, COLOR(boat, red) or ON(ball, box), and one that predicts well becomes a concept. A test copied from the model: give CHARITH “monkey wiring” by weakening the link between its sequence learner and its lexicon, and word memory, few-shot word learning and imitation of babble should all get worse.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 38</span><span class="st">“So how do these facts match the early baby’s core brick concepts? How do we explain going from those core concepts to solving a partial differential equation? Check this chat in the project as well.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Read with the Hebbian chat, the answer is that the baby’s core concepts are never replaced.</b> Every later layer, up to a differential equation, is built from them by three processes, and the core stays active inside the result: combining, as hubs bind existing circuits within half a second; bootstrapping, as Carey describes, from an empty placeholder mapped onto core intuitions and modelled by analogy; and automating, as practice turns slow, step-by-step computing into recall. The ladder to the heat equation, ∂<i>u</i>/∂<i>t</i> = <i>k</i> ∂²<i>u</i>/∂<i>x</i>²:</p>
+</div>
+<div class="chain">
+  <div class="lk"><div class="t">Magnitude</div><div class="d">“More heat or less”: the core number system, shared with babies and monkeys.</div></div>
+  <div class="lk"><div class="t">Exact whole numbers</div><div class="d">The counting list as a placeholder, filled by about three and a half. Deaf children who invent their own signs without a conventional language never get there (Spelke: <span class="pg">445</span>).</div></div>
+  <div class="lk"><div class="t">Fractions and continuous quantity</div><div class="d">A second, harder bootstrap that many never finish (Carey: <span class="pg">470</span>), best mapped onto continuous amounts such as how full a cup is (<span class="pg">479–80</span>).</div></div>
+  <div class="lk"><div class="t">Space and time as axes</div><div class="d">The place and form systems joined through language and maps into Euclidean geometry (Spelke: <span class="pg">447</span>); a coordinate is a number placed on a line.</div></div>
+  <div class="lk"><div class="t">A field</div><div class="d"><i>u</i>(<i>x</i>, <i>t</i>), a magnitude at every place and moment, like a weather map.</div></div>
+  <div class="lk"><div class="t">Rate and slope</div><div class="d">Change per step: intuitions about moving objects and the sense of ratio, made exact by limits, a cultural bootstrap that ran from Newton and Leibniz to Cauchy and Weierstrass.</div></div>
+  <div class="lk"><div class="t">The second derivative</div><div class="d">“Is this point hotter than the average of its neighbours?”</div></div>
+  <div class="lk"><div class="t">The equation and its solution</div><div class="d">A law holding at every place, after Fourier, solved by a chain of learned rules such as separation of variables, run one step at a time.</div></div>
+</div>
+<div class="ans">
+  <p><b>The core still shows in adults:</b> comparing digits shows the ratio effect (Spelke: <span class="pg">171</span>); parietal damage can leave “7 + 9 = 16” intact while losing which of 7 and 9 is bigger (<span class="pg">172</span>); and mathematicians reason with frontal and parietal regions, not language areas (Amalric &amp; Dehaene 2016), so language builds the ladder but reasoning runs on the number and space systems <span class="ev s">Supported</span>. For CHARITH: a local update rule on a grid already is a discrete differential equation, each cell moving toward the average of its neighbours, so the continuous equation is one bootstrap away. What is missing is a step runner, like the brain’s multiple-demand network, with sub-goals and working memory for intermediate results.</p>
+</div>
+
+<!-- ============================================================ B6 -->
+<h2 id="b6"><span class="n">B6</span>Designing Stage 0</h2>
+<p class="lede">A womb for CHARITH: what to borrow from a published fetus simulation, what the unborn brain does with its signals, and the learners chosen to copy it.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 39</span><span class="st">“So now our project is to create digital human reasoning, in a few stages: unborn, born, child. First we will try to simulate the unborn child’s brain, so the goal is to condition the model to receive external-world inputs. There was an article where they simulated a womb; can we use that data?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The stages make sense, and Stage 0 is a good start. Use the womb article’s design and results, not its data.</b> The article is Yamada et al. 2016, from Kuniyoshi’s laboratory in Tokyo: a cortex, a spinal circuit and a musculoskeletal body with sensors for body position, touch and vision, inside a model of the uterus, learning from its own spontaneous movement. Its data are not public, and would not do Stage 0’s job anyway: recordings from someone else’s body would make CHARITH the passive kitten, when it must learn what its own commands do, so its data must come live from its own actions. What to take is the design (uterine membrane and amniotic fluid; about 3,000 touch receptors spaced by human two-point discrimination; random inputs to motor neurons that start movement, kept going by body-position feedback) and the result to reproduce: learning inside the uterus gave more cortical regions responding to single body parts than learning outside it. For the body, MIMo is an open-source infant model with vision, balance, body sense and skin. The plan: a grid womb first, then MIMo as a second world, since one world is not enough (the lesson of Path 3).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 40</span><span class="st">“Wait, what are you suggesting here? In this stage, what sort of algorithm or model does the CHARITH baby possess, and what would it train on in the uterine simulator?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Before CHARITH hears a word, it spends a “pregnancy” in a simulated womb, moving, feeling and hearing muffled sound, and is born with what a newborn has:</b> a body map, a sense of me and not-me, and familiarity with the caregiver’s voice. At the start it knows nothing; what is hand-coded, like the genome, is a body with touch, body-position sense and hearing as through a wall, a twitch generator making random bursts like fetal spinal circuits, and small learners with fixed rules, with no language model and no pretrained network. There is no dataset: at each step it twitches, bumps the wall or itself, and the signals update its learners, with a heartbeat and the caregiver’s filtered speech in the background, rhythm only, never words. Acceptance: more body-part-tuned units in the womb than on a flat, rigid bed; reacting more to being touched than to touching itself; and the caregiver’s voice being less surprising than a new voice.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 41</span><span class="st">“Are there any studies of signal processing at this stage in unborn children? Should we mimic it?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, mostly from babies born preterm and recorded at womb ages. Mimic the function, not the biology.</b> Cortex starts mostly silent with occasional bursts; before 35–37 weeks touch and pain set off the same unspecific bursts, and after, each gets its own response (Fabrizi 2011); in vision the switch to mature processing follows a built-in schedule rather than experience (Colonnese 2010). Single limb movements in active sleep set off fast waves in the matching body-part area, strongest in the youngest babies and fading by full term though the movements continue (Whitehead 2018). At 29 weeks the brain already tells “ba” from “ga” and a male from a female voice (Mahmoudzadeh 2013). And too much too early hurts: quail embryos given unusually early light failed later to prefer their mother’s call (Lickliter).</p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Rule to copy</th><th>Its ablation</th></tr></thead>
+  <tbody>
+    <tr><td>Sleep twitches drive the body map</td><td>Continuous random movement instead</td></tr>
+    <tr><td>Bursts first, then a scheduled switch: coarse, high-gain learning early, then rising inhibition makes responses specific</td><td>Start mature</td></tr>
+    <tr><td>Muffled sound first, full sound at birth</td><td>Full sound from the start</td></tr>
+    <tr><td>Senses in order: touch and body position first, then sound; vision only internal waves until birth</td><td>Vision early</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 43</span><span class="st">Five research reports attached, answering the research prompt of question 42 on the best computational model of the unborn brain.</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The reports agree that no existing model produces the whole birth state,</b> so it is built from a few small learners that learn as they go, from CHARITH’s own experience only: a body map that is a competitive Hebbian map; a forward model that sees the motor commands, checked against a twin that does not, so that a sensation counts as “self” if knowing the action improves its prediction; a maturation dial raising inhibition on a schedule, sense by sense; and separate pathways for the internal visual waves and for sound. Spiking neurons are left out for now and tested later. For bodies, the grid womb first and then MIMo v2, which is open source; another fetus model’s code is not yet public, and Yamada’s is for non-commercial use only, with derived models not shareable without written permission.</p>
+  <p><b>Five changes to the earlier plan:</b> CHARITH should hear a muffled waveform, not just rhythm, since newborns preferred their mother’s voice filtered below 500 Hz but not her whisper; a surprising sensation is not necessarily “not me”, so attribution has three values, self, external or unexplained, and uncertain; the forward model is still immature at birth (in rats the cerebellum’s internal model appears at about 20 days); each sense matures on its own clock; and “muffled sound first” is unproven, so it stays a test, not an assumption. The weakest report called for a spiking cortex that its own equations did not use.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 44</span><span class="st">“OK, now give me a flow chart of how the womb stage works.”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>One step of the womb loop, repeated every 20 ms of simulated time and many thousands of times before birth:</b></p>
+</div>
+<div class="chain">
+  <div class="lk"><div class="t">Clock</div><div class="d">Sets age and state: active sleep, quiet rest or wake.</div></div>
+  <div class="lk"><div class="t">Twitch generator</div><div class="d">Sends sparse, weak twitches, and a copy of each command to the forward model, which guesses the result before it arrives.</div></div>
+  <div class="lk"><div class="t">Womb world</div><div class="d">The body bumps the wall or itself; the mother supplies a heartbeat and her voice.</div></div>
+  <div class="lk"><div class="t">Senses</div><div class="d">Touch, body position and sound go, unlabelled, to every learner; the internal waves go only to the visual map.</div></div>
+  <div class="lk"><div class="t">Learners update</div><div class="d">The body map learns by competition; the forward model compares its guess and, through its twin, decides self, external or unsure; hearing learns sound patterns. The maturation clock slowly raises inhibition and lowers learning rates, sense by sense, never to zero.</div></div>
+  <div class="lk"><div class="t">Birth</div><div class="d">The filters open and the weights are kept. An evaluator that knows the body-part names and the caregiver’s words sits outside and only scores.</div></div>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 45</span><span class="st">“So how do we plan Hebbian learning in the model? Which learning paradigm and network? Answer in 3–4 lines.” <i>(Asked with the revised birth-state outputs pasted in.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Unsupervised, online learning:</b> one moment at a time, no labels, no backpropagation, each weight changing only with activity at its own connection plus competition between units. The network is a self-organising map, a sheet of about 64 units fed unlabelled touch and body-position signals; the same rule gives 16–32 wave-tuned visual units and 32–64 sound patterns. The rule: the most active unit and its neighbours move their weights toward the current input, Δ<i>w</i> = <i>η</i>·<i>h</i>·(<i>x</i> − <i>w</i>), where <i>η</i> is the learning rate and <i>h</i> shrinks with distance from the winner. This is Hebbian learning with built-in normalisation, so weights stay bounded; a usage penalty stops a few units winning everything; and the maturation clock shrinks the neighbourhood and learning rate, never to zero. The forward model is not Hebbian: it learns from its prediction errors by a delta rule. A spiking version with timing-based plasticity comes later, as a comparison.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 46</span><span class="st">“What about this? Is using this eventually helpful? Answer in 3–4 lines.” <i>(Asked with the last answer of the first chat, on the machine-learning rules closest to Hebbian learning, pasted in.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, and each idea fits a different stage.</b> Kohonen maps and Oja’s rule are what Stage 0 already planned, for the body map and the wave-tuned visual units. The best addition is three-factor rules: the third factor can be the sleep–wake state and the forward model’s surprise in the womb, then the attention gate in Stage B, so one learning rule runs through every stage. For the Stage B lexicon a Hopfield-style memory fits, since hearing a word recalls the thing, but a modern high-capacity version, because classic Hopfield networks fill up at about 0.14 memories per unit and blur similar words. Fast weights and the link between attention and Hopfield networks are useful mathematics, not a reason to put a transformer inside CHARITH; predictive coding is a later upgrade for the forward model.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Message</th><th>Working steps</th></tr></thead>
+  <tbody>
+    <tr><td class="nw">42 · A research prompt</td><td>A prompt for the best computational model of the fetal brain for an agent: candidate models from Yamada to MIMo, mechanisms from twitch-driven body mapping to prenatal hearing, model classes from spiking networks to self-organising maps, judged on online closed-loop learning, local rules, which infant findings they reproduce, and compute on one consumer GPU at most.</td></tr>
+    <tr><td class="nw">47 · A Claude Code guide</td><td>The Stage 0 build guide, S0–S11 in dependency order, each with a goal, tests and a “done when” list. Safeguards: a test fails if learner code can reach body-part labels, transcripts or speaker identities; every module has a flag and is done only if switching it off changes a result; thresholds are judged on held-out seeds.</td></tr>
+    <tr><td class="nw">48 · A new folder?</td><td>Yes: a fresh repository, not a branch of the ARC one, whose heavy dependencies Stage 0 does not need; Python with numpy, scipy, pyyaml and pytest only, and a package named <code>charith_baby</code>.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 49</span><span class="st">“I want the Stage 0 anatomy, structure and function, without code. Which code unit does what, and why? What is the result? Basically, why was that architecture planned? Give me a graphic representation with an explanation.” <i>(Shortened; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Stage 0 has three layers and an evaluator:</b> a world that holds the answers, a body that moves and senses, and a brain that learns only from what it feels.</p>
+</div>
+
+<figure class="fig">
+  <div class="tw"><svg viewBox="0 0 900 390" role="img" aria-label="Stage 0 in three layers: the world holds the answers, the body moves and senses, the brain learns only from what it feels; an evaluator outside scores the brain and never teaches it.">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0 L10 5 L0 10 z"/></marker>
+    </defs>
+    <rect class="lay w" x="16" y="34" width="240" height="256" rx="12"/>
+    <text class="h" x="136" y="60" text-anchor="middle">World</text>
+    <text class="s" x="136" y="78" text-anchor="middle">holds the answers</text>
+    <text class="it" x="32" y="112">Womb and body</text>
+    <text class="i" x="32" y="130">walls that tighten with age,</text>
+    <text class="i" x="32" y="146">head, torso, four two-joint limbs,</text>
+    <text class="i" x="32" y="162">48 skin receptors, 8 joints</text>
+    <text class="it" x="32" y="198">Mother</text>
+    <text class="i" x="32" y="216">heartbeat, breathing, daily rhythm,</text>
+    <text class="i" x="32" y="232">her voice, muffled by the wall</text>
+
+    <rect class="lay b" x="330" y="34" width="220" height="256" rx="12"/>
+    <text class="h" x="440" y="60" text-anchor="middle">Body</text>
+    <text class="s" x="440" y="78" text-anchor="middle">moves and senses · built in</text>
+    <text class="it" x="346" y="112">Twitch generator</text>
+    <text class="i" x="346" y="130">brief, weak, mostly one joint;</text>
+    <text class="i" x="346" y="146">sends a copy of each command</text>
+    <text class="it" x="346" y="182">Senses</text>
+    <text class="i" x="346" y="200">skin, joint position, hearing,</text>
+    <text class="i" x="346" y="216">with no labels on any channel</text>
+    <text class="it" x="346" y="252">Waves</text>
+    <text class="i" x="346" y="270">practice activity for the eyes</text>
+
+    <rect class="lay r" x="624" y="34" width="260" height="256" rx="12"/>
+    <text class="h" x="754" y="60" text-anchor="middle">Brain</text>
+    <text class="s" x="754" y="78" text-anchor="middle">learns only from what it feels</text>
+    <text class="i" x="640" y="110">Body map · a Hebbian sheet, 8×8</text>
+    <text class="i" x="640" y="134">Forward model · and a blind twin</text>
+    <text class="i" x="640" y="158">Attribution · self, external, unsure</text>
+    <text class="i" x="640" y="182">Hearing · sound map and predictor</text>
+    <text class="i" x="640" y="206">Visual map · tuned by the waves</text>
+    <text class="i" x="640" y="230">Clock, maturation dials, modulator</text>
+    <text class="i" x="640" y="254">Retention · fast and slow weights</text>
+
+    <path class="ar" d="M256 120 L328 120" marker-end="url(#ah)"/>
+    <text class="al" x="292" y="112" text-anchor="middle">feel</text>
+    <path class="ar" d="M330 168 L258 168" marker-end="url(#ah)"/>
+    <text class="al" x="294" y="160" text-anchor="middle">move</text>
+    <path class="ar" d="M550 120 L622 120" marker-end="url(#ah)"/>
+    <text class="al" x="587" y="112" text-anchor="middle">signals</text>
+    <path class="ar" d="M550 150 L622 150" marker-end="url(#ah)"/>
+    <text class="al" x="587" y="142" text-anchor="middle">command</text>
+    <path class="ar" d="M550 262 L622 210" marker-end="url(#ah)"/>
+    <text class="al" x="566" y="282" text-anchor="middle">waves</text>
+
+    <rect class="lay e" x="16" y="322" width="868" height="56" rx="12"/>
+    <text class="h" x="450" y="345" text-anchor="middle">Evaluator · outside all three</text>
+    <text class="s" x="450" y="365" text-anchor="middle">knows which sensor is on which body part, who speaks and what is said; scores the learners and never teaches them</text>
+    <path class="ar d" d="M136 290 L136 320" marker-end="url(#ah)"/>
+    <text class="al" x="146" y="310">truth, one way</text>
+    <path class="ar d" d="M754 320 L754 292" marker-end="url(#ah)"/>
+    <text class="al" x="764" y="310">frozen probes</text>
+  </svg></div>
+  <figcaption>Stage 0 as the chat drew it, redrawn. The world and the evaluator know the answers; the brain sees only unlabelled signals, so any skill it shows is really learned.</figcaption>
+</figure>
+
+<div class="ans">
+  <p><b>Why it is built this way.</b> Its own movement is the teacher: there is no dataset, and in Yamada’s model learning inside the uterus gave significantly more regions tuned to single body parts than a flat, rigid bed. The answers stay outside: only the world and the evaluator know which sensor is on which part, who speaks and what words, so any skill shown was learned. Every unit has an off switch, the lesson of Path 3.5. And birth changes the world, not the brain: the same learners carry on into Stage A.</p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Unit</th><th>Result at birth, if it works</th></tr></thead>
+  <tbody>
+    <tr><td>Body map</td><td>A map of its own body: units tuned to one body part</td></tr>
+    <tr><td>Forward model and attribution</td><td>An early sense of self: me, not me, unsure</td></tr>
+    <tr><td>Visual map</td><td>Eyes ready to learn, with receptive fields pre-tuned</td></tr>
+    <tr><td>Hearing</td><td>A familiar voice and rhythm: the mother’s voice, the native beat</td></tr>
+    <tr><td>Clock and dials</td><td>Senses on their own clocks, broad bursts becoming specific</td></tr>
+    <tr><td>Retention</td><td>The same brain carries on after birth</td></tr>
+  </tbody>
+</table></div>
+<p class="pull">Each of these results is a hypothesis to test, not one to force. If a result does not appear, report it rather than tune the model until it does.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 50</span><span class="st">“OK, now how do we plan the coding of CHARITH’s brain? No need for the actual Python code, but each code unit and its function, each machine-learning model in the architecture.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Fourteen small units, in three pathways and a control layer.</b> Some are built in and never learn, like the genome; the rest learn online.</p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Unit</th><th>Model</th><th>Job</th></tr></thead>
+  <tbody>
+    <tr><td>Twitch generator</td><td>Random sparse impulses · built in</td><td>Moves one joint at a time and sends a copy of each command to the forward model</td></tr>
+    <tr><td>Body map</td><td>Self-organising (Kohonen) map, 8×8</td><td>Learns units for each body part from touch and joint position</td></tr>
+    <tr><td>Forward model</td><td>Linear predictor trained by the delta rule, or a fixed reservoir with a trained readout, plus a twin that never sees the command</td><td>Predicts the next sensation 1, 3 and 10 steps ahead</td></tr>
+    <tr><td>Attribution</td><td>Likelihood-ratio comparison · built in</td><td>Self, other or unsure, from how much the command helped</td></tr>
+    <tr><td>Filterbank</td><td>Fixed cochlea model · built in</td><td>24 frequency channels and 8 pitch features</td></tr>
+    <tr><td>Sound map</td><td>Competitive Hebbian prototypes, 48</td><td>The building blocks of what it hears</td></tr>
+    <tr><td>Sound predictor</td><td>Delta rule with slow traces from 50 ms to 2 s</td><td>Predicts the next sound pattern; later Stage A’s word finder</td></tr>
+    <tr><td>Familiarity</td><td>Online counts of patterns and transitions</td><td>Scores how familiar a voice or rhythm is</td></tr>
+    <tr><td>Wave sheet</td><td>Excitable-medium model · built in</td><td>Practice activity for vision</td></tr>
+    <tr><td>Visual map</td><td>Oja-style normalised Hebbian learning, 16–32 units</td><td>Local receptive fields learned from the waves</td></tr>
+    <tr><td>Clock</td><td>State machine · built in</td><td>Age; active sleep, quiet rest, wake</td></tr>
+    <tr><td>Maturation</td><td>Excitatory–inhibitory dynamics with scheduled dials</td><td>Broad bursts becoming specific responses, sense by sense</td></tr>
+    <tr><td>Modulator</td><td>Three-factor learning gate</td><td>How strongly each learner updates, by state and surprise</td></tr>
+    <tr><td>Retention</td><td>Fast and slow weights, with optional replay</td><td>Keeps the womb’s learning after birth</td></tr>
+  </tbody>
+</table></div>
+<p>Why not a deep network: there are no labels, so the maps learn by competition and the predictors from their own mistakes; learning is online and local; and the whole is tiny, about 200,000 learned weights in the basic version, some 35,000 times fewer than a 7-billion-parameter language model, so it runs on a CPU with every part switchable.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 51</span><span class="st">“Let’s assume we build it and the tests happen. At the end, what do we have in terms of models, data or changes? And how do these changes help the next stage handle data? Answer in 3–4 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>One saved “newborn brain”:</b> the trained weights of every learner and its matured dials, with run logs and an ablation report showing which parts mattered. There is no dataset; the only data is CHARITH’s own experience. In Stage A, finding words, CHARITH no longer starts from raw sound: the sound map should already turn speech into about 48 familiar building blocks, and where the sound predictor suddenly finds speech less predictable is where word boundaries should be. In Stage B, first words, the forward model tells CHARITH what it just did, which the attention gate needs in order to know the caregiver is responding to it, and the body map tells it where it is being touched. Retention stops new learning from overwriting all of this.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 53</span><span class="st">“So how are body versus not-body, or I versus not-I, represented in this model at the end of Stage 0? Answer in 3–4 lines.” <i>(Question 52, on how excitatory and inhibitory dynamics turn bursts into specific responses, was asked from a diagram; its answer is not in the transcript.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Body:</b> the body map’s units, each tuned to one part, are CHARITH’s picture of its body, and a double touch, two of its own parts touching each other, is the strongest “this is my body” signal. <b>Me:</b> the forward model’s weights hold everything CHARITH can predict from its own commands, its body in action. <b>Not me:</b> sensations that knowing the command does not help predict, such as the wall, the mother or a probe; attribution scores every moment as self, external or unexplained, or unsure. <b>No concept yet:</b> at this stage “I” is a moment-by-moment signal, not a stored idea or a word. CHARITH can name it only in Stage C, when words for agents are tied to that signal.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 54</span><span class="st">“How do these commands happen in newborns? Are they aware of them? Do they start random and then become regular? How does this start in the model? Do we program it?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>In newborns the commands come from the spinal cord and brainstem, not from a decision,</b> and even a twitch comes with a copy sent to the cerebellum, the raw material for prediction. Nothing suggests a fetus intends its twitches, but the brain registers what they cause, as the rooting study shows. They are not purely random: twitches have structure at several timescales, including coordinated movements of several joints, yet newborn movements wander; common patterns appear by about three months and deliberate reaching at about four, while prediction matures slowly. In the model the generator is programmed, as the spinal cord is built in: brief, weak, mostly single-joint impulses with gaps and occasional coordinated bursts, with the copy wired in. What each command does is not programmed. It is learned, command by command, in the forward model, and that becomes “me”.</p>
+</div>
+
+<!-- ============================================================ B7 -->
+<h2 id="b7"><span class="n">B7</span>Running Stage 0</h2>
+<p class="lede">What happened when the womb was built: a failed central result, its diagnosis and fix, a harder control, and the plan for deciding whether the womb taught anything.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 56</span><span class="st">“How is it going?” <i>(With Claude Code’s report attached.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The engineering was solid and Claude Code reported honestly, but the central result failed: the body map did not learn body parts.</b></p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Step</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>S0–S2</td><td>Scaffolding, grid womb and twitches done, 90 tests; once the bed was changed so the body lies on its back, the womb gave more touch than the bed in all 8 seeds.</td></tr>
+    <tr><td>S3 · body map</td><td><span class="ev o">Failed</span> No unit tuned to a single body part in any of 50 held-out runs or 54 calibration settings. Touch occurred on only 3.3% of womb steps, and only 21% of co-active touch pairs fell within one body part, so the map learned postures, such as “arm near face”, not parts. Waking movements caused 70% of contacts.</td></tr>
+    <tr><td>S4 · forward model</td><td>Beat its action-blind twin in 5 of 5 seeds, but by predicting joint position; it barely predicted touch.</td></tr>
+    <tr><td>S5 · attribution</td><td>Its threshold was fitted on sessions in which 73% of events were self-touch, the base rate, not CHARITH’s own evidence.</td></tr>
+    <tr><td>S6 · maturation</td><td>An inhibition sweep found both regimes, broad and long-lasting against brief and local.</td></tr>
+  </tbody>
+</table></div>
+<div class="ans">
+  <p>The likely cause was the womb, not the learner: in Yamada’s fetus the touch signals within one body part were far more correlated. The next step was to pause new modules, make womb touch realistic (a curled body pressed against the wall most of the time, with contact spreading over neighbouring receptors of the same part), split the body map into a touch map and a position map, as cortex does in areas 3b and 3a, and re-run the test on held-out seeds.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 57</span><span class="st">“But first of all, how would a fetus learn its face or arm as different points in space? Second, what is the rate of this in a natural womb? I can use vast.ai GPUs if needed. Answer in 4–5 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A fetus does not start from a blank map:</b> in mouse embryos a column-organised body map exists before any sensory input, laid down by spontaneous waves of activity in the thalamus, and touch then refines it, at least in part. Pressure in the womb is broad and lasting, so receptors on one part fire together, and a double touch marks face and arm as different places. No clean per-minute figure was found, but contact is close to constant, from placenta, cord, fluid and wall, with the densely innervated face touched most; CHARITH’s 3.3% was far below. No GPUs are needed: the learners are tiny and the world steps on a CPU, and S3 failed because of the shape of the input, which more compute will not fix. The fix: start the body map with a rough layout from where the receptors sit, a protomap, which is an allowed bias and not built-in knowledge, with near-constant contact in spreading pressure patches.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 59</span><span class="st">“Do you think these simulation platforms would help?” <i>(With a list of brain-simulation platforms attached. Question 58 asked for a message to Claude Code covering the smaller errors as well; it is summarised below.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Not for CHARITH now.</b> None simulates a fetal body in a womb, and they are the wrong kind of tool: detailed neuron and whole-brain models driven by preset stimuli, where CHARITH needs a fast closed loop of tiny learners, running 10,000 steps in about seven seconds on a CPU. Later, one could re-run the body map as a spiking network with timing-based plasticity, as Yamada did, in a simulator that lets you write your own learning rules. For DESCARTES they would help, for region-replacement tests.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 60</span><span class="st">Claude Code’s report on the womb fix, attached.</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Careful, honest and reproducible, with real bugs fixed, and the womb fix met its pre-declared targets:</b> touch now present on 99.5% of steps (53% leaving out the back), and pressure changes 17 times more correlated within a body part than across parts, against about 3.6 times on the bed. In calibration the touch map beat the shuffled-label null for the first time.</p>
+  <p><b>The catch: no setting beat the waves-only map,</b> learned from spontaneous skin waves alone with no womb experience, so the tuning may come from the waves rather than the womb. Three checks decide it: with the protomap switched off, does the touch map still beat the null? Which parts are tuned, since if most tuned units prefer the torso, the back’s constant contact is doing the work? And over time: 50,000 steps is about 17 simulated minutes, and womb experience may need longer to sharpen the map, or may be wearing it down.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 61</span><span class="st">“Did we find these sites before?” <i>(With a list of fetal simulators from ChatGPT.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly.</b> Yamada’s fetus model and the soft-uterus model had already come up in the research reports. New were a model of cortical folding, not useful for learning, and an acoustic model of how sound passes into the uterus (Gélat et al. 2025), in which outside sound loses as little as 6 dB below 1 kHz: useful later for checking the 500 Hz womb filter, though it covers outside sound, not the mother’s own voice. The list’s proposed control was adopted: the same amount of touch with its timing shuffled, receptor by receptor, so that within-part timing is broken; the prediction is that the single-part fraction falls to the null.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 62</span><span class="st">“How do we decide whether the map has learned or not? Using statistical significance? How would a fetal body, or an outside observer, know that it has learned? … If most tuned units prefer the torso, the back’s constant contact is doing the work: how does it happen in a real body? … Try to make it as close as possible to the womb experience.” <i>(Shortened; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>How we know it learned.</b> A fetus does not know in words; inside, learning shows as less surprise, as its own touches become predictable. Outside, it shows in behaviour, as in the fetuses who opened their mouths before the hand arrived more often week by week (Reissland 2014), and in scans: touching the wrists, ankles and mouth of preterm babies gave a layout like the adult body map (Dall’Orso 2018). In CHARITH the evaluator plays the observer: it freezes the map, touches each part, counts the units answering mainly one part, then scrambles the receptor-to-part labels 100 times; beating 95 of them is p &lt; 0.05 for that seed. Significance alone cannot say that the womb taught it, so the test needs a seed-by-seed comparison with the waves-only map, and 20 seeds rather than 5.</p>
+  <p><b>The back in a real body.</b> Constant pressure fades, because many skin receptors respond only to change, so a back resting on the wall soon goes quiet; CHARITH’s receptors did not yet. Map space follows receptor density, large for face and hands and small for the back. And the rough layout looks largely built in, so a waves-only map matching the full model may be realistic; the womb’s job may be the finer things, sharper borders, anticipation, and telling self from other.</p>
+  <p><b>Closer to the womb.</b> From 24 to 40 weeks is about 2,700 hours; the runs gave 17 minutes, about 0.01%. The chat wrote a womb schedule from the fetal data:</p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Feature</th><th>From the fetal data</th></tr></thead>
+  <tbody>
+    <tr><td>Sleep and wake</td><td>Near term: active sleep 58%, quiet sleep 30%, wake 9%, cycling within 100 minutes. Before 32 weeks only active (42%) and quiet (58%); the model’s 15% wake was too high.</td></tr>
+    <tr><td>Movement</td><td>About 17% of the time at 24 weeks and about 7% near term, fewer but longer; twitches only in active sleep.</td></tr>
+    <tr><td>Breathing movements</td><td>About 37% of the time, at about 48 a minute.</td></tr>
+    <tr><td>The mother’s day</td><td>Movement rises through the day to an evening peak; her walking rocks the wall by day, and at night she lies on her side.</td></tr>
+    <tr><td>Space</td><td>Amniotic fluid about 800 mL at 33 weeks, 1,000 mL at 38–39 and about 800 mL at 40; the womb is tightest at term.</td></tr>
+    <tr><td>Receptors</td><td>A strong response to change and a weak, decaying one to sustained pressure.</td></tr>
+    <tr><td>Exposure ladder</td><td>R0, 17 minutes; R1, two hours per gestational week, 32 hours; R2, one hour per day, 112 hours.</td></tr>
+    <tr><td>Pass rule</td><td>20 held-out seeds; beat the null in at least 16 of 20 and on the mean; the full womb against waves-only paired by seed, with a declared smallest difference, a 95% confidence interval and a paired test; plus a new anticipation benchmark, the forward model’s predicted face touch rising before self-made hand-to-face contact.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 63</span><span class="st">“Let’s assume we run it for 2,700 hours. Does it change the outcome drastically? If yes, is it possible to run this on a cloud computer? And why can’t we program this outcome instead of training?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Probably not drastically, and the exposure ladder will show it.</b> Model time is not brain time: the learning rate sets how much changes per touch, so 17 simulated minutes may hold as much learning as many real hours; a map like this levels off; and an hour a day already covers every kind of womb experience from 24 to 40 weeks, so running every hour adds repeats. What could change is that rare events such as hand-to-face contacts pile up. A cloud machine would work, with ordinary processors and no GPU, one run per core, about ten days a run at the speed then; the full test would cost roughly $400–1,500, or $40–150 if made ten times faster, in which case Charith’s own 24-core computer could do it in about five days.</p>
+  <p><b>Why not program the result?</b> Partly one can, and biology does: body-map development is strongly preprogrammed, and the skin waves are a programmed start. But programming the whole result would test nothing, when the project asks whether CHARITH’s own learning ties meaning to experience. The learning rule is the real product: the same rule builds the sound map and later word meanings, so if it cannot learn a body there is no reason to trust it with words. A learned map also follows a body as it grows, and some things cannot be written down at all, such as what its own commands feel like. Training is paid for once; the newborn brain is saved and handed on.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 67</span><span class="st">“Any new findings?” <i>(With a new research report attached.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Mostly confirmation, with three things useful now.</b> Yamada’s womb result came from only 1,000 seconds of learning, five runs per condition, the same scale as the 17-minute runs, so it came from the right kind of contact rather than long exposure. Young brains ignore feedback from waking movements: infant-rat motor-cortex neurons respond overwhelmingly to sleep-twitch feedback until about postnatal day 12, when a brainstem gate opens (Dooley &amp; Blumberg 2018), whereas 70% of the model’s contacts came from waking movements that biology would mostly have filtered. And there is a ready test for the position map: in Yamada’s model 21.1% of learned position responses spanned several body parts in the womb, against 32.0% on the bed. An alternative built-in layout came from a robot that learned body-part maps by touching itself, each map unit restricted to one compact patch of skin. For later: the maturation step is the riskiest, since in the report’s small test a schedule making the map more specific with age did not help; and fetuses respond to speech reduced to its loudness contour as to real speech, so “envelope only” should keep rhythm familiarity even if voice familiarity drops. The message sent asked for a bed condition, a sleep-only wake gate as a condition, and Yamada’s position metric, with the prediction womb &lt; bed.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Message</th><th>Working steps</th></tr></thead>
+  <tbody>
+    <tr><td class="nw">55 · Add the theory</td><td>A “Stage 0: the womb” section was added to the project knowledge: the three layers and evaluator, the fourteen units, one step, where movement commands come from, me and not-me at the end of Stage 0, and what Stage 0 hands on.</td></tr>
+    <tr><td class="nw">58 · The smaller errors</td><td>A message to Claude Code: stop and record the negative S3 result with its contact statistics and a log of every change made after seeing results; a continuous contact model with declared targets (touch on at least half the steps, within-part correlation at least twice across-part); a touch gate, split touch and position maps and an optional skin-wave protomap, after the mouse finding (Antón-Bolaños 2019); balanced attribution tests; full provenance; and “if S3 still fails, report it as a negative result; don’t keep tuning.”</td></tr>
+    <tr><td class="nw">64 · Paste it in?</td><td>Yes, with a speed-up first, preferably byte-for-byte; otherwise every reported metric must match within a declared tolerance.</td></tr>
+    <tr><td class="nw">65 · Status</td><td>The realistic womb was built but not yet run: sleep and wake by age, a womb that tightens, breathing, the mother’s day, fading receptors, the exposure ladder and the anticipation test; 145 tests passed and four old reference runs reproduced exactly. The shuffle control needed a fix: its delay was to be measured from what the receptors report, since a resting torso goes quiet within seconds.</td></tr>
+    <tr><td class="nw">66 · Technical details</td><td>“Stage 0 technical details” added to the project knowledge as of 23 November 2026: four flow charts (a run, one step, the world’s step, the agent), 35 modules, the boundaries (scoring is one way; learner code never imports the world or the evaluator, checked by a test), seeds, the exposure ladder, and reference runs that reproduce byte for byte.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 75</span><span class="st">Claude Code’s status report, attached. <i>(The last message of the conversation.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Step 3 was done and committed locally, and the step-4 analysis committed; six runs of contact statistics, about two hours, were still going.</b> The work was careful: rules declared before runs, tests passing, old runs unchanged, nothing pushed. Claude Code had changed its own rule for the timing-shuffle delay, but legitimately: tested on synthetic data with known answers, found broken and fixed before it read real data, and logged. Two things to send before the results came in: breathing would probably stop the torso’s delay from settling, so a fallback should be declared in advance; and a stray user-level package suggested the pinned environment should be checked, with the interpreter and library versions recorded in the provenance.</p>
+</div>
+
+<!-- ============================================================ B8 -->
+<h2 id="b8"><span class="n">B8</span>What makes humans human</h2>
+<p class="lede">A report on the state of the field, and what it changes about humans rather than about the project.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 69</span><span class="st">The report attached, answering the research prompt of question 68 on what babies know and what makes humans human.</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Broadly accepted:</b> early organised responses to objects, space, number, goal-directed agents, faces and gaze, with the strongest no-experience evidence from chicks reared in controlled conditions. <b>Failed since 2022:</b> ManyBabies 3 found no rule-learning effect in the classic ABA/ABB paradigm (Visser et al. 2026), and ManyBabies 4 found 49.34% of infants choosing the helper, with 567 of 1,018 tested infants analysed across 37 laboratories (Lucca et al. 2025); newborn imitation is contested. <b>Human uniqueness:</b> no single capacity has consensus; it is a mosaic, with possible thresholds in shared goals and attention, open-ended composition across domains, and the scope of cumulative culture. <b>Language and thought:</b> language is not needed for the core systems or for several kinds of adult reasoning, but seems needed for exact large numbers.</p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>For CHARITH, the report proposed</th><th></th></tr></thead>
+  <tbody>
+    <tr><td>Built in, as biases</td><td>Object-centred representation; geometry for reorientation; approximate magnitude and small exact sets; attention to faces, direct gaze and self-propelled motion; goal and efficiency priors.</td></tr>
+    <tr><td>Learned</td><td>Physics, word meanings, and exact numbers through the caregiver’s counting.</td></tr>
+    <tr><td>Engineered</td><td>Shared attention, contingent caregiving and teaching; the Stage B gate should track the caregiver’s hands and the objects handled, not just gaze.</td></tr>
+    <tr><td>Not built in</td><td>A preference for helpers, and newborn imitation.</td></tr>
+    <tr><td>Benchmarks</td><td>Demote the ABB pattern test to exploratory; drop helper preference and newborn imitation as targets; add give-a-number, word learning from the speaker’s focus, joint attention through hands and objects, and the effect of contingent responses on speech-like babble.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 70</span><span class="st">“No, I want what it changes about how humans are human, not just how it changes the project.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The basic idea holds, that humans share core knowledge with other animals and what is human is built on top, with four changes.</b></p>
+  <ol>
+    <li><b>Babies show less than the famous studies claimed.</b> Rule learning and judging helpers failed in large replications, toddlers’ looks did not distinguish someone who knew from someone who did not, and a meta-analysis of newborn imitation found the effect varied with the research group (Davis 2021). What holds up best is what we share with animals.</li>
+    <li><b>There is no single human ingredient.</b> Two-and-a-half-year-olds matched apes on physical problems but succeeded on about 74% of social ones against about a third for apes (Herrmann 2007); at least two of three bonobos pointed more for a person who had not seen where food was hidden (Townrow &amp; Krupenye 2025); children produce recursive sequences spontaneously, monkeys only with extra exposure (Ferrigno 2020); and animal cultures accumulate too, while human culture is open-ended (Morgan &amp; Feldman 2024). A mosaic of degrees, though some still argue for a difference in kind.</li>
+    <li><b>Language mainly shares thought rather than creating it.</b> The language network is separate, and thinking carries on without it (Fedorenko, Piantadosi &amp; Gibson 2024); the exception is exact number, since people whose languages lack number words handle only approximate amounts beyond about three to five.</li>
+    <li><b>There is no “language gene”.</b> The sign of recent selection on FOXP2 disappeared in more diverse genomes (Atkinson 2018); human-specific genes slow brain maturation and expand cortex, with many correlations and few proven causes.</li>
+  </ol>
+  <p>The report’s synthesis, not a consensus: humans start with much the same core knowledge as other animals and become human over a long childhood of learning from others, through shared attention, language and culture.</p>
+</div>
+
+<!-- ============================================================ B9 -->
+<h2 id="b9"><span class="n">B9</span>A different bet: Agüera y Arcas</h2>
+<p class="lede">A talk and a book that take the opposite view of AI, and what CHARITH can still take from them.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 71</span><span class="st">“What are this video speaker’s main points on AI intelligence?” <i>(A YouTube talk; answered from the attached transcript, since the page could not be opened.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Blaise Agüera y Arcas, of Google, previewing his book <i>What Is Intelligence?</i> (2025): intelligence is prediction, in brains and in life, and next-word AI is genuinely intelligent.</b> Brains predict too, and predictors did not hit a ceiling when scaled; what matters is function, not substrate. Life is a self-predicting model; intelligence is social and has no centre; the self is a model of one’s own mind; and we already have general AI, a major evolutionary transition and a partnership. What AI still lacks is lasting internal state, long-term memory and learning while it runs. This is contested, and the opposite bet to CHARITH’s, but his list of what is missing is what CHARITH is built around.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 73</span><span class="st">“Quote this from his book with the page.” <i>(After question 72 asked for his books, and a PDF of the book was attached.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>From the endnotes:</b> “what we think of as consciousness is modeling your own model” (Agüera y Arcas 2025, endnote 228, p. 563 of Charith’s PDF; the note is to p. 140, in the chapter “Cybernetics”). The note adds that having a model and acting on it is not enough. In the section “What It Is Like to Be” (PDF pp. 250–53) he says consciousness is simpler than philosophers think, agrees with Graziano’s attention-schema account but rejects calling consciousness an illusion, and defines a someone, as opposed to a something, as anything that pays attention and can also model its own attention. The print edition is numbered differently, so the chapter and section are given too.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 74</span><span class="st">“What does the video script say about evolution?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>In the talk, evolution is a learning process, and its big leaps are mergers.</b> Selection keeps whatever links sensing to action well: toy bacteria with random action tables die unless the table tracks food. Life starts by itself: in a soup of 8,192 random 64-byte programs, joined in pairs, run and split, self-copying programs suddenly appear after a few million interactions, in every run, and the work per interaction jumps from about 2 to about 4,800 operations; his conjecture is that any universe with randomness and computation evolves life. Complexity grows because life houses more life, and the big jumps are mergers, the major transitions. Brains began as coordination, nerve nets letting muscle cells feel each other, and grew through rivalry, with human brains growing fastest over the last three million years. AI, he argues, is the next major transition, which will add to what exists rather than replace it.</p>
+</div>
+
+<div class="box baby">
+  <h4>For CHARITH</h4>
+  <p>His book rejects the grounding premise on which CHARITH rests, but the three real gaps he names, memory that consolidates, a private inner voice and a stable individual self, are what CHARITH is built to have. The free web edition is at whatisintelligence.antikythera.org.</p>
+</div>
+
+<!-- ============================================================ B10 -->
+<h2 id="b10"><span class="n">B10</span>What the chat decided</h2>
+<p class="lede">The decisions the conversation reached, and where each stood at its end.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Decision</th><th>From</th><th>Status at the end</th></tr></thead>
+  <tbody>
+    <tr><td>Abandon the ARC-AGI-3 game for the digital baby</td><td>Question 25, 17 November</td><td>Adopted; project rewritten</td></tr>
+    <tr><td>The language model is the parent, never the brain</td><td>Questions 24–25</td><td>Adopted as a project rule</td></tr>
+    <tr><td>Words are learned inside perception and action, in a simulated nursery with a caregiver sharing attention</td><td>Question 26</td><td>Adopted as milestone 1; that a simulated nursery is enough remains a bet to test (question 27)</td></tr>
+    <tr><td>Caregiver speech as an unbroken stream, so Stage B depends on Stage A</td><td>Question 29</td><td>Built into the plan: Stage 0 hears real sound, so Stage A will take audio rather than text</td></tr>
+    <tr><td>A womb, Stage 0, before the nursery</td><td>Questions 31, 39</td><td>Adopted; built in a separate repository</td></tr>
+    <tr><td>Small online learners: a Hebbian body map, a forward model with an action-blind twin, three-way attribution, maturation dials, retention</td><td>Questions 43–50</td><td>Body map, forward model and attribution built; maturation and vision parked; hearing and birth not started</td></tr>
+    <tr><td>One three-factor gate through every stage</td><td>Question 46</td><td>Built as the modulator, with surprise modulation off until tested</td></tr>
+    <tr><td>The learner never sees the answers; every part has an off switch</td><td>Questions 47, 49</td><td>Built and enforced by tests</td></tr>
+    <tr><td>Report negative results; do not tune until a result appears</td><td>Questions 49, 58</td><td>Adopted; the S3 failure was recorded</td></tr>
+    <tr><td>Decide learning on 20 held-out seeds, paired against the waves-only map</td><td>Question 62</td><td>Declared; the final test had not yet run</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============================================================ back matter -->
+<h2 id="reading"><span class="n">B11</span>Further reading</h2>
+<p class="lede">The books the chat used from Charith’s folders, and the books it recommended.</p>
+
+<h3 class="br">Used in the chat, from the folders</h3>
+<div class="reads">
+  <div class="rc bk"><span class="rk">Core knowledge</span><span class="rt">Spelke (2022)</span><span class="rd"><i>What Babies Know</i>, vol. 1. The six core systems, their evolution, and language as combiner.</span></div>
+  <div class="rc bk"><span class="rk">Concepts</span><span class="rt">Carey (2009)</span><span class="rd"><i>The Origin of Concepts</i>. Quinian bootstrapping; the route to number and fractions.</span></div>
+  <div class="rc bk"><span class="rk">Robotics</span><span class="rt">Cangelosi &amp; Schlesinger (2015)</span><span class="rd"><i>Developmental Robotics: From Babies to Robots</i>. Fetus simulations, naming robots, the integration problem.</span></div>
+  <div class="rc bk"><span class="rk">Evolution</span><span class="rt">Bennett (2023)</span><span class="rd"><i>A Brief History of Intelligence</i>. Steering, reinforcing, simulating, mentalising, speaking.</span></div>
+  <div class="rc bk"><span class="rk">Bayesian</span><span class="rt">Griffiths, Chater &amp; Tenenbaum (eds) (2024)</span><span class="rd"><i>Bayesian Models of Cognition</i>. The blessing of abstraction; small start-up libraries.</span></div>
+  <div class="rc bk"><span class="rk">Theory</span><span class="rt">Wang (2025)</span><span class="rd"><i>Theoretical Neuroscience: Understanding Cognition</i>. Reasoning without language; tasks from reusable parts.</span></div>
+  <div class="rc bk"><span class="rk">Also used</span><span class="rt">Further books in the folders</span><span class="rd">Anselmi &amp; Poggio (2016); Rolls (2023); Zhao (ed.) (2017), with Chen &amp; Perona; Murphy (2002); O’Keefe &amp; Nadel (1978); Funahashi (2022); Rudy (2014); <i>Engrams</i>; Gallistel &amp; King (2009); <i>Oxford Handbook of Human Memory</i> chapter summaries; <i>Neurobiology of Language</i>; Tomasello, <i>Becoming Human</i> (2019); Cangelosi &amp; Asada; Ladányi &amp; Gervain; de Haan et al.; Finnie, Bear &amp; Cooke.</span></div>
+</div>
+
+<h3 class="br">Recommended in the chat</h3>
+<div class="reads">
+  <div class="rc nx"><span class="rk">Development</span><span class="rt">Karmiloff-Smith (1992)</span><span class="rd"><i>Beyond Modularity</i>. Representational redescription.</span></div>
+  <div class="rc nx"><span class="rk">Number</span><span class="rt">Dehaene (2011)</span><span class="rd"><i>The Number Sense</i>, revised edition.</span></div>
+  <div class="rc nx"><span class="rk">The other side</span><span class="rt">Elman et al. (1996); Heyes (2018)</span><span class="rd"><i>Rethinking Innateness</i>: genes shape architecture and timing, not knowledge. <i>Cognitive Gadgets</i>.</span></div>
+  <div class="rc nx"><span class="rk">Number and culture</span><span class="rt">Everett (2017)</span><span class="rd"><i>Numbers and the Making of Us</i>.</span></div>
+  <div class="rc nx"><span class="rk">Evolution</span><span class="rt">Tomasello (2022); Mithen (1996); Henrich (2016)</span><span class="rd"><i>The Evolution of Agency</i>; <i>The Prehistory of the Mind</i>; <i>The Secret of Our Success</i>.</span></div>
+  <div class="rc nx"><span class="rk">Consciousness</span><span class="rt">Ginsburg &amp; Jablonka (2019)</span><span class="rd"><i>The Evolution of the Sensitive Soul</i>. Relevant to ARIA COGITO.</span></div>
+  <div class="rc nx"><span class="rk">Language</span><span class="rt">Tomasello (2003); Frank et al. (2021)</span><span class="rd"><i>Constructing a Language</i>; <i>Variability and Consistency in Early Language Learning</i>, the Wordbank book.</span></div>
+  <div class="rc nx"><span class="rk">The opposite bet</span><span class="rt">Agüera y Arcas (2025)</span><span class="rd"><i>What Is Intelligence?</i> Free web edition at whatisintelligence.antikythera.org.</span></div>
+</div>
+
+<h2 id="todo"><span class="n">B12</span>What remains to do</h2>
+<p class="lede">Where the work stood when the conversation ended.</p>
+
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Decide whether the womb teaches the body map anything.</b><span>Run the 20-seed held-out test: full womb, waves-only, protomap off, receptor adaptation off, the mother’s day off and shuffled touch timing, with the bed and the sleep-only wake gate as conditions; report the result either way.</span></div><div class="v ok">To run</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Finish Stage 0.</b><span>The parked maturation and vision steps, then hearing with a local text-to-speech in several voices and languages, retention and birth, and MIMo as a second world.</span></div><div class="v ok">To build</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Design the nursery.</b><span>Milestone 1: a small world, a caregiver on a local model, and full logs of what each attends to and says, starting with routines rather than object names, and with the Stage B gate tracking hands and handled objects as well as gaze.</span></div><div class="v mid">Charith’s call</div></div>
+<div class="gstrip"><div class="n">4</div><div class="t"><b>Check this page’s sources.</b><span>The book pages quoted in the chat, and the papers listed below as reported but not re-checked.</span></div><div class="v ok">To check</div></div>
+
+<div class="foot" id="sources">
+  <h4>Books in Charith’s folders, as cited in the chat</h4>
+  <ul>
+    <li>Spelke, E. S. 2022. <i>What Babies Know</i>, vol. 1. pp. 31–33, 38, 71, 73, 76, 110, 171–72, 191–200, 297, 308, 311, 394–95, 405, 444–47.</li>
+    <li>Carey, S. 2009. <i>The Origin of Concepts</i>. pp. 470, 475–80.</li>
+    <li>Cangelosi, A. and Schlesinger, M. 2015. <i>Developmental Robotics: From Babies to Robots</i>. pp. 68, 132, 241.</li>
+    <li>Griffiths, T. L., Chater, N. and Tenenbaum, J. B. (eds) 2024. <i>Bayesian Models of Cognition</i>. pp. 23, 510–11.</li>
+    <li>Wang, X.-J. 2025. <i>Theoretical Neuroscience: Understanding Cognition</i>. pp. 441–43, 453–54, 462–63.</li>
+    <li>Anselmi, F. and Poggio, T. 2016. <i>Visual Cortex and Deep Networks</i>. p. 5. Rolls, E. T. 2023. <i>Brain Computations and Connectivity</i>. p. 796. Zhao, Q. (ed.) 2017. <i>Computational and Cognitive Neuroscience of Vision</i>, Chen and Perona, pp. 111–13.</li>
+    <li>Murphy, G. L. 2002. <i>The Big Book of Concepts</i>. pp. 148–50, 193–96. O’Keefe, J. and Nadel, L. 1978. <i>The Hippocampus as a Cognitive Map</i>. pp. 2, 94–95. Funahashi, S. 2022. <i>Dorsolateral Prefrontal Cortex</i>. pp. 230–32. Cohen, H. and Lefebvre, C. (eds), <i>Handbook of Categorization in Cognitive Science</i>, ch. 25, pp. 552–61.</li>
+    <li><i>Oxford Handbook of Human Memory</i>, chapter summaries, chs 7, 8, 12, 18, 20; Byrne (ed.), <i>Learning and Memory: A Comprehensive Reference</i>, chs 1.06, 2.31, 3.08; Rudy, J. W. 2014, ch. 14, pp. 271–75; <i>Engrams</i>, pp. 119, 134; Gallistel, C. R. and King, A. P. 2009, preface; Tenenbaum and Griffiths 2001, in <i>Behavioral and Brain Sciences</i> 24(4), pp. 633–34; Kosslyn, p. 71; Boden, pp. 6–7.</li>
+    <li><i>Neurobiology of Language</i>, pp. 20, 311, 316, 341, 351; <i>Oxford Handbook of Developmental Cognitive Neuroscience</i>, p. 76; Tomasello, <i>Becoming Human</i> (2019), p. 51, and pp. 326–27 as cited; Cangelosi and Asada, p. 44; Ladányi and Gervain, pp. 617–21; de Haan et al., pp. 153–54, 157; Finnie, Bear and Cooke, pp. 238–46; Bennett 2023, ch. 22.</li>
+    <li>Agüera y Arcas, B. 2025. <i>What Is Intelligence?</i> MIT Press and Antikythera. Endnote 228, PDF p. 563; PDF pp. 250–53. Free web edition (<a href="https://whatisintelligence.antikythera.org">whatisintelligence.antikythera.org</a>).</li>
+  </ul>
+  <h4 style="margin-top:22px">Papers checked on PubMed on 29 November 2026</h4>
+  <ul class="doi">
+    <li>Amalric &amp; Dehaene 2016. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1603205113">doi:10.1073/pnas.1603205113</a></li>
+    <li>Attinger, Wang &amp; Keller 2017. <i>Cell</i>. <a href="https://doi.org/10.1016/j.cell.2017.05.023">doi:10.1016/j.cell.2017.05.023</a></li>
+    <li>Bemis &amp; Pylkkänen 2011. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.5003-10.2011">doi:10.1523/JNEUROSCI.5003-10.2011</a></li>
+    <li>Bermejo et al. 2020, on Held and Hein’s kittens. <i>Frontiers in Psychology</i>. <a href="https://doi.org/10.3389/fpsyg.2020.00844">doi:10.3389/fpsyg.2020.00844</a></li>
+    <li>Chang et al. 2017. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1620764114">doi:10.1073/pnas.1620764114</a></li>
+    <li>Ge et al. 2021. <i>Science</i>. <a href="https://doi.org/10.1126/science.abd0830">doi:10.1126/science.abd0830</a></li>
+    <li>Held &amp; Bauer 1967. <i>Science</i>. <a href="https://doi.org/10.1126/science.155.3763.718">doi:10.1126/science.155.3763.718</a></li>
+    <li>Jayakumar et al. 2019. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-019-0939-3">doi:10.1038/s41586-019-0939-3</a></li>
+    <li>Kaneko &amp; Tomonaga 2011. <i>Proceedings of the Royal Society B</i>. <a href="https://doi.org/10.1098/rspb.2011.0611">doi:10.1098/rspb.2011.0611</a></li>
+    <li>Khazipov et al. 2004. <i>Nature</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/15592414/">PMID 15592414</a></li>
+    <li>Mennella, Jagnow &amp; Beauchamp 2001. <i>Pediatrics</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/11389286/">PMID 11389286</a></li>
+    <li>Partanen et al. 2013. <i>PNAS</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/23980148/">PMID 23980148</a></li>
+    <li>Schomers, Garagnani &amp; Pulvermüller 2017. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.2693-16.2017">doi:10.1523/JNEUROSCI.2693-16.2017</a></li>
+    <li>Simonyan 2014. <i>Current Opinion in Neurobiology</i>. <a href="https://doi.org/10.1016/j.conb.2014.05.006">doi:10.1016/j.conb.2014.05.006</a></li>
+    <li>Tritsch et al. 2007. <i>Nature</i>. <a href="https://doi.org/10.1038/nature06233">doi:10.1038/nature06233</a></li>
+    <li>Wada et al. 2016. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.3006-15.2016">doi:10.1523/JNEUROSCI.3006-15.2016</a></li>
+    <li>Yamada et al. 2016. <i>Scientific Reports</i>. <a href="https://doi.org/10.1038/srep27893">doi:10.1038/srep27893</a></li>
+  </ul>
+  <h4 style="margin-top:22px">Checked online in the chat</h4>
+  <ul>
+    <li>ARC Prize, “ARC Prize 2026 Milestone #1” (<a href="https://arcprize.org/blog/arc-prize-2026-milestone-1">arcprize.org</a>) and the results page (<a href="https://arcprize.org/results">arcprize.org/results</a>), as read in the chat.</li>
+    <li>Code World Models (<a href="https://arxiv.org/abs/2510.04542">arXiv:2510.04542</a>); WorldCoder, NeurIPS 2024 (<a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/820c61a0cd419163ccbd2c33b268816e-Abstract.html">proceedings.neurips.cc</a>).</li>
+    <li>MIMo (<a href="https://arxiv.org/abs/2312.04318">arXiv:2312.04318</a>; <a href="https://github.com/trieschlab/MIMo">github.com/trieschlab/MIMo</a>) and “MIMo grows!” (<a href="https://arxiv.org/abs/2509.09805">arXiv:2509.09805</a>); EMFANT (<a href="https://arxiv.org/abs/2604.27583">arXiv:2604.27583</a>).</li>
+    <li>Milh, M. et al. 2007, rapid cortical oscillations in premature neonates (<a href="https://www.hal.inserm.fr/inserm-00483869">hal.inserm.fr</a>); Reissland, N. et al. 2014, fetal anticipation of touch (<a href="https://dro.dur.ac.uk/11406">dro.dur.ac.uk</a>).</li>
+    <li>Yokose, J. et al. 2024, mirror self-recognition in mice, <i>Neuron</i>, as cited in the chat; von Holst and Mittelstaedt on the fly head-twist (<a href="https://doi.org/10.1007/BF00611046">doi:10.1007/BF00611046</a>).</li>
+  </ul>
+  <h4 style="margin-top:22px">Reported, not checked here</h4>
+  <ul>
+    <li><span class="rep">reported</span> From the chat or its research reports: the AlphaGo, AlphaZero and MuZero facts; Dubey 2018; Tsividis 2021; Qin 2014; Held &amp; Hein 1963; Lenggenhager 2007; Ehrsson 2007; Rochat &amp; Hespos 1997; Tiriac 2014; Tiriac &amp; Blumberg 2016; Fabrizi 2011; Colonnese 2010; Whitehead 2018; Mahmoudzadeh 2013; Lickliter’s quail studies; Dooley &amp; Blumberg 2018; Antón-Bolaños 2019; Dall’Orso 2018; Gélat 2025; Hermer &amp; Spelke 1994; Xu &amp; Spelke 2000; Izard 2009; Woodward 1998; Pica 2004; Dehaene 2006; Hermer-Vazquez, Spelke &amp; Katsnelson 1999; Schreiweis 2014; Herrmann 2007; Townrow &amp; Krupenye 2025; Ferrigno 2020; Morgan &amp; Feldman 2024; Fedorenko, Piantadosi &amp; Gibson 2024; Atkinson 2018; Davis 2021; Visser 2026 and Lucca 2025 (ManyBabies 3 and 4, checked against the published papers in the chat); the fetal sleep, movement, breathing and fluid figures; and the cloud prices.</li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>Charith’s 75 messages are his, including the decision to abandon the game for the digital baby (question 25), the insistence that perception and language be tied together (question 26), the self as the invariant centre of experience (question 30), the womb as the starting point (question 31) and the demand that Stage 0 be made as close as possible to the womb (question 62). The answers were worked out with Claude in November 2026, from the books in his folders, papers retrieved during the chat and seven research reports; the code was written by Claude Code on his computer. This page condenses the conversation; its organisation is Claude’s, from 29 November 2026.</p>
+</div>
+
+</div>
+<script>
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&]notes=on(&|$)/.test(q)) localStorage.setItem('lyceum-notes', 'on');
+    if (/[?&]notes=off(&|$)/.test(q)) localStorage.removeItem('lyceum-notes');
+    if (localStorage.getItem('lyceum-notes') !== 'on') return;
+  } catch (e) { return; }
+  var c = document.createElement('script');
+  c.type = 'application/json'; c.className = 'js-hypothesis-config';
+  c.textContent = JSON.stringify({ openSidebar: false, showHighlights: 'always' });
+  document.head.appendChild(c);
+  var s = document.createElement('script');
+  s.src = 'https://hypothes.is/embed.js'; s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

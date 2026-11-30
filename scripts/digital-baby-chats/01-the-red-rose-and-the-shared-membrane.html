@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Red Rose and the Shared Membrane — Hebbian learning and synaptic convergence</title>
+<meta name="description" content="Charith’s 28 questions on Hebbian learning, from the Digital Baby project: why ‘red’ and ‘rose’ must meet on a shared neuron, how sensory maps are built, how hubs form, and what it means for CHARITH.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* evidence labels, as the chat used them */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">CHARITH</span> <span class="ch">Research chat · 1</span> <span class="nm">The Red Rose and the Shared Membrane</span></h1>
+  <p class="sub">Charith’s questions on Hebbian learning: why “red” and “rose” can only be linked where their signals meet on one neuron, how the brain builds its sensory maps, and what that means for a digital baby learning its first words.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">An association can only be learned where the signals that carry it meet. In a language model every word already meets every other word. In the brain they meet only on a shared neuron, usually a third neuron in a hub that both inputs reach, and evolution builds the hubs. That difference is a design constraint the digital baby inherits.</p>
+  <p>The page records Charith’s 28 questions from the conversation “Hebbian learning and synaptic convergence”, held in the Digital Baby project in November 2026, just after the project turned from the ARC game to language. It began with the red rose: whether “red” and “rose” can be associated only if the nerves carrying them end on the same postsynaptic membrane. It went on to how new spines grow, how the brain tells light from sound, how sensory maps are built, what a memory is when the blood stops, how hubs form, how a new combination is understood, and which machine-learning rules are closest to Hebb’s.</p>
+  <p><b>Citations.</b> Book pages are the printed page numbers of the books in Charith’s neuro folder; the chat quoted them from text extracted from those PDFs, and they were not re-checked for this page. Papers were retrieved through PubMed during the chat, and every DOI listed under Sources was looked up on PubMed again on 29 November 2026 and found. Quotations are kept short and the rest is paraphrased. The evidence labels are the chat’s own: <span class="ev e">Established</span> <span class="ev s">Supported</span> <span class="ev p">Speculative</span> <span class="ev o">Overclaimed</span> <span class="ev c">Contested</span>. Charith’s questions are his; spelling is lightly edited, and long questions are shortened where marked.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> It is a record of one conversation, not a review of the field. The answers are condensed, and where the chat corrected an earlier answer the correction is shown next to it. The chat often stopped to note what a finding meant for DESCARTES, Charith’s surrogate project; those notes are gathered in H10. The table headed “proposed” in H10 was drawn up for this page and has not been adopted.</div>
+
+<div class="reads">
+  <a class="rc" href="02-from-game-agent-to-digital-baby.html"><span class="rk">The other chat</span><span class="rt">From Game Agent to Digital Baby</span><span class="rd">How the ARC game agent became CHARITH, the digital baby, and how its womb stage was built and tested.</span></a>
+  <a class="rc nx" href="../anatomy/the-hard-problem-from-inside-the-horizon.html"><span class="rk">Elsewhere on the Lyceum</span><span class="rt">The Hard Problem from Inside the Horizon</span><span class="rd">Charith’s questions on Chalmers, including whether people say they are conscious because they learned to.</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The questions</div>
+  <ol>
+    <li><a href="#h1"><b>H1</b>Where an association can be learned</a></li>
+    <li><a href="#h2"><b>H2</b>How new connections grow</a></li>
+    <li><a href="#h3"><b>H3</b>How the brain tells light from sound</a></li>
+    <li><a href="#h4"><b>H4</b>The reading list and two research reports</a></li>
+    <li><a href="#h5"><b>H5</b>The red ball: maps, holes and binding</a></li>
+    <li><a href="#h6"><b>H6</b>Genes, twins and the window</a></li>
+    <li><a href="#h7"><b>H7</b>When the blood stops, and a hippocampus in two places</a></li>
+    <li><a href="#h8"><b>H8</b>The shared third neuron</a></li>
+    <li><a href="#h9"><b>H9</b>Understanding something new</a></li>
+    <li><a href="#h10"><b>H10</b>Hebb in machines, and what the chat gives CHARITH</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol>
+    <li><a href="#reading"><b>H11</b>Further reading</a></li>
+    <li><a href="#todo"><b>H12</b>What remains to do</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ H1 -->
+<h2 id="h1"><span class="n">H1</span>Where an association can be learned</h2>
+<p class="lede">The question the conversation was about: what must be true of the wiring before “red” and “rose” can be learned together.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 1</span><span class="st">“In this project, one thread discussed that human learning, precisely Hebbian learning, fire together wire together, is not like a random synaptic end connecting to another random location, like a grape vine attaching to things close by. Instead the axon ends should end up on the same postsynaptic end, in close physical proximity, to learn. Check the chats and say what we discussed.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The grape-vine comparison was not found.</b> The search covered all 66 earlier chats in the project, the project documents, the saved notes and the neuro folder. What the project did hold: a memory chat that treats Hebbian learning as timing (CA3 neurons firing within about 20 ms strengthen their link, and the brain binds by timing where a language model binds words by co-occurrence); a chat on types of machine learning that calls Hebbian learning the brain’s unsupervised learning; the C1/C2 model, whose Hebbian Zombie Assay uses point neurons, all-to-all wiring and no structural plasticity; and a chat on theta, in which spike-timing plasticity works over tens of milliseconds and theta links events further apart.</p>
+  <p>From the literature: Hebb’s own 1949 rule already has a spatial condition, an axon “near enough to excite” the other cell. The grape vine resembles Peters’ rule, that synapses form wherever axons and dendrites happen to pass, and a complete electron-microscope reconstruction found that nearness alone does not predict which synapses exist (Kasthuri 2015) <span class="ev s">Supported</span>. Charith’s version is what the field calls clustered plasticity (Govindarajan, Kelleher &amp; Tonegawa 2006): potentiating one spine helps neighbours within about 10 µm (Harvey &amp; Svoboda 2007), and co-active inputs cluster on developing hippocampal dendrites (Kleindienst 2011). In living animals the results are mixed: inputs tuned to the same feature are spread over the dendrites of mouse visual neurons (Jia 2010).</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 2</span><span class="st">“No, I mistakenly brought in the grape vine; ignore it. My point was this. Imagine ‘red’ and ‘rose’ as variables for an LLM. If they appear in the same context repeatedly, the LLM will learn they are related. But in the brain, the nerve carrying the red signal and the one carrying the rose’s shape or smell should end up in close physical proximity, on the same postsynaptic membrane, for associative learning to happen. If two sensory types carried by two axon ends do not land on the same postsynaptic membrane, we would not learn the association. So this convergence on the same membrane is a result of evolution. In reality (let’s forget philosophy for a moment), even if roses are red, or objects have colour, shape and smell, if these don’t converge in close physical proximity we won’t have an object with colour, smell and shape. I think that’s called synaptic potentiation, or I can’t remember. There are books about learning in the neuro folder; read them on this, and what is the current agreement?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The term is associative LTP.</b> A weak input that cannot produce long-term potentiation on its own is potentiated when it is active together with a strong input onto the same cell (<i>Hippocampus Book</i>: <span class="pg">405</span>) <span class="ev e">Established</span>. Across senses the books call it multisensory convergence: its defining step is the convergence of inputs from different senses “onto individual neurons” (Murray &amp; Wallace: <span class="pg">3</span>). Because sensory areas are not densely wired to each other, links between sight, sound and smell cannot be formed in the early sensory cortices, which is why Damasio proposed convergence zones (<i>Hippocampus Book</i>: <span class="pg">832</span>). At the level of whole objects, the question is the binding problem.</p>
+  <p>Charith was right that the signals must reach the same neuron. The claims about closeness on the membrane and about evolution were each about half right, and one inference went too far.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Charith’s claim</th><th>What the books and papers show</th><th>Label</th></tr></thead>
+  <tbody>
+    <tr><td>The signals must reach the same neuron</td><td>Associative LTP; convergence onto individual neurons. In single human neurons, cells that fired to one picture began firing to a newly paired picture within a few trials (Ison 2015), and linked concepts share about 4–5% of their neurons against under 1% for unlinked ones (De Falco 2016, in <i>Engrams</i>: <span class="pg">242</span>).</td><td><span class="ev e">Established</span>, though the human data are correlations</td></tr>
+    <tr><td>…in close physical proximity on the membrane</td><td>Helps: LTP at one spine makes neighbours within about 10 µm easier to potentiate for about 10 minutes (Harvey &amp; Svoboda 2007); during learning new spines grow in clusters beside co-active spines (Fu 2012; Hedrick 2022); far-out synapses need a local dendritic spike (Golding 2002). Against: same-tuned inputs are spread across the dendritic tree (Jia 2010); clustering is not absolute (<i>Hippocampus Book</i>: <span class="pg">442</span>); back-propagating spikes and plateaus depolarise much of the cell; the goldfish Mauthner cell receives sound and vision on separate dendrites (Medan 2018). For inputs from different senses almost nothing is known about where they land on one neuron (Murray &amp; Wallace: <span class="pg">10</span>).</td><td><span class="ev s">Supported</span> as a help; <span class="ev o">Overclaimed</span> as a requirement</td></tr>
+    <tr><td>…and this is a result of evolution</td><td>Genes build the meeting places: the hippocampus is highly convergent and divergent (<i>Hippocampus Book</i>: <span class="pg">38</span>), perirhinal and postrhinal cortex are polysensory convergence areas (<span class="pg">89</span>), and Damasio held that convergence zones arise under genetic control (Koch &amp; Davis: <span class="pg">71</span>). But cats raised in the dark lose almost all integration of sight with the other senses, and cats raised with sounds always 30° from the lights end up integrating best at 30° (Murray &amp; Wallace: <span class="pg">207</span>). An axon must pass near a dendrite before a synapse forms (Braitenberg &amp; Schüz: <span class="pg">110</span>), yet shared tuning predicts connections beyond what proximity explains (MICrONS: Ding 2025).</td><td>Half right</td></tr>
+    <tr><td>The two inputs must meet directly</td><td>No. The recurrent network of CA3 lets any “what” be linked with any “where” (Rolls 2022); memories formed within a day of each other become linked through neurons they share (Cai 2016); behavioural-timescale plasticity strengthens inputs active seconds before or after a single dendritic plateau, in one trial (Magee 2026), though its study is at an early stage (<i>Hippocampus Book</i>: <span class="pg">440</span>).</td><td>No</td></tr>
+    <tr><td>No convergence, no object</td><td>Fixed convergence onto dedicated cells works only for a limited set of stereotyped patterns (Singer, in Koch &amp; Davis: <span class="pg">205</span>). A combination never seen before must be bound on the fly, by attention or raised firing rates (Roelfsema 2023; others hold out for synchrony). The anterior temporal lobe hub learns links across senses (Kemmerer 2026: <span class="pg">109</span>), but the experience is rebuilt in the sensory areas. There is no agreed solution to the binding problem.</td><td><span class="ev o">Overclaimed</span></td></tr>
+  </tbody>
+</table></div>
+
+<p class="pull">Evolution supplies the meeting places, and experience decides which meetings stick.</p>
+
+<div class="tx">
+  <div class="tn">The language-model comparison · the chat’s own analysis</div>
+  <p class="q">Both learn from things occurring together. In a language model, attention connects every pair of words in the context, so co-occurrence alone is enough. The brain is sparsely wired, so co-occurrence can only strengthen paths that anatomy has already brought together. That is why it needs hubs.</p>
+  <div class="src">Labelled <span class="ev s">Supported</span> in the chat. Dissent: Gallistel and King doubt that strengthened synapses can store memories at all; a minority view.</div>
+  <div class="why">An engineer would call this sparse versus dense routing rather than a different learning rule. The rule can be the same; what differs is which pairs of signals can ever be in a position to be associated.</div>
+</div>
+
+<!-- ============================================================ H2 -->
+<h2 id="h2"><span class="n">H2</span>How new connections grow</h2>
+<p class="lede">What “new spines grow” means, how a neuron finds where to grow one, and the near misses that never get a chance.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 3</span><span class="st">“What does ‘new spines grow’ mean here? Even if the original neurons have no connections, if they activate at the same time does a spine physically grow from one to the other? How does the neuron know where to grow a spine?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No spine ever grows from one neuron across to another.</b> A spine is a bud of one or two micrometres on the receiving neuron’s own dendrite, and it can only latch onto an axon already running past. The neuron does not know in advance where to grow: it pushes out short feelers and keeps the ones that touch an axon firing at the right moment. Think of axons as wires strung through a room and the dendrite as a wall with short hooks.</p>
+</div>
+
+<div class="chain">
+  <div class="lk"><div class="t">Feelers first <i>· days</i></div><div class="d">New spines start as filopodia, usually shorter than 5 µm (Maletic-Savatic 1999). Thin spines come and go within days and thick ones last for months (Holtmaat 2005). A feeler withdraws within about three days unless it finds a presynaptic partner (Rudy 2014: <span class="pg">147</span>), and spines that survived four days or more always had a synapse (Knott 2006). <span class="ev e">Established</span></div></div>
+  <div class="lk"><div class="t">Only what is within reach <i>· micrometres</i></div><div class="d">In mouse cortex only about one in four axons that pass within a spine’s length of a dendrite makes a synapse there (Stepanyants 2002), so there is a reserve of potential partners. Most new spines contact axons that had no synapse on that stretch before (Hedrick 2022). If one neuron’s axon never comes near the other’s dendrite, no spine can bridge the gap, and the link has to run through a relay.</div></div>
+  <div class="lk"><div class="t">Where, and toward what</div><div class="d">New spines sprout near spines that were just strengthened (Hedrick 2022), within about 10 µm and for about 10 minutes (Harvey &amp; Svoboda 2007). They grow toward glutamate: releasing it at one spot of a young cortical dendrite makes a spine there (Kwon &amp; Sabatini 2011), and in slices spines extend toward a glutamate electrode (Richards 2005).</div></div>
+  <div class="lk"><div class="t">Which ones stay</div><div class="d">LTP-type stimulation of a newborn spine keeps it for more than 14 hours, and this needs NMDA receptors and CaMKII (Hill &amp; Zito 2013): the fire-together rule applied to structure. <span class="ev s">Supported</span>; the guidance step in adult brains in vivo is <span class="ev p">Speculative</span>.</div></div>
+</div>
+
+<div class="ans">
+  <p><b>The wires themselves are laid in development</b> by guidance molecules: entorhinal axons reach their correct layer even with activity blocked (<i>Hippocampus Book</i>: <span class="pg">132</span>) <span class="ev e">Established</span>. In adults, thalamic axon tips still extend and retract by 1–150 µm over days (De Paola 2006).</p>
+  <p><b>Two caveats.</b> It is unsettled whether learning makes new pairs of connected neurons or adds synapses between neurons already connected (Sossin et al. 2008: <span class="pg">13</span>; Knott 2006; Toni 1999). And in the adult hippocampus LTP mostly enlarges existing spines rather than adding new ones (<i>Hippocampus Book</i>: <span class="pg">418</span>); new spines are clearest in cortex, during skill or sensory learning and in young tissue.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 4</span><span class="st">“1) But in this sense there are ‘near miss’ categories. If they are millimetres away, the spines never get a chance, even for a miss. 2) Are these categories visible in our conceptual domain? How are they represented in the mental world? Answer in 6–7 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, and Stepanyants and Chklovskii framed it the same way:</b> which wiring a brain can reach just by growing or pruning spines, without remodelling its arbors, is fixed by which axons already pass within a spine’s length (Stepanyants 2002). In an adult, two neurons whose wires run millimetres apart never get a direct chance and can only be linked through a third neuron that both reach, one reason hubs such as the hippocampus matter <span class="ev s">Supported</span>.</p>
+  <p><b>The categories cannot be seen from the inside, but they seem to show up as which things are easy or hard to associate.</b> In Garcia and Koelling’s classic study, rats readily linked a taste with sickness and a light or sound with shock, but not a taste with shock or a light with sickness; the same holds in rats one day old, so it is built in (<i>Learning and Memory: A Comprehensive Reference</i>, ch. 1.11: <span class="pg">192–93</span>) <span class="ev e">Established</span> as behaviour. Letter–colour synaesthesia may be a near miss that leaks into experience, through cross-wiring between neighbouring colour and number areas in the fusiform gyrus (Ramachandran &amp; Hubbard 2001) <span class="ev p">Speculative</span>. Pairings that anatomy does not pre-connect, such as a new name for a new face, have to go through the hippocampus, the brain’s device for arbitrary pairings, and take more effort (Rolls 2022) <span class="ev s">Supported</span>. That the mind’s map of easy and hard associations mirrors the brain’s map of near misses is the chat’s own inference <span class="ev p">Speculative</span>.</p>
+</div>
+
+<!-- ============================================================ H3 -->
+<h2 id="h3"><span class="n">H3</span>How the brain tells light from sound</h2>
+<p class="lede">Every sense arrives as the same action potentials. What makes one area visual and another auditory, and how far the genes decide it.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 5</span><span class="st">“So this is not directly about memory. We know there are functional maps in the brain, the Brodmann areas. Take visual and auditory cortex: the perceptions are different. But why didn’t it happen the other way round? After transduction the input to both areas is just action potentials. How does the brain tell a signal from a light source from one from sound or vibration?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Spikes carry no label. What differs is which wire they arrive on, and the pattern across many wires.</b></p>
+  <ol>
+    <li><b>The wire is the label</b> in a normally wired adult <span class="ev e">Established</span>. This is Müller’s law of specific nerve energies, or labelled lines: “an action potential is simply an action potential” (Gallistel &amp; King: <span class="pg">74</span>), and activity in visual cortex is experienced as light however it is produced. Pressing on the eye gives light, a cochlear implant gives sound, and stimulating visual cortex electrically gives spots of light (Brindley &amp; Lewin 1968). Mice made to express a bitter receptor in their sweet-taste cells are attracted to the bitter chemical (Mueller 2005), and the meaning of a taste is fixed by anatomical wiring (<i>Engrams</i>: <span class="pg">294</span>).</li>
+    <li><b>Development decides the label.</b> On Rakic’s protomap (1988), genes route the retina to visual cortex and the cochlea to auditory cortex. In ferrets whose retinal axons were redirected into the hearing pathway, auditory cortex grew orientation maps (Sharma 2000), and the animals responded to light through that pathway as though it were visual (von Melchner 2000). People blind from early life use visual cortex to read Braille, and magnetic stimulation there disrupts it (Cohen 1997); in some blind Braille readers it produced touch in the fingers, in sighted people flashes (Ptito 2008) <span class="ev s">Supported</span>.</li>
+    <li><b>Pattern and movement.</b> The retina is a two-dimensional sheet; the cochlea is a scale of frequencies with precise timing. One learning method applied to natural images yields edge detectors (Olshausen &amp; Field 1996) and applied to natural sounds yields cochlea-like filters (Smith &amp; Lewicki 2006) <span class="ev s">Supported</span> in models. Moving the eyes shifts the image but not the sound; on O’Regan’s sensorimotor theory the difference between seeing and hearing is these rules (Herzog et al. 2026: <span class="pg">189</span>) <span class="ev p">Speculative</span> as an account of how it feels. Some areas are organised by task: a shape area responds to shape whether it comes through vision, touch or sound substitution (Kemmerer 2026: <span class="pg">87</span>).</li>
+  </ol>
+  <p>Left open: wiring and pattern explain which sense, and which discriminations, but not why the activity feels like seeing. That is the hard problem.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 6</span><span class="st">“But this is exactly my problem. What auditory cortex receives is an action potential, whether it came from the visual nerve or the auditory nerve. So how does auditory cortex, or any part of cortex, grow into a distinct structure? In the ferret, how does auditory cortex know it is not an action potential from the ear but from the retina? And in adults, why does visual cortex only give visual perception? If the only difference is anatomical arrangement, as the ferret’s auditory cortex developing a visual map shows, does this anatomy resemble something?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A single spike says nothing about where it came from, and cortex never “knows”.</b> Thousands of fibres firing together carry a pattern, and cortex wires itself to the pattern, as one byte says nothing but a million bytes make a file.</p>
+  <ol>
+    <li><b>The label is in the pattern.</b> Neighbouring retinal fibres fire together, and an edge activates a line of neighbours; cochlear fibres are neighbours by pitch, with fast, precise timing. Hebb’s rule turns such patterns into wiring: models grow orientation-tuned cells (von der Malsburg 1973) and ocular-dominance stripes (Miller, Keller &amp; Stryker 1989) <span class="ev e">Established</span>. Even before real input, waves of activity sweep the retina (Meister 1991) and reach visual cortex (Ackman 2012), while the developing cochlea makes neighbouring hair cells fire together and helps build the pitch map (Tritsch 2007) <span class="ev e">Established</span>.</li>
+    <li><b>The ferret.</b> The auditory thalamus passed the retina’s pattern on, and auditory cortex built a systematic map of the retina “rather than a representation of the cochlea” (Roe 1990), with orientation modules (Sharma 2000). It was not perfect: the map was less orderly, with lower acuity, shaped both by the auditory pathway’s own projections and by retinal activity (Roe 1990). Genes build the scaffold; activity builds the detail <span class="ev s">Supported</span>.</li>
+    <li><b>The anatomy resembles the sense organ.</b> Each map is a stretched copy of its receptor surface: neighbouring points in an image excite neighbouring regions of visual cortex (Dayan &amp; Abbott, ch. 2), and a pattern shown to a monkey appears as a warped copy on V1 (Tootell 1982). The cochlea’s one-dimensional coil gives strips ordered by frequency, the skin a body map, and position on the cochlear map matches the sense of high and low, like position on a musical scale (Shepherd: <span class="pg">125</span>) <span class="ev e">Established</span> as a match. That the shared shape is why vision feels visual is <span class="ev p">Speculative</span>.</li>
+    <li><b>Why adult visual cortex gives only vision.</b> The wiring is fixed during a critical period, which the 1989 model reproduces, and the meaning of an area is set by the network around it. Spots of light evoked from visual cortex move with the eyes (Brindley &amp; Lewin 1968). A 57-year-old blinded by optic-nerve disease saw spots from a visual-cortex implant and made out some letters (Fernández 2021). Only people blind from early life show visual cortex producing touch (Ptito 2008) <span class="ev s">Supported</span>.</li>
+  </ol>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 7</span><span class="st">“So the difference between sensory modalities is in the firing pattern? Yes or no, just a 1–2 sentence answer.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer, as given</span>
+  <p>“Yes in development: the pattern across many fibres, meaning which ones fire together and when, is what builds each area’s wiring. In an adult that wiring is fixed, so the place the spikes arrive decides the sense, and even a plain electrical pulse to the visual cortex is seen as light.” <span class="ev s">Supported</span></p>
+  <p><b>Corrected later in the chat.</b> The research report in H4 showed this was too strong: parts of the first layout form with no activity at all, so genes build the rough layout and activity patterns refine it.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 13</span><span class="st">“So what is the pattern difference that determines visual versus auditory? Is it the frequency? How does it determine whether it develops into auditory or visual cortex? Answer in 6–7 sentences.” <i>(Asked after the two reports in H4; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Mostly not the firing frequency.</b> In mice whose retinal waves were reduced but still spread locally, the retinotopic map, of positions on the retina, still refined normally: the spatial pattern instructs refinement of the map more than the frequency of activity does (Xu 2015). What matters is which fibres fire together. Retinal fibres fire with their neighbours across a two-dimensional sheet, while cochlear fibres fire with their neighbours along a line from low to high pitch, with faster and more precise timing once hearing starts. Hebbian wiring copies that shape, so a two-dimensional pattern grows a two-dimensional map and a one-dimensional pattern grows strips ordered by pitch, which is why rewired ferret auditory cortex mapped the retina (Roe 1990).</p>
+  <p><b>But the pattern does not choose which patch of cortex becomes visual.</b> Genes position the areas and route the eye’s input to one and the ear’s to another, and parts of the starting layout form even when activity is silenced (Crowley &amp; Katz 1999; Hagihara 2015). In the rewired ferrets the retinal pattern overrode much of the auditory default, yet the result was less orderly than real visual cortex, so both genes and pattern leave a mark (Sharma 2000) <span class="ev s">Supported</span>.</p>
+</div>
+
+<p class="pull">Genes pick the address, and the input’s pattern furnishes the room.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 14</span><span class="st">“This means what we perceive is determined by the genes? Answer in 4–5 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly: genes mostly decide which channel an area serves, not what is perceived through it.</b> They route the eye’s input to one patch of cortex, so in a normally wired brain that patch becomes visual. What you perceive inside the channel, the edges, faces, words or sounds your neurons come to respond to, is built by input and experience: kittens raised seeing only stripes developed neurons biased toward those stripes (Blakemore &amp; Cooper 1970), and monkeys raised without seeing faces never grew face areas (Arcaro 2017). Even the channel is not fixed by genes alone, as the rewired ferrets (von Melchner 2000) and the early-blind (Ptito 2008) show. Genes set the starting layout and experience shapes the content <span class="ev s">Supported</span>; why that activity feels like seeing is explained by neither.</p>
+</div>
+
+<div class="box baby">
+  <h4>For CHARITH (proposed on this page)</h4>
+  <p>This is the womb stage in miniature. Stage 0, built later in the other chat, learns its body maps from twitch-driven touch with a self-organising map, so the layout comes from which inputs fire together. The correction above applies to it as well: when the map trained from activity alone failed, the fix included a rough scaffold laid down first (a skin-wave protomap) for activity to refine. Genes build the rough layout, activity refines it, in code.</p>
+</div>
+
+<!-- ============================================================ H4 -->
+<h2 id="h4"><span class="n">H4</span>The reading list and two research reports</h2>
+<p class="lede">The books asked for, the research prompt the chat wrote, and how the two reports it produced were checked.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 8</span><span class="st">“Do a web search for a more modern textbook on this topic.” <i>(Asked with the four-part answer to question 6 pasted in.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The most recent editions, matched to the four parts of that answer:</b> Purves et al., <i>Neuroscience</i>, 7th edition (2023), chapters 22–24 on how circuits are built and reshaped by experience; Kandel et al., <i>Principles of Neural Science</i>, 6th edition (2021), Part VII; Luo, <i>Principles of Neurobiology</i>, 2nd edition (2020), with a 3rd listed for January 2027; Sanes, Reh, Harris and Landgraf, <i>Development of the Nervous System</i>, 4th edition (2019); and Sathian and Ramachandran (eds), <i>Multisensory Perception</i> (2019), on blindness, deafness, sensory substitution and synaesthesia. Three papers sum up the current consensus: genes set rough proto-regions and activity sharpens their borders (Cadwell 2019), and layer-4 neurons that receive input from a different thalamic nucleus switch identity (Pouchelon 2014), while the first thalamic relays for touch, vision and hearing share one genetic programme and are told apart by their input (Frangeul 2016) <span class="ev e">Established</span> in mice. The full list is in <a href="#reading">H11</a>.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 9</span><span class="st">“No, these books are too general. I want specific ones, for example how a functional brain region develops with the Hebbian rule.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The dedicated monographs date mostly from 2003–2005, when the theory peaked; the newest work is in papers.</b> The books are Miikkulainen, Bednar, Choe and Sirosh on the LISSOM model (2005), Cooper and colleagues on BCM theory (2004), van Ooyen’s <i>Modeling Neural Development</i> (2003), Schmidt on the retinotectal map (2019) and Kohonen’s <i>Self-Organizing Maps</i>, with Johnson and de Haan and Dehaene’s <i>Reading in the Brain</i> on how whole regions specialise (<a href="#reading">H11</a>). Among the papers: simple models based on Hebbian plasticity and competition explain much of map formation (Swindale 1996); the layout of orientation maps in three distantly related species matches one self-organisation model, which suggests self-organisation channelled their evolution (Kaschube 2010) <span class="ev s">Supported</span>; monkeys raised without seeing faces never developed face areas while their other category areas were normal (Arcaro 2017) <span class="ev e">Established</span> in monkeys; and a deep network constrained so that nearby units are similar reproduces early visual maps and category areas (Margalit 2024). Dayan and Abbott, chapter 8, is the best short introduction.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 10</span><span class="st">“Give a research prompt to find this type of experiment in the most cited peer-reviewed journals, like Nature, Neuron, Frontiers in Neuroscience.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A self-contained prompt, its anchor papers checked on PubMed.</b> Its core question: is a region’s function set by a genetic programme (the protomap), by the pattern of activity it receives (instructive, Hebbian self-organisation), or is activity only a permissive on-switch? It asked for evidence in six strands, ranked by citations per year, with at least eight papers from 2018–2026, an evidence table, a synthesis of no more than 600 words with evidence labels, and a rule never to invent a citation.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Strand</th><th>What it covers</th><th>Anchor examples</th></tr></thead>
+  <tbody>
+    <tr><td>A · Deprivation</td><td>Altered rearing and its effect on maps</td><td>Three-eyed frogs form eye-specific stripes (Constantine-Paton &amp; Law 1978)</td></tr>
+    <tr><td>B · Rewiring</td><td>Cross-modal takeover</td><td>Roe 1990; Sharma 2000; von Melchner 2000</td></tr>
+    <tr><td>C · Before experience</td><td>Spontaneous activity: retinal waves, cochlear bursts, and blocking them</td><td>Meister 1991; Tritsch 2007; Ackman 2012</td></tr>
+    <tr><td>D · High-level domains</td><td>Faces, words, symbols, and the counter-evidence from the congenitally blind</td><td>Srihasam 2014; Arcaro 2017; Ratan Murty 2020</td></tr>
+    <tr><td>E · Area identity</td><td>Protomap or protocortex: is identity set by thalamic input?</td><td>Pouchelon 2014; Frangeul 2016</td></tr>
+    <tr><td>F · Models against data</td><td>Self-organising models compared quantitatively with real maps</td><td>Miller, Keller &amp; Stryker 1989; Kaschube 2010; Margalit 2024</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 11</span><span class="st">“The report.” <i>(With the research report from the prompt attached.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The report was solid and its main conclusion held, but it had five errors, and it showed that the earlier two-sentence answer (question 7) was too strong.</b> Activity patterns sharpen maps and decide how much cortex each input gets, but the first rough layout can form without activity: ocular-dominance stripes still formed after the retinas were removed (Crowley &amp; Katz 1999), and orientation selectivity formed in mice whose cortical activity was strongly suppressed (Hagihara 2015). The better statement is that genes build the rough layout and activity patterns refine it <span class="ev s">Supported</span>.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>In the report</th><th>Correction</th></tr></thead>
+  <tbody>
+    <tr><td>“Ko et al. 2015”</td><td>Hagihara, Murakami, Yoshida, Tagawa &amp; Ohki 2015, <i>Nature Neuroscience</i> 18: 1780. The DOI was right and the authors wrong.</td></tr>
+    <tr><td>Crowley &amp; Katz 1999</td><td>Wrong DOI; the correct one is 10.1038/16051.</td></tr>
+    <tr><td>Eleven papers from 2018–2026</td><td>Eight: some papers were counted more than once. Eight meets the minimum exactly.</td></tr>
+    <tr><td>“Lu &amp; Bhattacharyya / LISSOM”</td><td>Garbled. LISSOM is the model of Sirosh, Miikkulainen and Bednar.</td></tr>
+    <tr><td>Ferrets “perceived” light as visual</td><td>Von Melchner’s ferrets responded as though the light were visual; perception is inferred from behaviour.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ans">
+  <p><b>One open gap was partly filled already.</b> Imposing artificial firing on both eyes with light showed that out-of-sync firing improved eye-specific segregation and in-sync firing disrupted it: the timing pattern is instructive (Zhang, Ackman, Xu &amp; Crair 2012). That was shown in subcortical maps; the cortical version is untested. The chat also filled in citation counts from OpenAlex, which moved several classics out of the top twenty.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 12</span><span class="st">“ChatGPT report.” <i>(With a second report on the same prompt attached.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The stronger of the two, and the one to keep as the main document.</b> It covers 57 papers against 35, sorted into causal cortical experiments, subcortical experiments, adult exceptions, models and genetic comparators; it keeps descriptive studies out of the ranking, uses one citation database with exact date arithmetic, and checked for retractions. Six papers spot-checked against PubMed were correct. Its key mechanism papers: changing the pattern of retinal waves while keeping overall activity the same changed the maps, so the waves are instructive, not merely permissive (Xu 2011); and in living animals single axon branches were added, kept or removed according to how well their activity correlated with their neighbours’, direct evidence of a Hebbian rule (Matsumoto 2024). On the genetic side, the signalling molecule FGF8 and the transcription factors Emx2 and Pax6 shift where areas form (Fukuchi-Shimogori 2001; Bishop 2000).</p>
+  <p><b>What it missed:</b> training visually naive ferrets on one axis of motion created direction columns, with moving stimuli working and flashed ones not, which tests instructive content in cortex itself (Li 2008); and Zhang 2012, Hagihara 2015, Chapman &amp; Stryker 1993 and Bedny 2011.</p>
+</div>
+
+<div class="tx">
+  <div class="tn">Where the two reports agree · constrained plasticity</div>
+  <p class="q">Genes and long-range connections set where an area sits and its rough layout. Patterned activity, through Hebbian correlation rules, refines the layout and decides how much territory each input gets. “The pattern builds the wiring” is true of the refinement, not of the scaffold.</p>
+  <div class="src">Labelled <span class="ev e">Established</span> in the chat.</div>
+</div>
+
+<!-- ============================================================ H5 -->
+<h2 id="h5"><span class="n">H5</span>The red ball: maps, holes and binding</h2>
+<p class="lede">Whether the retina’s map survives to the cortex, why a ball seen with finitely many cells has no holes, how colour and shape are put back together, and what happens when they are not.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 15</span><span class="st">“Take vision. A red ball’s colour and shape go separately. Assume its reflection covers area A of the retina, with a finite number n of cells. 1) Is this spatial map maintained up to the cortex? 2) However large n is, it is not infinite, so there will always be area left uncovered. Technically there should be holes in the perception of the red ball, but we see a complete ball without gaps. 3) If shape and colour arise separately, how do they combine? Are there disorders in which perception changes because this combination is disrupted? Answer in 5–6 sentences for each.” <i>(Shortened; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>1) Largely, yes.</b> Neighbouring retina projects to neighbouring thalamus and on to neighbouring parts of V1 (Dayan &amp; Abbott, ch. 2), as a distorted copy: the left half of the view goes to the right hemisphere, upside down, and the centre of gaze gets far more cortex. A pattern shown to a monkey appears as a stretched copy across V1 (Tootell 1982). It is not cell for cell: each cortical neuron collects many fibres and each fibre feeds many neurons. The map is repeated, more coarsely, in area after area, and the colour, motion and form channels each keep their own copy <span class="ev e">Established</span>.</p>
+  <p><b>2) The limit of finite sampling is real.</b> When fine stripes are projected straight onto the retina, bypassing the eye’s optics, those finer than about 60–70 cycles per degree turn into zebra-like patterns produced by the cone mosaic itself (Williams 1985). Ordinarily there are no holes because the optics blur each point across several cones and the receptive fields of neighbouring output cells overlap, so each point is covered several times. The blind spot has no receptors at all, a hole of 5–10 degrees (Herzog et al. 2026: <span class="pg">190</span>), and still no hole is seen. On one view early visual cortex actively fills it in, responding as if the missing region had the surrounding colour (Komatsu 2006); on another nothing needs filling, because missing information is not information that something is missing (Blackmore &amp; Troscianko, ch. 3). The complete red ball is built from blur, overlap and inference <span class="ev s">Supported</span>; how much is active filling-in is debated.</p>
+  <p><b>3) Colour and shape are partly separate.</b> Damage to the human colour area causes cerebral achromatopsia: the world turns grey while shapes stay normal (Zeki 1990). Location is the glue: every feature map uses the same coordinates of the visual field, and attending to one location links its colour and shape, as in Treisman’s feature-integration theory <span class="ev s">Supported</span>. A brief glimpse of a red O and a blue X is sometimes reported as a red X (Treisman &amp; Schmidt 1982). After damage to both parietal lobes, Bálint’s syndrome, the patient R.M. miscombined colours and shapes even when he could look freely, and could not tell where things were (Friedman-Hill, Robertson &amp; Treisman 1995). Achromatopsia loses one stream; R.M. had intact streams combined wrongly. Whether synchrony is the glue is contested; Roelfsema (2023) argues for raised firing rates.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 16</span><span class="st">“Any other conditions where patients see the world as distorted, or cannot combine colour, shape or other sensory features?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, in three groups,</b> each more evidence that the brain builds perception from separate feature streams on a shared map.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Condition</th><th>What is seen</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td colspan="3" style="font:700 10.4px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--kh);padding-top:14px">One feature lost</td></tr>
+    <tr><td>Akinetopsia</td><td>Patient L.M., with damage to the motion area on both sides, could hardly see movement, though she could perceive it through sound and touch; pouring liquid looked frozen.</td><td>Zihl 1983</td></tr>
+    <tr><td>Visual form agnosia</td><td>D.F. saw colour and texture but could not recognise shapes by sight, yet grasped objects accurately.</td><td>Goodale 1991</td></tr>
+    <tr><td>Riddoch phenomenon</td><td>After damage to V1, some people consciously see motion in the blind field without form or colour.</td><td>Zeki &amp; ffytche 1998</td></tr>
+    <tr><td>Prosopagnosia</td><td>Faces alone cannot be recognised.</td><td></td></tr>
+    <tr><td colspan="3" style="font:700 10.4px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--kh);padding-top:14px">Parts seen but not put together</td></tr>
+    <tr><td>Integrative agnosia</td><td>H.J.A. could copy drawings and recognise objects by touch, but could not combine the visual parts into a whole.</td><td>Riddoch &amp; Humphreys 1987</td></tr>
+    <tr><td>Simultanagnosia</td><td>Only one object at a time, often as part of Bálint’s syndrome, as in R.M.</td><td></td></tr>
+    <tr><td colspan="3" style="font:700 10.4px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--kh);padding-top:14px">Distorted</td></tr>
+    <tr><td>Metamorphopsia</td><td>Straight lines look wavy in macular disease: receptors are pushed out of place while the brain still reads each at its old position <span class="ev s">Supported</span>.</td><td>Midena &amp; Vujosevic 2015</td></tr>
+    <tr><td>Alice in Wonderland syndrome</td><td>Objects or body parts seem too small, too large or too far, and time is distorted; seen in migraine, epilepsy and infections, with mild versions reported by many adolescents.</td><td>Blom 2016, a review of 169 cases</td></tr>
+    <tr><td>Prosopometamorphopsia</td><td>Faces look warped; a 2024 report recreated one patient’s view with edited photographs.</td><td>Mello 2024</td></tr>
+    <tr><td>Palinopsia, visual snow</td><td>Images trail or linger; a constant television-like static.</td><td>Schankin 2014</td></tr>
+    <tr><td colspan="3" style="font:700 10.4px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--kh);padding-top:14px">Other senses</td></tr>
+    <tr><td>Astereognosis</td><td>After parietal damage, touch, temperature and texture are normal but shape cannot be identified by touch.</td><td></td></tr>
+    <tr><td>Synaesthesia</td><td>The reverse case: extra features bound in.</td><td></td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 17</span><span class="st">“But then how do we see the correct image? If the signal is transmitted in a distorted way, and it is the only thing the brain can know about an object, how does the brain know the undistorted object?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Because the brain never looks at the map; the distortion is visible only to an outside observer.</b> There is no screen and no viewer inside: in Barlow’s words, “we do not have a homunculus to look at these representations” (in Koch &amp; Davis: <span class="pg">4</span>). A code works if it is consistent, neighbours staying neighbours and readers matched to it, just as a subway map works without being to scale <span class="ev e">Established</span>.</p>
+  <p><b>What each position means is learned through movement and touch.</b> A line is straight if it stays straight as the eyes move along it and feels straight in the hand, and such corrections can arise from random hand and gaze movements through correlation-based plasticity, Hebbian learning again (Dayan &amp; Abbott, ch. 7) <span class="ev s">Supported</span>. With left–right reversing glasses people built a new hand-based map within a month (Sekiyama 2000); with upside-down glasses actions adapted within days but the world never looked upright again (Linden 1999). Adults recalibrate action quickly and appearance much less <span class="ev c">Contested</span>. Metamorphopsia fits: the normal warping is present from birth and calibrated, and in macular disease the receptors move after calibration. What you see is the brain’s best model of the object, checked against action and touch, not a copy of it.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 18</span><span class="st">“So even though we don’t see or have an exact image, how did we survive predators through evolution?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Evolution never needed an exact image. It needed fast, reliable answers:</b> what is it, where is it, is it coming at me, can I eat it? A frog’s eye reports small moving dark spots and looming shadows and little else, and a frog will starve among food that does not move (Lettvin, as quoted in Blackmore &amp; Troscianko: <span class="pg">310</span>) <span class="ev e">Established</span>. A dark shape expanding overhead makes mice escape or freeze within about a second, an inborn detector for birds of prey (Yilmaz &amp; Meister 2013). Errors lean toward safety: approaching sounds are judged to change more than receding ones (Neuhoff 1998) <span class="ev s">Supported</span>. Perception predicts rather than waits: moving objects are seen slightly ahead of where they are (Nijhawan 1994), for reasons still debated. Accuracy is enforced where action depends on it, and illusions survive where it does not. The strong version, Hoffman’s interface theory that perception guides useful action and does not resemble truth (Hoffman 2015), is <span class="ev p">Speculative</span>; critics reply that for the things we act on, survival tracks truth.</p>
+</div>
+
+<!-- ============================================================ H6 -->
+<h2 id="h6"><span class="n">H6</span>Genes, twins and the window</h2>
+<p class="lede">How far genes limit what can be perceived, and whether two identical twins remembering the same rose change their brains in the same way.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 19</span><span class="st">“So what we perceive is what was needed for survival in an evolutionary sense? In other words, our perception is restricted by genes that were needed for survival?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly. Genes set the window, which signals can be received, not what is perceived through it, and survival is not the only shaper.</b> Humans see roughly 400–700 nm while bees see ultraviolet; hear roughly 20 Hz to 20 kHz while bats and dogs hear higher; and have no magnetic sense <span class="ev e">Established</span>. Colour space comes from three cone-opsin genes, and primate red–green vision may have been kept because it picks out young, protein-rich red leaves against mature foliage (Dominy &amp; Lucas 2001) <span class="ev s">Supported</span>. Adding a third opsin gene to adult colour-blind monkeys gave them full trichromatic vision (Mancuso 2009), so the receptor, not the cortex, was the bottleneck; one of 24 women carriers tested had four-dimensional colour vision (Jordan 2010).</p>
+  <p><b>Experience fills the window.</b> Face areas need faces (Arcaro 2017), and reading uses a region that learning builds in childhood (Dehaene-Lambertz 2018), though writing is about 5,000 years old, too recent to have been selected for. Evolution selects for reproduction and leaves by-products such as music, art and mathematics, and tools let us see past the window: ultraviolet, X-rays, magnetic fields. Being shaped by survival does not make perception false.</p>
+</div>
+
+<p class="pull">Genes build the window and set its size, experience decides what you learn to see through it, and tools let you see past it.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 20</span><span class="st">“Take two identical twins and two unrelated people, and ask them to remember the same red rose. Are the changes in each brain related to the memory of the rose identical in the twins? What is the difference?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No. At the coarse level of which areas and what rough layout, twins are very alike and strangers fairly alike; at the level of neurons and synapses every brain differs.</b> Unrelated people recalling the same film scenes show similar brain patterns, and in high-level areas two people recalling one scene are more alike than one person seeing it and remembering it (Chen 2017) <span class="ev e">Established</span> in fMRI.</p>
+  <p>Even identical twins differ, because genes do not specify synapses and development is noisy. Genetically identical flies wire a visual circuit with random left–right differences that predict each fly’s behaviour (Linneweber 2020); forty genetically identical mice in one environment grew more different with age in behaviour and in new hippocampal neurons (Freund 2013) <span class="ev e">Established</span> in animals. Which neurons store a memory is decided at the moment of learning: neurons compete and the most excitable win (Han 2007), so each twin recruits different cells. Stored patterns drift, with only about 15–25% of place cells shared between days, still enough to keep the map accurate (Ziv 2013). And associations are personal: each brain arranges objects its own way, which predicts that person’s own judgments of similarity (Charest 2014). Twins share the scaffold, so their rose memories are more alike than strangers’; the details come from developmental noise, life history and the brain’s state at learning.</p>
+</div>
+
+<!-- ============================================================ H7 -->
+<h2 id="h7"><span class="n">H7</span>When the blood stops, and a hippocampus in two places</h2>
+<p class="lede">What happens to stored memories when the brain’s blood supply stops, and what it would mean for a memory to run in a model and a brain at once.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 21</span><span class="st">“Now let’s turn to something else. What happens to these memories after the blood supply to the brain stops? Just list from time zero to days.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A memory is not lost when activity stops, which takes seconds, but when structure decays, which takes hours to days.</b> The clinical point of no return, a few minutes, is about whether cells can recover. The timeline assumes normal body temperature and a complete stop; cold slows every step.</p>
+</div>
+
+<div class="tl">
+  <div class="r"><div class="w">0–10 s</div><div class="x">Oxygen runs out and consciousness is lost. Nothing is lost from memory, which is stored in the structure of synapses, not in ongoing activity.</div></div>
+  <div class="r"><div class="w">Up to ~1 min</div><div class="x">Electrical activity falls silent as oxygen drops (Dreier 2018). People resuscitated quickly keep their memories.</div></div>
+  <div class="r"><div class="w">~2–5 min</div><div class="x">A wave of terminal spreading depolarisation: neurons lose their charge. In dying human cortex it began a median of 3.9 minutes after blood flow finally dropped (Dreier 2018). It marks the start of toxic changes inside the cells, and is still reversible.</div></div>
+  <div class="r"><div class="w">~2–3 min, mice</div><div class="x">Dendrites bead and spines collapse; if blood returns, most spines and dendrites regain their structure within 10–60 minutes (Murphy 2008) <span class="ev e">Established</span> in mice.</div></div>
+  <div class="r"><div class="w">~5 min, then blood back</div><div class="x">CA1 is doomed though it looks normal: in gerbils, five minutes without flow left CA1 normal for about two days and almost all its cells dead by day four, “delayed neuronal death” (Kirino 1982). The patient R.B., with damage confined to CA1, could not form new memories but had little loss of old ones (Zola-Morgan 1986). Survivors keep old memories and lose new learning.</div></div>
+  <div class="r"><div class="w">Hours, no flow</div><div class="x">Cell architecture largely persists: pig brains perfused four hours after death showed preserved structure, less cell death and spontaneous synaptic activity, but no brain-wide electrical activity (Vrselja 2019). The trace is probably mostly there; whether it could be read out is <span class="ev p">Speculative</span>.</div></div>
+  <div class="r"><div class="w">Hours to days</div><div class="x">The tissue digests itself. Fine membrane structure is lost over several hours to several days, while the pattern of which cells connect lasts longer (Krassner 2023).</div></div>
+  <div class="r"><div class="w">Days</div><div class="x">Membranes and synapses fall apart, and the memory is physically gone.</div></div>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 22</span><span class="st">“Assume a hypothetical case. We design an experiment where a person’s CA1 and CA3 can be switched on and off on demand, and we train a model too. When the biological function is off, the trained model acts as a prosthesis and works. But what if we activate both the model and the biological parts? What are the philosophical implications? When both are active, does the person’s memory exist in both at the same time? Answer in 7–9 sentences.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>While both are on and both feed the same cortex, the memory is physically stored twice, but there is still one memory in use and one person remembering,</b> because both copies sit inside one causally closed stream: the distinction, in Charith’s own manuscript <i>From Clones to Quanta</i>, between qualitative identity (two copies alike) and indexical identity (one “me”) <span class="ev p">Speculative</span>. The plain reading is redundancy, one file on two mirrored drives, with each recall overdetermined. What is duplicated is mostly the index, not the content: on Rudy’s account CA3 and CA1 hold the key that reactivates the rose’s colour, shape and scent in neocortex, and the index has no content of its own (Rudy 2014: <span class="pg">309–10</span>), so neither copy is the whole memory without the shared cortex <span class="ev s">Supported</span>, mainstream but debated.</p>
+  <p>The design resembles Chalmers’s “dancing qualia” set-up, with a silicon circuit beside the neural one and a switch between them. His argument needs a twin that matches fine-grained organisation, and a trained model matches only inputs and outputs, so his reassuring conclusion does not carry over automatically; running both at once is a case he did not consider. Whether the memory is “in” the model depends on whether its output is wired into the brain’s ongoing activity: thrown away, the model is a shadow; fed back, the two form one extended memory system, in the sense of Clark and Chalmers. And the copies drift apart: CA1 ensembles change from day to day (Ziv 2013) and keep storing new memories, while a static model does not, so “the same memory in both” is strictly true only at the moment of training.</p>
+  <p>If the copies agree, nothing changes; if they disagree, cortex receives two competing versions, and the person might report blurred, doubled or déjà-vu-like recall <span class="ev p">Speculative</span>. But a report is produced downstream, so it catches errors in output, not a hollow interior. The real cliff is detaching the model and giving it its own cortex: a Parfit-style fission, two continuers with the same rose memory, alike but two individuals.</p>
+</div>
+
+<!-- ============================================================ H8 -->
+<h2 id="h8"><span class="n">H8</span>The shared third neuron</h2>
+<p class="lede">The red-rose question asked again for sound and sight, and answered with the hubs that make the meeting possible.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 23</span><span class="st">“So if sound and vision neurons fire together, for this, shouldn’t those axons end up on the same postsynaptic membrane?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, with one twist.</b> Hebbian strengthening works only where an axon already touches the cell it is being linked to. Firing together strengthens connections only if the connections are there to begin with: “Where there are no connections in the first place, no learning can occur” (Pulvermüller &amp; Fadiga, in <i>Neurobiology of Language</i>: <span class="pg">311</span>) <span class="ev e">Established</span>. The twist is that the shared membrane usually is not in auditory or visual cortex. Mostly it belongs to a third neuron, in a hub area that receives axons from both.</p>
+</div>
+
+<figure class="fig">
+  <div class="tw"><svg viewBox="0 0 760 290" role="img" aria-label="Three routes by which sound and sight can be linked: a shared hub neuron, a rare direct axon, and a chain of relays.">
+    <rect class="area" x="18" y="104" width="178" height="76" rx="10"/>
+    <text class="h" x="107" y="137" text-anchor="middle">Auditory cortex</text>
+    <text class="s" x="107" y="158" text-anchor="middle">hears “ball”</text>
+    <rect class="area" x="564" y="104" width="178" height="76" rx="10"/>
+    <text class="h" x="653" y="137" text-anchor="middle">Visual cortex</text>
+    <text class="s" x="653" y="158" text-anchor="middle">sees the ball</text>
+    <path class="r1" d="M196 118 C 270 100, 320 70, 356 60"/>
+    <path class="r1" d="M564 118 C 490 100, 440 70, 404 60"/>
+    <circle class="hub" cx="380" cy="56" r="24"/>
+    <text class="k1" x="380" y="22" text-anchor="middle">1 · A shared third neuron in a hub (the main route)</text>
+    <text class="s" x="380" y="60" text-anchor="middle">hub</text>
+    <path class="r2" d="M196 146 L 564 146"/>
+    <text class="k2" x="380" y="138" text-anchor="middle">2 · A direct axon (rare, small)</text>
+    <path class="r3" d="M196 172 C 240 200, 270 226, 300 232 L 380 244 L 460 232 C 490 226, 520 200, 564 172"/>
+    <circle class="relay" cx="300" cy="232" r="11"/>
+    <circle class="relay" cx="380" cy="244" r="11"/>
+    <circle class="relay" cx="460" cy="232" r="11"/>
+    <text class="k3" x="380" y="280" text-anchor="middle">3 · A chain of relays, two or three synapses (idealised)</text>
+  </svg></div>
+  <figcaption>The three routes the chat described for linking a sound with a sight. Hebbian learning can strengthen any of them, but only where the axons already reach the cell.</figcaption>
+</figure>
+
+<div class="ans">
+  <ol>
+    <li><b>A shared third neuron</b>, the main route: hub areas, Damasio’s convergence zones (<span class="pg">313</span>), through which many of the connections between sensory areas run (<span class="pg">317</span>). Such neurons exist: a human medial-temporal neuron fired both to a person’s photograph and to the spoken name, a link formed within a day or two (Quiroga 2009), and after training monkey prefrontal cells respond both to a tone and to the colour paired with it (Fuster 2000). The neurons are <span class="ev e">Established</span>; that Hebbian learning built them is <span class="ev s">Supported</span>.</li>
+    <li><b>A direct axon</b>, rarely: some auditory-cortex axons reach visual cortex directly, mostly its peripheral part, but the projection is small (Falchier 2002) <span class="ev e">Established</span> in macaques.</li>
+    <li><b>A chain of links</b> through a few relays: Braitenberg and Schüz estimated that no cortical neuron is more than two or three synapses from any other, while doubting real cortex reaches that ideal (<span class="pg">199</span>) <span class="ev s">Supported</span>, idealised.</li>
+  </ol>
+  <p><b>Why it works despite sparse wiring.</b> Groups of thousands of neurons, each with thousands of inputs, guarantee that some hub neurons receive axons from both senses, and Hebbian learning with inhibition pulls them into one merged circuit, as randomly wired model networks show (Papadimitriou 2020). Long axons bring both kinds of terminal within micrometres of each other on the same hub dendrites, which answers the near-miss problem of question 4.</p>
+  <p><b>Experience decides how converging inputs combine.</b> Cats reared in the dark still have neurons that receive both visual and auditory input, but these never learn to combine them (Wallace 2004), and cats raised with sight and sound always out of place learn to combine the mismatched pairs (Murray &amp; Wallace, fig. 15.9: <span class="pg">290</span>) <span class="ev e">Established</span> in cats. <i>The chat also corrected its own page reference: the fire-together sentence is on p. 311, not p. 310.</i></p>
+</div>
+
+<div class="box baby">
+  <h4>The chat’s note for CHARITH</h4>
+  <p>Co-firing cannot link two modules that have no weights between them. Give the lexicon and the core-system identities a shared hub layer that both feed into, and let co-activity recruit units in that hub.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 24</span><span class="st">“So how do convergence hubs form? Randomly, or are they determined by the genome, meaning evolution? And how do we learn to combine concepts? Is combining concepts different from Hebbian learning, especially abstract learning?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Neither purely random nor fully genetic.</b> Genes decide where the hubs are; chance and experience decide which hub neurons stand for what. Combining concepts uses Hebbian glue, but also needs three things co-firing cannot supply: speed, roles and an error signal.</p>
+  <p><b>Where the hubs are.</b> The brain’s rich-club hubs are present by 30 weeks of gestation, before any learning (Ball 2014) <span class="ev s">Supported</span>. As primate cortex expanded, the territory between the sensory anchors may have filled with densely interconnected, late-maturing association networks (Buckner &amp; Krienen 2013) <span class="ev p">Speculative</span>, and humans have a large temporal branch of the arcuate fasciculus that is much smaller or absent in chimpanzees and macaques (Rilling 2008) <span class="ev s">Supported</span>. Convergence needs no experience: dark-reared cats still have neurons with both inputs (Wallace 2004), and people blind from birth show the sighted layout for animals versus non-living things in visual cortex (Mahon 2009). <b>What the hubs hold</b> is decided by chance and experience: which hub neurons get both axons is close to random, the most excitable at the time of learning are recruited (Han 2007), and Hebbian learning locks the choice in <span class="ev s">Supported</span>.</p>
+</div>
+
+<p class="pull">Genes build the meeting rooms, chance assigns the seats, and experience writes what is said there.</p>
+
+<div class="ans">
+  <p><b>Combining concepts is two jobs.</b> Understanding a new combination such as “purple elephant” is too fast for rewiring: combination signals appear in the left anterior temporal lobe at about 225 ms and in ventromedial prefrontal cortex at about 400 ms (Bemis &amp; Pylkkänen 2011), as existing circuits are switched on together and bound for the moment by activity <span class="ev s">Supported</span>. Storing a combination needs plasticity, often fast and one-shot, and the hippocampus has a rule that is explicitly not Hebbian: CA1 strengthens inputs that arrive seconds before or after a dendritic plateau, even inputs that did not cause the cell to fire, and forms a place field in a single trial (Bittner 2017) <span class="ev e">Established</span> for mouse place fields; its role in concepts is untested.</p>
+  <p><b>Why co-firing falls short.</b> Roles: “dog bites man” and “man bites dog” switch on the same items, the problem Fodor and Pylyshyn pressed in 1988; the problem is accepted, and the brain’s solution is <span class="ev p">Speculative</span>. A teaching signal: Rogers and McClelland’s hub model learns from prediction error, and whether error-driven learning is required is still open (<span class="pg">349</span>).</p>
+  <p><b>Abstract concepts.</b> For a word like “beauty”, Pulvermüller concedes that correlation learning predicts at most weak links through the convergence zones (<span class="pg">317</span>). Two routes are proposed. Once some words are grounded, a new word can take its meaning from the familiar words it appears with, “symbolic theft” (<span class="pg">317</span>) <span class="ev s">Supported</span>. Or the brain reuses its map machinery: a grid-like code appears when people navigate a two-dimensional space of concepts (Constantinescu 2016) <span class="ev s">Supported</span>, and the Tolman–Eichenbaum Machine learns abstract structure slowly by error-driven training across many environments while storing each new pairing of structure and content fast, by Hebbian learning between co-active neurons (Whittington 2020). The emerging picture is two systems, slow error-driven structure and fast Hebbian binding, as in complementary learning systems <span class="ev s">Supported</span>.</p>
+</div>
+
+<div class="box baby">
+  <h4>The chat’s note for CHARITH</h4>
+  <p>The causal core’s effect atoms, a step such as COLOR(boat, red), supply the roles that co-firing lacks. Pair them with a slow, error-driven learner of structure and a fast Hebbian memory, as the Tolman–Eichenbaum Machine does.</p>
+</div>
+
+<!-- ============================================================ H9 -->
+<h2 id="h9"><span class="n">H9</span>Understanding something new</h2>
+<p class="lede">Three walk-throughs: a child seeing a new combination, an adult seeing an ambiguous object, and anyone solving an equation.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 25</span><span class="st">“How does understanding a new concept or a combination happen? Take the red ball above: if he saw a different rock with a ball on it, how did it happen? Walk me through the process.” <i>(Asked with the paragraph on understanding a new combination, from question 24, pasted in; spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Nothing new is built in order to understand; rewiring starts only when the scene is remembered.</b> A child who knows “ball” and “rock” sees a strange new rock with a ball on it. The steps overlap, and the times are rough.</p>
+</div>
+
+<div class="chain">
+  <div class="lk"><div class="t">Features <i>· first ~100 ms</i></div><div class="d">Retina and early visual cortex register edges, colour and texture by position: red, round, grey and jagged, separately <span class="ev e">Established</span>.</div></div>
+  <div class="lk"><div class="t">Parts <i>· ~100–150 ms</i></div><div class="d">The ventral stream matches the input against existing circuits. “Ball” fires strongly; the new rock shares most features with known rocks and re-ignites most of “rock”. People can tell whether a never-seen photograph flashed for 20 ms contains an animal, and the brain decides within about 150 ms (Thorpe 1996) <span class="ev s">Supported</span>.</div></div>
+  <div class="lk"><div class="t">Bind <i>· ~150–300 ms</i></div><div class="d">Attention raises the firing of the ball’s features, and separately the rock’s, which labels what belongs together (Roelfsema 2023; the synchrony camp disagrees), while parietal cortex tracks where things are: “ball on top of rock”. No rewiring is needed, because many higher neurons respond to mixtures of features, so a never-seen combination gets its own pattern at once (Rigotti 2013) <span class="ev s">Supported</span> in monkey prefrontal cortex.</div></div>
+  <div class="lk"><div class="t">Check the fit <i>· ~300–500 ms</i></div><div class="d">The scene is compared with what scenes usually contain (Võ &amp; Wolfe 2013): a semantic misfit gives an N300–N400 response, an object in a wrong but possible place a later P600, and a physically impossible one, such as a hovering bottle, disrupts perception earlier <span class="ev s">Supported</span>. A ball balanced on a spiky rock is surprising, so it draws attention and a memory boost.</div></div>
+  <div class="lk"><div class="t">Hold <i>· seconds</i></div><div class="d">Prefrontal cortex keeps the pattern alive. Nothing lasting has changed yet, and the pattern fades if it is not rehearsed <span class="ev s">Supported</span>.</div></div>
+  <div class="lk"><div class="t">Store <i>· seconds to days</i></div><div class="d">The first real rewiring: the hippocampus stores an index of the cortical pattern for replay (Rudy 2014: <span class="pg">310</span>). Human medial-temporal neurons that fired to one picture began firing to its paired picture within a few trials (Ison 2015), so a “ball” cell could start firing to this rock. Over sleep and repetition cortex builds lasting links, and a recurring combination becomes a concept of its own <span class="ev s">Supported</span>.</div></div>
+</div>
+
+<div class="tx">
+  <div class="tn">The core of it</div>
+  <p class="q">Understanding is assembling familiar parts with activity, in under half a second. Remembering is a hippocampal snapshot of that assembly. A new concept is the snapshot repeated until cortex rewires. Hebbian learning built the parts and does the storing; the understanding step is pure activity.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 26</span><span class="st">“OK, now how does a grown man see a ball-shaped rock? What happens?” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A different problem.</b> The child joined two objects; here one object pulls toward two categories, “ball” from its shape and “rock” from its surface, and the brain must pick, while an adult can keep both in mind.</p>
+  <ol>
+    <li><b>Features</b>, as before, in about 100 ms <span class="ev e">Established</span>.</li>
+    <li><b>A fast first guess from the outline</b>, at about 100–150 ms: a blurry, low-detail version reaches orbitofrontal cortex quickly and proposes candidates about 50 ms before the temporal-lobe recognition areas respond (Bar 2006). The round silhouette suggests “ball” <span class="ev s">Supported</span>.</li>
+    <li><b>Two pathways disagree</b>, at about 150–250 ms: shape and surface are handled in partly separate regions, form in the lateral occipital area and texture and colour more medially (Cant &amp; Goodale 2007), so both concept circuits are partly active <span class="ev s">Supported</span>.</li>
+    <li><b>Correction</b>, at about 250–400 ms: in face pareidolia the brain first represents a face-like object much as a real face, and within about 250 ms as an ordinary object (Wardle 2020); for the rock this is <span class="ev p">Speculative</span>. Perirhinal cortex is needed when objects share features: monkeys with perirhinal damage are badly impaired exactly when features are ambiguous (Bussey 2002). Context tips the balance, a beach or a playground.</li>
+    <li><b>Adult knowledge decides what it is.</b> Adults sort natural things by what they are made of and where they came from: in Keil’s studies, older children insist that a raccoon painted to look like a skunk is still a raccoon (Rogers &amp; McClelland: <span class="pg">40</span>). A young child may go by appearance and call it a ball; an adult concludes “rock”, with “ball-shaped” as a property <span class="ev s">Supported</span>. Language may shift the default: English speakers tend to group by shape and Yucatec Maya speakers by material (Lucy &amp; Gaskins, in Kemmerer 2019: <span class="pg">237</span>), a finding still debated.</li>
+    <li><b>Keeping both.</b> The ball circuit is demoted but stays weakly active, as a resemblance: “a rock that looks like a ball”. The experience is common; the mechanism is <span class="ev p">Speculative</span>.</li>
+    <li><b>Memory.</b> A hippocampal snapshot, and after more such stones, a subcategory: round rocks.</li>
+  </ol>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 27</span><span class="st">“So what happens in active analytical thinking, like mathematical problem solving, where abstract reasoning is involved? Walk me through the established model.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>There is no single agreed model, but three supported pieces:</b> a general “conductor” network that runs a problem one step at a time, a parietal number system, and a sequence of stages visible in brain scans. Before any problem, number sense lives in the intraparietal sulcus, where monkeys too have number-selective neurons that pass information to prefrontal cortex (Nieder &amp; Miller 2004) <span class="ev s">Supported</span>, and learned facts and rules are in memory. Applied to solving 3<i>x</i> + 5 = 20:</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Stage</th><th>What happens</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Define the goal</td><td>One of five phases seen in fMRI (define, encode, compute, transform, respond), engaging visual-attention and default-network regions.</td><td>Anderson, Lee &amp; Fincham 2014 <span class="ev s">Supported</span></td></tr>
+    <tr><td>Encode the symbols</td><td>Visual regions read the equation.</td><td>Same study</td></tr>
+    <tr><td>Set sub-goals</td><td>A frontal–parietal “multiple-demand” network achieves goals by assembling a series of sub-tasks: first remove the +5, then the ×3. It is general-purpose, the same patches serving arithmetic, working memory and ignoring distraction, and necessary: in 80 patients, damage there and nowhere else predicted lost fluid intelligence.</td><td>Duncan 2010; Fedorenko, Duncan &amp; Kanwisher 2013; Woolgar 2010. Network <span class="ev e">Established</span>; the mental programme <span class="ev s">Supported</span></td></tr>
+    <tr><td>One step per cycle</td><td>The “human Turing machine”: computation is parallel within a step, while a slow serial system picks one rule at a time through competing accumulator neurons, the mechanism that also picks a movement. Cycle 1, subtract 5: 3<i>x</i> = 15. Cycle 2, divide by 3: <i>x</i> = 5.</td><td>Zylberberg 2011 <span class="ev s">Supported</span>, theoretical</td></tr>
+    <tr><td>Arithmetic</td><td>The triple-code model, which its authors call tentative: quantity on a mental number line in the horizontal intraparietal sulcus, whatever the notation; verbal facts such as 3 × 5 = 15 retrieved by the left angular gyrus like words; attention along the line in posterior superior parietal cortex. Practice turns computing into remembering: after training, multiplication shifted from the intraparietal sulcus to the angular gyrus.</td><td>Dehaene 2003; Delazer 2003 <span class="ev s">Supported</span></td></tr>
+    <tr><td>Respond</td><td>Motor regions write or say the answer. Across problem types only the compute and transform phases changed length.</td><td>Anderson 2014</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ans">
+  <p><b>Abstract reasoning is not language.</b> The grammar-like structure of algebra used parietal quantity regions rather than language areas (Monti, Parsons &amp; Osherson 2012), and in professional mathematicians statements in algebra, analysis, topology and geometry activated frontal, intraparietal and lower temporal regions while sparing the language areas (Amalric &amp; Dehaene 2016) <span class="ev s">Supported</span>. Holding two relations at once, as in Raven’s matrices, recruits rostrolateral prefrontal cortex (Christoff 2001), and meeting a new type of problem lengthens the late phases, with more activity there and in the angular gyrus: reflection (Anderson 2014). Against the ball-shaped rock, the contrast is plain: perception is parallel and automatic and done in half a second; analytical thinking is a slow serial chain, one rule at a time, with intermediate results held in mind, which is why it feels effortful.</p>
+</div>
+
+<!-- ============================================================ H10 -->
+<h2 id="h10"><span class="n">H10</span>Hebb in machines, and what the chat gives CHARITH</h2>
+<p class="lede">The last question, the chat’s notes for the digital baby gathered with this page’s proposals, and its side notes for DESCARTES.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 28</span><span class="st">“So what is the artificial learning paradigm that is closest to Hebbian learning? Answer in 4–5 lines.” <i>(Spelling lightly edited.)</i></span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <ol>
+    <li><b>The closest classic match is unsupervised associative learning.</b> Hopfield networks store memories with Hebb’s rule and recall a whole pattern from a fragment (Hopfield 1982); Oja’s rule, Hebb plus normalisation, learns principal components (Oja 1982); Kohonen maps add competition between units and grow topographic maps <span class="ev e">Established</span>.</li>
+    <li><b>The most brain-like are three-factor rules:</b> the weight changes with sending activity × receiving activity × a third signal, such as reward or novelty, that decides when to store (Frémaux &amp; Gerstner 2016).</li>
+    <li><b>Modern deep-learning relatives:</b> fast weights and linear attention write memories with a Hebbian-style outer-product update (Schlag 2021), and the update rule of modern Hopfield networks is the same as transformer attention (Ramsauer 2020).</li>
+    <li><b>Hebbian-style learning can do backpropagation’s job:</b> predictive-coding networks match backpropagation using only local Hebbian updates (Whittington &amp; Bogacz 2017) <span class="ev s">Supported</span> in models.</li>
+    <li><b>For CHARITH:</b> the Stage B rule stores a word–thing pair only when the thing dominates attention, the caregiver shares it, and the exchange is responsive. That is a three-factor Hebbian gate, so a Hopfield-style lexicon with that gate fits it naturally.</li>
+  </ol>
+</div>
+
+<h3 class="kh">From this chat to CHARITH (proposed on this page)</h3>
+<p>The chat’s three notes for CHARITH are marked as such; the other rows connect findings to the project’s stages and benchmarks and are proposals only.</p>
+<div class="tw"><table>
+  <thead><tr><th>Finding</th><th>Where it bears</th><th>What it suggests</th></tr></thead>
+  <tbody>
+    <tr><td>An association needs a shared neuron, usually in a hub (H1, H8)</td><td>Lexicon and core systems</td><td>A hub layer that both the lexicon and the core-system identities feed, with co-activity recruiting hub units. <i>The chat’s note.</i></td></tr>
+    <tr><td>Hebbian storage is gated by a third factor (H10)</td><td>Stage B, first words</td><td>The attention–shared-attention–responsiveness gate as a three-factor rule writing to a Hopfield-style lexicon. <i>The chat’s note.</i></td></tr>
+    <tr><td>Co-firing has no roles and no error signal (H8)</td><td>Stages C–E, grounding and grammar</td><td>Effect atoms such as COLOR(boat, red) carry the roles; a slow error-driven structure learner beside a fast Hebbian memory. <i>The chat’s note.</i></td></tr>
+    <tr><td>Genes build the rough layout, activity refines it (H3, H4)</td><td>Stage 0, the womb</td><td>A scaffold first and patterned self-generated input after it, which is what the skin-wave protomap did for the body map.</td></tr>
+    <tr><td>Understanding is activity; remembering is rewiring (H9)</td><td>Benchmarks</td><td>Test new combinations of known words separately from what survives offline replay (“sleep”), since one needs no storage and the other does.</td></tr>
+    <tr><td>Dark-reared cats keep converging neurons but never learn to integrate (H8)</td><td>The delayed-exposure ablation</td><td>A biological precedent for the benchmark that delayed exposure leaves weaker word meanings.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 class="pl">Side notes for DESCARTES</h3>
+<p>Throughout, the chat paused to say what a finding meant for DESCARTES, Charith’s project on whether a trained surrogate can stand in for a brain region. All of these were labelled <span class="ev p">Speculative</span>.</p>
+<div class="tw"><table>
+  <thead><tr><th>After</th><th>The note</th></tr></thead>
+  <tbody>
+    <tr><td class="nw">Question 2</td><td>LSTMs and the Hebbian Zombie Assay have no notion of where an input lands on a dendrite, so a surrogate can give the right outputs while being built quite differently inside.</td></tr>
+    <tr><td class="nw">Question 5</td><td>A surrogate placed into existing wiring inherits the wire’s label if it keeps the pattern, which supports replacement inside a living brain (Phase A) but not a stand-alone copy (Phase B).</td></tr>
+    <tr><td class="nw">Question 11</td><td>Critical periods limit the host brain’s ability to adapt, not the surrogate’s; in an adult the surrogate must match the existing code because downstream areas cannot relearn much. Topographic models with a wiring-cost constraint could make surrogates more brain-like inside, at the risk of finding maps that the constraint itself put there.</td></tr>
+    <tr><td class="nw">Question 12</td><td>Evaluate a surrogate as an adaptive participant in the network: swap it into the running C2 hippocampal simulation, and compare with replaying recorded activity.</td></tr>
+    <tr><td class="nw">Questions 16–18</td><td>Screen a region-replacement study for perceptual disorders, such as akinetopsia from a faulty motion-area surrogate; reproduce the code downstream areas read, not the map’s geometry; and remember that a behavioural test checks only accuracy that matters for action.</td></tr>
+    <tr><td class="nw">Question 20</td><td>If a surrogate transfers better between co-twins than between strangers, genes explain part of the personal signature; public twin data are fMRI only, so a proxy.</td></tr>
+    <tr><td class="nw">Questions 21–22</td><td>The window for capturing structure is hours, not seconds; running model and biology together is a Phase A probe, but a report catches output errors, not a hollow interior.</td></tr>
+    <tr><td class="nw">Questions 24–27</td><td>Test hub surrogates on unseen combinations; a frozen surrogate could understand a new combination but never remember one; compare time courses of internal states on ambiguous objects; and apply stage analysis to recorded neurons and surrogate states, with shuffled surrogate data as the null.</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============================================================ back matter -->
+<h2 id="reading"><span class="n">H11</span>Further reading</h2>
+<p class="lede">The books the chat drew on, all in Charith’s neuro folder, and the books it recommended that are not.</p>
+
+<h3 class="br">In the neuro folder, as cited</h3>
+<div class="reads">
+  <div class="rc bk"><span class="rk">Memory</span><span class="rt"><i>The Hippocampus Book</i> (2024)</span><span class="rd">Associative LTP, convergence, clustered plasticity, behavioural-timescale plasticity. pp. 38, 89, 132, 405, 418, 440–42, 832.</span></div>
+  <div class="rc bk"><span class="rk">Multisensory</span><span class="rt">Murray &amp; Wallace (eds) (2012)</span><span class="rd"><i>The Neural Bases of Multisensory Processes</i>. Convergence onto single neurons and how rearing shapes it. pp. 3, 10, 207, 290.</span></div>
+  <div class="rc bk"><span class="rk">Language</span><span class="rt">Pulvermüller &amp; Fadiga</span><span class="rd">Chapter 26 of <i>Neurobiology of Language</i>. No connections, no learning; convergence zones; symbolic theft. pp. 311, 313, 317.</span></div>
+  <div class="rc bk"><span class="rk">Theory</span><span class="rt">Koch &amp; Davis (eds) (1994)</span><span class="rd"><i>Large-Scale Neuronal Theories of the Brain</i>: Barlow p. 4, Damasio p. 71, Singer p. 205.</span></div>
+  <div class="rc bk"><span class="rk">Memory</span><span class="rt">Rudy (2014)</span><span class="rd"><i>The Neurobiology of Learning and Memory</i>, 2nd edition. Spine feelers; the hippocampal index. pp. 147–48, 309–10.</span></div>
+  <div class="rc bk"><span class="rk">Models</span><span class="rt">Dayan &amp; Abbott</span><span class="rd"><i>Theoretical Neuroscience</i>. Maps (ch. 2), plasticity and calibration (ch. 7), development of maps (ch. 8).</span></div>
+  <div class="rc bk"><span class="rk">Concepts</span><span class="rt">Rogers &amp; McClelland</span><span class="rd"><i>Semantic Cognition</i>. Keil’s raccoon; whether error-driven learning is required. pp. 40, 349.</span></div>
+  <div class="rc bk"><span class="rk">Anatomy</span><span class="rt">Braitenberg &amp; Schüz</span><span class="rd"><i>Cortex: Statistics and Geometry of Neuronal Connectivity</i>. Peters’ rule; two or three synapses apart. pp. 110, 199.</span></div>
+  <div class="rc bk"><span class="rk">Memory</span><span class="rt">Gallistel &amp; King (2009)</span><span class="rd"><i>Memory and the Computational Brain</i>. Labelled lines, and the case against synaptic memory. p. 74.</span></div>
+  <div class="rc bk"><span class="rk">Also cited</span><span class="rt">Further books in the folder</span><span class="rd"><i>Engrams</i> (pp. 242, 294); Rolls (2022); Kemmerer (2019, p. 237; 2026, pp. 87, 109); Herzog et al. (2026, pp. 189–90); Blackmore &amp; Troscianko (ch. 3, p. 310); Shepherd (p. 125); <i>Learning and Memory: A Comprehensive Reference</i> (ch. 1.11); Sossin et al. (eds) (2008, p. 13); Lau (2022, ch. 9).</span></div>
+</div>
+
+<h3 class="br">Recommended in the chat · not in the folder</h3>
+<div class="reads">
+  <div class="rc nx"><span class="rk">Self-organisation</span><span class="rt">Miikkulainen, Bednar, Choe &amp; Sirosh (2005)</span><span class="rd"><i>Computational Maps in the Visual Cortex</i>. The LISSOM model: orientation, ocular dominance, prenatal maps, faces.</span></div>
+  <div class="rc nx"><span class="rk">Plasticity</span><span class="rt">Cooper, Intrator, Blais &amp; Shouval (2004)</span><span class="rd"><i>Theory of Cortical Plasticity</i>. BCM theory, a Hebbian rule with a sliding threshold, with simulation code.</span></div>
+  <div class="rc nx"><span class="rk">Development</span><span class="rt">van Ooyen (ed.) (2003)</span><span class="rd"><i>Modeling Neural Development</i>. How activity refines connection patterns.</span></div>
+  <div class="rc nx"><span class="rk">Maps</span><span class="rt">Schmidt (2019)</span><span class="rd"><i>Self-Organizing Neural Maps</i>. The retinotectal map: molecular gradients, then activity.</span></div>
+  <div class="rc nx"><span class="rk">Maps</span><span class="rt">Kohonen (2001)</span><span class="rd"><i>Self-Organizing Maps</i>, 3rd edition.</span></div>
+  <div class="rc nx"><span class="rk">Regions</span><span class="rt">Johnson &amp; de Haan (2015)</span><span class="rd"><i>Developmental Cognitive Neuroscience</i>, 4th edition. Chapter 13, interactive specialisation.</span></div>
+  <div class="rc nx"><span class="rk">Regions</span><span class="rt">Dehaene (2009)</span><span class="rd"><i>Reading in the Brain</i>. A visual area becomes a word area once a person learns to read.</span></div>
+  <div class="rc nx"><span class="rk">Textbook</span><span class="rt">Purves et al. (2023)</span><span class="rd"><i>Neuroscience</i>, 7th edition. Chapters 22–24 on building and reshaping circuits.</span></div>
+  <div class="rc nx"><span class="rk">Textbook</span><span class="rt">Sanes, Reh, Harris &amp; Landgraf (2019)</span><span class="rd"><i>Development of the Nervous System</i>, 4th edition. Axon navigation and synaptic refinement.</span></div>
+  <div class="rc nx"><span class="rk">Textbook</span><span class="rt">Kandel et al. (2021); Luo (2020)</span><span class="rd"><i>Principles of Neural Science</i>, 6th edition, Part VII; <i>Principles of Neurobiology</i>, 2nd edition (3rd listed for 2027).</span></div>
+  <div class="rc nx"><span class="rk">Multisensory</span><span class="rt">Sathian &amp; Ramachandran (eds) (2019)</span><span class="rd"><i>Multisensory Perception</i>. Development of integration, blindness, deafness, synaesthesia.</span></div>
+</div>
+
+<h2 id="todo"><span class="n">H12</span>What remains to do</h2>
+<p class="lede">Decisions for Charith, and checks before anything here is built on.</p>
+
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Decide on a hub layer for CHARITH.</b><span>Whether the lexicon and the core systems should meet in a shared layer that co-activity recruits (H8), and whether Stage B’s gate should be written as a three-factor rule (H10).</span></div><div class="v mid">Charith’s call</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Finish the research report.</b><span>Make the ChatGPT report the main document and add what it missed: Li 2008, Zhang 2012, Hagihara 2015, Chapman &amp; Stryker 1993 and Bedny 2011 (H4).</span></div><div class="v mid">Charith’s call</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Check the book pages.</b><span>The page numbers and quotations were checked in the chat against text extracted from the PDFs, not re-checked here; the titles of the Kemmerer 2026 and Herzog et al. 2026 books should be added to the sources.</span></div><div class="v ok">To check</div></div>
+
+<div class="foot" id="sources">
+  <h4>Books in the neuro folder</h4>
+  <ul>
+    <li><i>The Hippocampus Book</i>, 2024 edition. pp. 38, 89, 132, 405, 418, 440–42, 832.</li>
+    <li>Murray, M. M. and Wallace, M. T. (eds) 2012. <i>The Neural Bases of Multisensory Processes</i>. pp. 3, 10, 207, 290.</li>
+    <li>Pulvermüller, F. and Fadiga, L. Chapter 26 in <i>Neurobiology of Language</i>. pp. 311, 313, 317.</li>
+    <li>Koch, C. and Davis, J. L. (eds) 1994. <i>Large-Scale Neuronal Theories of the Brain</i>. Barlow p. 4; Damasio p. 71; Singer p. 205.</li>
+    <li>Rudy, J. W. 2014. <i>The Neurobiology of Learning and Memory</i>, 2nd edition. pp. 147–48, 309–10.</li>
+    <li>Gallistel, C. R. and King, A. P. 2009. <i>Memory and the Computational Brain</i>. p. 74.</li>
+    <li>Rogers, T. T. and McClelland, J. L. 2004. <i>Semantic Cognition</i>. pp. 40, 349.</li>
+    <li>Braitenberg, V. and Schüz, A. <i>Cortex: Statistics and Geometry of Neuronal Connectivity</i>. pp. 110, 199.</li>
+    <li>Dayan, P. and Abbott, L. F. <i>Theoretical Neuroscience</i>. Chs 2, 7, 8.</li>
+    <li>Also cited: <i>Engrams</i> pp. 242, 294; Rolls 2022; Kemmerer 2019, <i>Concepts in the Brain</i>, p. 237, and Kemmerer 2026, pp. 87, 109; Herzog et al. 2026, pp. 189–90; Blackmore, S. and Troscianko, E. T., <i>Consciousness: An Introduction</i>, ch. 3 and p. 310; Shepherd p. 125; Byrne (ed.), <i>Learning and Memory: A Comprehensive Reference</i>, ch. 1.11, pp. 192–93; Sossin et al. (eds) 2008, <i>Essence of Memory</i>, p. 13; Lau, H. 2022, <i>In Consciousness We Trust</i>, ch. 9.</li>
+  </ul>
+  <h4 style="margin-top:22px">Papers, retrieved through PubMed in the chat and re-checked on PubMed on 29 November 2026</h4>
+  <ul class="doi">
+    <li>Ackman, Burbridge &amp; Crair 2012. <i>Nature</i>. <a href="https://doi.org/10.1038/nature11529">doi:10.1038/nature11529</a></li>
+    <li>Amalric &amp; Dehaene 2016. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1603205113">doi:10.1073/pnas.1603205113</a></li>
+    <li>Anderson, Lee &amp; Fincham 2014. <i>NeuroImage</i>. <a href="https://doi.org/10.1016/j.neuroimage.2014.04.031">doi:10.1016/j.neuroimage.2014.04.031</a></li>
+    <li>Arcaro et al. 2017. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/nn.4635">doi:10.1038/nn.4635</a></li>
+    <li>Ball et al. 2014. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1324118111">doi:10.1073/pnas.1324118111</a></li>
+    <li>Bar et al. 2006. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.0507062103">doi:10.1073/pnas.0507062103</a></li>
+    <li>Bemis &amp; Pylkkänen 2011. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.5003-10.2011">doi:10.1523/JNEUROSCI.5003-10.2011</a></li>
+    <li>Bittner et al. 2017. <i>Science</i>. <a href="https://doi.org/10.1126/science.aan3846">doi:10.1126/science.aan3846</a></li>
+    <li>Blakemore &amp; Cooper 1970. <i>Nature</i>. <a href="https://doi.org/10.1038/228477a0">doi:10.1038/228477a0</a></li>
+    <li>Blom 2016. <i>Neurology: Clinical Practice</i>. <a href="https://doi.org/10.1212/CPJ.0000000000000251">doi:10.1212/CPJ.0000000000000251</a></li>
+    <li>Brindley &amp; Lewin 1968. <i>Journal of Physiology</i>. <a href="https://doi.org/10.1113/jphysiol.1968.sp008519">doi:10.1113/jphysiol.1968.sp008519</a></li>
+    <li>Buckner &amp; Krienen 2013. <i>Trends in Cognitive Sciences</i>. <a href="https://doi.org/10.1016/j.tics.2013.09.017">doi:10.1016/j.tics.2013.09.017</a></li>
+    <li>Bussey, Saksida &amp; Murray 2002. <i>European Journal of Neuroscience</i>. <a href="https://doi.org/10.1046/j.0953-816x.2001.01851.x">doi:10.1046/j.0953-816x.2001.01851.x</a></li>
+    <li>Cadwell et al. 2019. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2019.07.009">doi:10.1016/j.neuron.2019.07.009</a></li>
+    <li>Cai et al. 2016. <i>Nature</i>. <a href="https://doi.org/10.1038/nature17955">doi:10.1038/nature17955</a></li>
+    <li>Cant &amp; Goodale 2007. <i>Cerebral Cortex</i>. <a href="https://doi.org/10.1093/cercor/bhk022">doi:10.1093/cercor/bhk022</a></li>
+    <li>Charest et al. 2014. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1402594111">doi:10.1073/pnas.1402594111</a></li>
+    <li>Chen et al. 2017. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/nn.4450">doi:10.1038/nn.4450</a></li>
+    <li>Christoff et al. 2001. <i>NeuroImage</i>. <a href="https://doi.org/10.1006/nimg.2001.0922">doi:10.1006/nimg.2001.0922</a></li>
+    <li>Cohen et al. 1997. <i>Nature</i>. <a href="https://doi.org/10.1038/38278">doi:10.1038/38278</a></li>
+    <li>Constantine-Paton &amp; Law 1978. <i>Science</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/309179/">PMID 309179</a></li>
+    <li>Constantinescu, O&#x27;Reilly &amp; Behrens 2016. <i>Science</i>. <a href="https://doi.org/10.1126/science.aaf0941">doi:10.1126/science.aaf0941</a></li>
+    <li>Crowley &amp; Katz 1999. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/16051">doi:10.1038/16051</a></li>
+    <li>De Paola et al. 2006. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2006.02.017">doi:10.1016/j.neuron.2006.02.017</a></li>
+    <li>Dehaene et al. 2003. <i>Cognitive Neuropsychology</i>. <a href="https://doi.org/10.1080/02643290244000239">doi:10.1080/02643290244000239</a></li>
+    <li>Dehaene-Lambertz, Monzalvo &amp; Dehaene 2018. <i>PLoS Biology</i>. <a href="https://doi.org/10.1371/journal.pbio.2004103">doi:10.1371/journal.pbio.2004103</a></li>
+    <li>Delazer et al. 2003. <i>Cognitive Brain Research</i>. <a href="https://doi.org/10.1016/j.cogbrainres.2003.09.005">doi:10.1016/j.cogbrainres.2003.09.005</a></li>
+    <li>Ding et al. 2025 (MICrONS). <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-025-08840-3">doi:10.1038/s41586-025-08840-3</a></li>
+    <li>Dominy &amp; Lucas 2001. <i>Nature</i>. <a href="https://doi.org/10.1038/35066567">doi:10.1038/35066567</a></li>
+    <li>Dreier et al. 2018. <i>Annals of Neurology</i>. <a href="https://doi.org/10.1002/ana.25147">doi:10.1002/ana.25147</a></li>
+    <li>Duncan 2010. <i>Trends in Cognitive Sciences</i>. <a href="https://doi.org/10.1016/j.tics.2010.01.004">doi:10.1016/j.tics.2010.01.004</a></li>
+    <li>Falchier et al. 2002. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.22-13-05749.2002">doi:10.1523/JNEUROSCI.22-13-05749.2002</a></li>
+    <li>Fedorenko, Duncan &amp; Kanwisher 2013. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1315235110">doi:10.1073/pnas.1315235110</a></li>
+    <li>Fernández et al. 2021. <i>Journal of Clinical Investigation</i>. <a href="https://doi.org/10.1172/JCI151331">doi:10.1172/JCI151331</a></li>
+    <li>Frangeul et al. 2016. <i>Nature</i>. <a href="https://doi.org/10.1038/nature19770">doi:10.1038/nature19770</a></li>
+    <li>Frémaux &amp; Gerstner 2016. <i>Frontiers in Neural Circuits</i>. <a href="https://doi.org/10.3389/fncir.2015.00085">doi:10.3389/fncir.2015.00085</a></li>
+    <li>Freund et al. 2013. <i>Science</i>. <a href="https://doi.org/10.1126/science.1235294">doi:10.1126/science.1235294</a></li>
+    <li>Friedman-Hill, Robertson &amp; Treisman 1995. <i>Science</i>. <a href="https://doi.org/10.1126/science.7638604">doi:10.1126/science.7638604</a></li>
+    <li>Fu et al. 2012. <i>Nature</i>. <a href="https://doi.org/10.1038/nature10844">doi:10.1038/nature10844</a></li>
+    <li>Fuster, Bodner &amp; Kroger 2000. <i>Nature</i>. <a href="https://doi.org/10.1038/35012613">doi:10.1038/35012613</a></li>
+    <li>Golding, Staff &amp; Spruston 2002. <i>Nature</i>. <a href="https://doi.org/10.1038/nature00854">doi:10.1038/nature00854</a></li>
+    <li>Goodale et al. 1991. <i>Nature</i>. <a href="https://doi.org/10.1038/349154a0">doi:10.1038/349154a0</a></li>
+    <li>Hagihara et al. 2015. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/nn.4155">doi:10.1038/nn.4155</a></li>
+    <li>Han et al. 2007. <i>Science</i>. <a href="https://doi.org/10.1126/science.1139438">doi:10.1126/science.1139438</a></li>
+    <li>Harvey &amp; Svoboda 2007. <i>Nature</i>. <a href="https://doi.org/10.1038/nature06416">doi:10.1038/nature06416</a></li>
+    <li>Hedrick et al. 2022. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/s41593-022-01086-6">doi:10.1038/s41593-022-01086-6</a></li>
+    <li>Hill &amp; Zito 2013. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.1404-12.2013">doi:10.1523/JNEUROSCI.1404-12.2013</a></li>
+    <li>Hoffman, Singh &amp; Prakash 2015. <i>Psychonomic Bulletin &amp; Review</i>. <a href="https://doi.org/10.3758/s13423-015-0890-8">doi:10.3758/s13423-015-0890-8</a></li>
+    <li>Holtmaat et al. 2005. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2005.01.003">doi:10.1016/j.neuron.2005.01.003</a></li>
+    <li>Hopfield 1982. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.79.8.2554">doi:10.1073/pnas.79.8.2554</a></li>
+    <li>Ison, Quian Quiroga &amp; Fried 2015. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2015.06.016">doi:10.1016/j.neuron.2015.06.016</a></li>
+    <li>Jia et al. 2010. <i>Nature</i>. <a href="https://doi.org/10.1038/nature08947">doi:10.1038/nature08947</a></li>
+    <li>Jordan et al. 2010. <i>Journal of Vision</i>. <a href="https://doi.org/10.1167/10.8.12">doi:10.1167/10.8.12</a></li>
+    <li>Kaschube et al. 2010. <i>Science</i>. <a href="https://doi.org/10.1126/science.1194869">doi:10.1126/science.1194869</a></li>
+    <li>Kasthuri et al. 2015. <i>Cell</i>. <a href="https://doi.org/10.1016/j.cell.2015.06.054">doi:10.1016/j.cell.2015.06.054</a></li>
+    <li>Kirino 1982. <i>Brain Research</i>. <a href="https://doi.org/10.1016/0006-8993(82)90833-2">doi:10.1016/0006-8993(82)90833-2</a></li>
+    <li>Knott et al. 2006. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/nn1747">doi:10.1038/nn1747</a></li>
+    <li>Komatsu 2006. <i>Nature Reviews Neuroscience</i>. <a href="https://doi.org/10.1038/nrn1869">doi:10.1038/nrn1869</a></li>
+    <li>Krassner et al. 2023. <i>Free Neuropathology</i>. <a href="https://doi.org/10.17879/freeneuropathology-2023-4790">doi:10.17879/freeneuropathology-2023-4790</a></li>
+    <li>Kwon &amp; Sabatini 2011. <i>Nature</i>. <a href="https://doi.org/10.1038/nature09986">doi:10.1038/nature09986</a></li>
+    <li>Li et al. 2008. <i>Nature</i>. <a href="https://doi.org/10.1038/nature07417">doi:10.1038/nature07417</a></li>
+    <li>Linden et al. 1999. <i>Perception</i>. <a href="https://doi.org/10.1068/p2820">doi:10.1068/p2820</a></li>
+    <li>Linneweber et al. 2020. <i>Science</i>. <a href="https://doi.org/10.1126/science.aaw7182">doi:10.1126/science.aaw7182</a></li>
+    <li>Magee 2026. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/s41593-026-02214-2">doi:10.1038/s41593-026-02214-2</a></li>
+    <li>Mahon et al. 2009. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2009.07.012">doi:10.1016/j.neuron.2009.07.012</a></li>
+    <li>Maletic-Savatic, Malinow &amp; Svoboda 1999. <i>Science</i>. <a href="https://doi.org/10.1126/science.283.5409.1923">doi:10.1126/science.283.5409.1923</a></li>
+    <li>von der Malsburg 1973. <i>Kybernetik</i>. <a href="https://doi.org/10.1007/BF00288907">doi:10.1007/BF00288907</a></li>
+    <li>Mancuso et al. 2009. <i>Nature</i>. <a href="https://doi.org/10.1038/nature08401">doi:10.1038/nature08401</a></li>
+    <li>Margalit et al. 2024. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2024.04.018">doi:10.1016/j.neuron.2024.04.018</a></li>
+    <li>Matsumoto et al. 2024. <i>Science</i>. <a href="https://doi.org/10.1126/science.adh7814">doi:10.1126/science.adh7814</a></li>
+    <li>Meister et al. 1991. <i>Science</i>. <a href="https://doi.org/10.1126/science.2035024">doi:10.1126/science.2035024</a></li>
+    <li>von Melchner, Pallas &amp; Sur 2000. <i>Nature</i>. <a href="https://doi.org/10.1038/35009102">doi:10.1038/35009102</a></li>
+    <li>Mello et al. 2024. <i>Lancet</i>. <a href="https://doi.org/10.1016/S0140-6736(24)00136-3">doi:10.1016/S0140-6736(24)00136-3</a></li>
+    <li>Midena &amp; Vujosevic 2015. <i>Ophthalmologica</i>. <a href="https://doi.org/10.1159/000441033">doi:10.1159/000441033</a></li>
+    <li>Miller, Keller &amp; Stryker 1989. <i>Science</i>. <a href="https://doi.org/10.1126/science.2762813">doi:10.1126/science.2762813</a></li>
+    <li>Monti, Parsons &amp; Osherson 2012. <i>Psychological Science</i>. <a href="https://doi.org/10.1177/0956797612437427">doi:10.1177/0956797612437427</a></li>
+    <li>Mueller et al. 2005. <i>Nature</i>. <a href="https://doi.org/10.1038/nature03352">doi:10.1038/nature03352</a></li>
+    <li>Murphy et al. 2008. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.5128-07.2008">doi:10.1523/JNEUROSCI.5128-07.2008</a></li>
+    <li>Neuhoff 1998. <i>Nature</i>. <a href="https://doi.org/10.1038/25862">doi:10.1038/25862</a></li>
+    <li>Nieder &amp; Miller 2004. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.0402239101">doi:10.1073/pnas.0402239101</a></li>
+    <li>Nijhawan 1994. <i>Nature</i>. <a href="https://doi.org/10.1038/370256b0">doi:10.1038/370256b0</a></li>
+    <li>Oja 1982. <i>Journal of Mathematical Biology</i>. <a href="https://doi.org/10.1007/BF00275687">doi:10.1007/BF00275687</a></li>
+    <li>Olshausen &amp; Field 1996. <i>Nature</i>. <a href="https://doi.org/10.1038/381607a0">doi:10.1038/381607a0</a></li>
+    <li>Papadimitriou et al. 2020. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.2001893117">doi:10.1073/pnas.2001893117</a></li>
+    <li>Pouchelon et al. 2014. <i>Nature</i>. <a href="https://doi.org/10.1038/nature13390">doi:10.1038/nature13390</a></li>
+    <li>Ptito et al. 2008. <i>Experimental Brain Research</i>. <a href="https://doi.org/10.1007/s00221-007-1091-0">doi:10.1007/s00221-007-1091-0</a></li>
+    <li>Quian Quiroga et al. 2009. <i>Current Biology</i>. <a href="https://doi.org/10.1016/j.cub.2009.06.060">doi:10.1016/j.cub.2009.06.060</a></li>
+    <li>Rakic 1988. <i>Science</i>. <a href="https://doi.org/10.1126/science.3291116">doi:10.1126/science.3291116</a></li>
+    <li>Ramachandran &amp; Hubbard 2001. <i>Proceedings of the Royal Society B</i>. <a href="https://doi.org/10.1098/rspb.2000.1576">doi:10.1098/rspb.2000.1576</a></li>
+    <li>Ratan Murty et al. 2020. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.2004607117">doi:10.1073/pnas.2004607117</a></li>
+    <li>Richards et al. 2005. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.0501881102">doi:10.1073/pnas.0501881102</a></li>
+    <li>Riddoch &amp; Humphreys 1987. <i>Brain</i>. <a href="https://doi.org/10.1093/brain/110.6.1431">doi:10.1093/brain/110.6.1431</a></li>
+    <li>Rigotti et al. 2013. <i>Nature</i>. <a href="https://doi.org/10.1038/nature12160">doi:10.1038/nature12160</a></li>
+    <li>Rilling et al. 2008. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/nn2072">doi:10.1038/nn2072</a></li>
+    <li>Roe et al. 1990. <i>Science</i>. <a href="https://doi.org/10.1126/science.2237432">doi:10.1126/science.2237432</a></li>
+    <li>Roelfsema 2023. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2023.03.016">doi:10.1016/j.neuron.2023.03.016</a></li>
+    <li>Schankin et al. 2014. <i>Brain</i>. <a href="https://doi.org/10.1093/brain/awu050">doi:10.1093/brain/awu050</a></li>
+    <li>Sekiyama et al. 2000. <i>Nature</i>. <a href="https://doi.org/10.1038/35030096">doi:10.1038/35030096</a></li>
+    <li>Sharma, Angelucci &amp; Sur 2000. <i>Nature</i>. <a href="https://doi.org/10.1038/35009043">doi:10.1038/35009043</a></li>
+    <li>Smith &amp; Lewicki 2006. <i>Nature</i>. <a href="https://doi.org/10.1038/nature04485">doi:10.1038/nature04485</a></li>
+    <li>Srihasam et al. 2014. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/nn.3855">doi:10.1038/nn.3855</a></li>
+    <li>Stepanyants, Hof &amp; Chklovskii 2002. <i>Neuron</i>. <a href="https://doi.org/10.1016/s0896-6273(02)00652-9">doi:10.1016/s0896-6273(02)00652-9</a></li>
+    <li>Swindale 1996. <i>Network</i>. <a href="https://doi.org/10.1088/0954-898X/7/2/002">doi:10.1088/0954-898X/7/2/002</a></li>
+    <li>Thorpe, Fize &amp; Marlot 1996. <i>Nature</i>. <a href="https://doi.org/10.1038/381520a0">doi:10.1038/381520a0</a></li>
+    <li>Toni et al. 1999. <i>Nature</i>. <a href="https://doi.org/10.1038/46574">doi:10.1038/46574</a></li>
+    <li>Tootell et al. 1982. <i>Science</i>. <a href="https://doi.org/10.1126/science.7134981">doi:10.1126/science.7134981</a></li>
+    <li>Treisman &amp; Schmidt 1982. <i>Cognitive Psychology</i>. <a href="https://doi.org/10.1016/0010-0285(82)90006-8">doi:10.1016/0010-0285(82)90006-8</a></li>
+    <li>Tritsch et al. 2007. <i>Nature</i>. <a href="https://doi.org/10.1038/nature06233">doi:10.1038/nature06233</a></li>
+    <li>Võ &amp; Wolfe 2013. <i>Psychological Science</i>. <a href="https://doi.org/10.1177/0956797613476955">doi:10.1177/0956797613476955</a></li>
+    <li>Vrselja et al. 2019. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-019-1099-1">doi:10.1038/s41586-019-1099-1</a></li>
+    <li>Wallace et al. 2004. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.2535-04.2004">doi:10.1523/JNEUROSCI.2535-04.2004</a></li>
+    <li>Wardle et al. 2020. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-020-18325-8">doi:10.1038/s41467-020-18325-8</a></li>
+    <li>Whittington &amp; Bogacz 2017. <i>Neural Computation</i>. <a href="https://doi.org/10.1162/NECO_a_00949">doi:10.1162/NECO_a_00949</a></li>
+    <li>Whittington et al. 2020. <i>Cell</i>. <a href="https://doi.org/10.1016/j.cell.2020.10.024">doi:10.1016/j.cell.2020.10.024</a></li>
+    <li>Williams 1985. <i>Vision Research</i>. <a href="https://doi.org/10.1016/0042-6989(85)90113-0">doi:10.1016/0042-6989(85)90113-0</a></li>
+    <li>Woolgar et al. 2010. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1007928107">doi:10.1073/pnas.1007928107</a></li>
+    <li>Xu et al. 2011. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2011.04.028">doi:10.1016/j.neuron.2011.04.028</a></li>
+    <li>Xu et al. 2015. <i>Developmental Neurobiology</i>. <a href="https://doi.org/10.1002/dneu.22288">doi:10.1002/dneu.22288</a></li>
+    <li>Yilmaz &amp; Meister 2013. <i>Current Biology</i>. <a href="https://doi.org/10.1016/j.cub.2013.08.015">doi:10.1016/j.cub.2013.08.015</a></li>
+    <li>Zeki &amp; ffytche 1998. <i>Brain</i>. <a href="https://doi.org/10.1093/brain/121.1.25">doi:10.1093/brain/121.1.25</a></li>
+    <li>Zeki 1990. <i>Brain</i>. <a href="https://doi.org/10.1093/brain/113.6.1721">doi:10.1093/brain/113.6.1721</a></li>
+    <li>Zhang et al. 2012. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/nn.3007">doi:10.1038/nn.3007</a></li>
+    <li>Zihl, von Cramon &amp; Mai 1983. <i>Brain</i>. <a href="https://doi.org/10.1093/brain/106.2.313">doi:10.1093/brain/106.2.313</a></li>
+    <li>Ziv et al. 2013. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/nn.3329">doi:10.1038/nn.3329</a></li>
+    <li>Zola-Morgan, Squire &amp; Amaral 1986. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.06-10-02950.1986">doi:10.1523/JNEUROSCI.06-10-02950.1986</a></li>
+    <li>Zylberberg et al. 2011. <i>Trends in Cognitive Sciences</i>. <a href="https://doi.org/10.1016/j.tics.2011.05.007">doi:10.1016/j.tics.2011.05.007</a></li>
+  </ul>
+  <h4 style="margin-top:22px">Checked online in the chat</h4>
+  <ul>
+    <li>Medan, V. et al. 2018, on modality-specific processing in Mauthner-cell dendrites (<a href="https://researchportal.tuni.fi/en/publications/differential-processing-in-modality-specific-mauthner-cell-dendri/">researchportal.tuni.fi</a>).</li>
+    <li>Magee, J. 2026, and the debate on behavioural-timescale plasticity, as reported in <i>Quanta Magazine</i>, April 2026 (<a href="https://quantamagazine.org/a-new-type-of-neuroplasticity-rewires-the-brain-after-a-single-experience-20260424">quantamagazine.org</a>).</li>
+    <li>Schlag, I. et al. 2021, “Linear Transformers Are Secretly Fast Weight Programmers” (<a href="https://arxiv.org/abs/2102.11174">arXiv:2102.11174</a>); Ramsauer, H. et al. 2020, “Hopfield Networks is All You Need” (<a href="https://arxiv.org/abs/2008.02217">arXiv:2008.02217</a>).</li>
+    <li>Chalmers, D. J. 1995, “Absent Qualia, Fading Qualia, Dancing Qualia” (<a href="https://consc.net/papers/qualia.html">consc.net</a>); Clark, A. and Chalmers, D. J. 1998, “The Extended Mind”, <i>Analysis</i> 58 (<a href="https://doi.org/10.1093/analys/58.1.7">doi:10.1093/analys/58.1.7</a>).</li>
+    <li>The textbooks in H11, from their publishers’ pages.</li>
+  </ul>
+  <h4 style="margin-top:22px">Reported, not checked</h4>
+  <ul>
+    <li><span class="rep">reported</span> From the conversation or general knowledge: Hebb 1949, <i>The Organization of Behavior</i>; Garcia and Koelling’s taste-aversion study, as described in the reference work; Fodor &amp; Pylyshyn 1988, <i>Cognition</i> 28; Parfit 1984, <i>Reasons and Persons</i>; De Falco 2016, as cited in <i>Engrams</i>; Govindarajan, Kelleher &amp; Tonegawa 2006; Kleindienst 2011; Chapman &amp; Stryker 1993; Bedny 2011; Bishop 2000; Fukuchi-Shimogori 2001; Charith’s manuscript <i>From Clones to Quanta</i>; and the citation counts the chat took from OpenAlex.</li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>Charith’s 28 questions are his, including the red-rose argument that association needs convergence on a shared membrane (H1), the near-miss categories (H2), the problem of the unlabelled spike (H3), the finite retina (H5) and the hippocampus run in a model and a brain at once (H7). The answers were worked out with Claude in November 2026, from the books in the neuro folder and papers retrieved through PubMed. Two research reports, one written from the chat’s prompt and one by ChatGPT, were reviewed in the chat and are summarised here, not reproduced. This page condenses the conversation; its organisation and the proposals marked as such are Claude’s, from 29 November 2026.</p>
+</div>
+
+</div>
+</body>
+</html>

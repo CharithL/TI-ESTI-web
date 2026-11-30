@@ -39,7 +39,7 @@ a:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
 .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;
 min-height:clamp(560px,86vh,800px);background:var(--umber);color:#f7ecda}
 .hero-bg{position:absolute;inset:-24px;z-index:-3;background:#2a1c10 url("assets/hero-bg.jpg") 50% 50%/cover no-repeat;
-filter:blur(4px) saturate(.75) brightness(.4)}
+filter:blur(5px) saturate(1.15) brightness(.5)}
 .hero-fig{position:absolute;z-index:-2;top:50%;right:clamp(18px,8vw,150px);transform:translateY(-50%);
 height:min(84%,660px);width:auto;max-width:46%;object-fit:contain;box-shadow:0 0 70px rgba(0,0,0,.6)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
@@ -86,7 +86,7 @@ transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color 
 .card::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule-2);pointer-events:none;transition:border-color .25s;z-index:1}
 .art{margin:-17px -17px 15px;overflow:hidden;border-bottom:1px solid var(--rule);background:#2a1c10}
 .art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
-filter:saturate(.94) contrast(1.02);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+filter:saturate(1.04) contrast(1.02);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art img{transform:scale(1.035)}
 .card:hover{transform:translateY(-3px);border-color:var(--cu);box-shadow:0 22px 36px -24px rgba(70,35,10,.6)}
 .tag{display:flex;align-items:center;gap:8px;margin:0 0 11px;
@@ -133,12 +133,12 @@ transition:background-color .2s,color .2s}
 
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <img class="hero-fig" src="assets/hero-fig.jpg" alt="Santiago Ramón y Cajal, a plate from Beitrag zum Studium der Medulla Oblongata, 1896" width="960" height="1348">
+  <img class="hero-fig" src="assets/hero-fig.jpg" alt="Mary Cassatt, The Child’s Bath, 1893" width="917" height="1400">
   <div class="hero-in">
     <h1>Digital <span>Baby</span></h1>
     <p class="gloss">Infans <i>not yet speaking</i></p>
   </div>
-  <p class="credit">Santiago Ramón y Cajal, a plate from Beitrag zum Studium der Medulla Oblongata, 1896</p>
+  <p class="credit">Mary Cassatt, The Child’s Bath, 1893</p>
 </header>
 <div class="meander" aria-hidden="true"></div>
 
@@ -160,7 +160,7 @@ transition:background-color .2s,color .2s}
 <p class="gblurb">Each page records one conversation in full: the questions, the answers, and where the evidence stands.</p>
 <div class="grid">
       <article class="card">
-        <div class="art"><img src="assets/art/01-the-red-rose-and-the-shared-membrane.jpg" alt="Santiago Ramón y Cajal, the vestibular nerve’s contacts on the giant cells of the tangential nucleus in birds, fig. 135" loading="lazy" decoding="async" width="720" height="480"></div>
+        <div class="art"><img src="assets/art/01-the-red-rose-and-the-shared-membrane.jpg" alt="John William Waterhouse, The Soul of the Rose, 1908" loading="lazy" decoding="async" width="720" height="480"></div>
         <div class="tag">Research chat · 1</div>
         <h4><a href="01-the-red-rose-and-the-shared-membrane.html">The Red Rose and the Shared Membrane</a></h4>
         <p class="d">Charith’s questions on Hebbian learning: why “red” and “rose” can only be linked where their signals meet on one neuron, how the brain builds its sensory maps, and what that means for a digital baby learning its first words.</p>
@@ -170,7 +170,7 @@ transition:background-color .2s,color .2s}
         </div>
       </article>
       <article class="card">
-        <div class="art"><img src="assets/art/02-from-game-agent-to-digital-baby.jpg" alt="Robert Fludd, the threefold vision of the soul, from Utriusque cosmi historia, 1619" loading="lazy" decoding="async" width="720" height="480"></div>
+        <div class="art"><img src="assets/art/02-from-game-agent-to-digital-baby.jpg" alt="Pieter Bruegel the Elder, Children’s Games, 1560" loading="lazy" decoding="async" width="720" height="480"></div>
         <div class="tag">Research chat · 2</div>
         <h4><a href="02-from-game-agent-to-digital-baby.html">From Game Agent to Digital Baby</a></h4>
         <p class="d">The conversation that turned CHARITH from an ARC game agent into a digital baby: what it shares with AlphaZero, how people learn concepts, what babies know before language, and how a simulated womb was designed, built and tested.</p>
@@ -187,12 +187,12 @@ transition:background-color .2s,color .2s}
 <footer class="site-foot"><div class="in">
   <p><b>Digital Baby</b> &middot; research chats from the CHARITH project. Generated 2026-11-30 &middot; 2 pages. Quotations from the literature are made for scholarly comment and criticism, and each is attributed with its page.</p>
   <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a>, <a href="../descartes/">Cogito?</a>, <a href="../anatomy/">Anatomy</a>, <a href="../la-masson-2002/">La Masson 2002</a>, <a href="../active-inference/">Active Inference</a>, and <a href="../">the Lyceum</a>.</p>
-  <p>Banner: Santiago Ramón y Cajal, a plate from Beitrag zum Studium der Medulla Oblongata, 1896 &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Beitrag_zum_Studium_der_Medulla_Oblongata,_des_Kleinhirns_und_des_Ursprungs_der_Gehirnnerven_(1896)_(14578804988).jpg">Wikimedia Commons</a>. Behind the banner on every page: the same plate, darkened and blurred.</p>
+  <p>Banner: Mary Cassatt, The Child’s Bath, 1893, Art Institute of Chicago &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg">Wikimedia Commons</a>. Behind the banner on every page: a band of the same painting, darkened and blurred.</p>
   <details>
     <summary>Card artwork &mdash; 2 public-domain works</summary>
     <ul>
-      <li>Santiago Ramón y Cajal, the vestibular nerve’s contacts on the giant cells of the tangential nucleus in birds, fig. 135 &mdash; <a href="https://commons.wikimedia.org/wiki/File:Vestibular_neural_connections.jpg">Commons</a></li>
-      <li>Robert Fludd, the threefold vision of the soul, from Utriusque cosmi historia, 1619 &mdash; <a href="https://commons.wikimedia.org/wiki/File:RobertFuddBewusstsein17Jh-hc.png">Commons</a></li>
+      <li>John William Waterhouse, The Soul of the Rose, 1908 &mdash; <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Soul_of_the_Rose,_1903.jpg">Commons</a></li>
+      <li>Pieter Bruegel the Elder, Children’s Games, 1560 &mdash; <a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg">Commons</a></li>
     </ul>
   </details>
 </div></footer>

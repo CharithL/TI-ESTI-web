@@ -75,7 +75,7 @@ const SITES = [
     line: 'A mind grown, not trained',
     blurb: 'CHARITH, an agent meant to learn language as an infant does, with a language model as its parent rather than its brain: why an association needs a shared neuron, what babies know before words, and a simulated womb in which it first learns its own body.',
     img: 'card-digital-baby.jpg',
-    credit: 'Robert Fludd, the threefold vision of the soul, 1619',
+    credit: 'Mary Cassatt, The Child’s Bath, 1893',
   },
 ];
 
@@ -209,7 +209,7 @@ function render() {
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
   <p><b lang="grc">ΛΥΚΕΙΟΝ</b> &middot; The Lyceum. Generated ${new Date().toISOString().slice(0, 10)}. Quotations throughout are made for scholarly comment and criticism, and each is attributed with its page.</p>
-  <p>Card images: Raphael, <i>The School of Athens</i> (1509&ndash;1511); Frans Hals, <i>Portrait of Ren&eacute; Descartes</i>; Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766); Antonio Muzzi, <i>Galvani&rsquo;s experiments with the electrostatic machine</i> (1862), detail; Michelangelo, <i>The Creation of Adam</i> (about 1512), detail; and Robert Fludd, the threefold vision of the soul, from <i>Utriusque cosmi historia</i> (1619), detail &mdash; all public domain, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.</p>
+  <p>Card images: Raphael, <i>The School of Athens</i> (1509&ndash;1511); Frans Hals, <i>Portrait of Ren&eacute; Descartes</i>; Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766); Antonio Muzzi, <i>Galvani&rsquo;s experiments with the electrostatic machine</i> (1862), detail; Michelangelo, <i>The Creation of Adam</i> (about 1512), detail; and Mary Cassatt, <i>The Child&rsquo;s Bath</i> (1893), detail &mdash; all public domain, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.</p>
 </div></footer>
 
 </body>

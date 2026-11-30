@@ -61,14 +61,14 @@ const ART = existsSync(ART_FILE) ? JSON.parse(readFileSync(ART_FILE, 'utf8')) : 
 const artFor = slug => (ART[slug] && existsSync(join(ASSETS, 'art', slug + '.jpg')) ? ART[slug] : null);
 
 /* The banner added to the top of each published document: the document's own
- * artwork shown whole, over Cajal's plate of the medulla, darkened and blurred,
+ * artwork shown whole, over a band of Cassatt's The Child's Bath, darkened and blurred,
  * the same backdrop on every page. The library copies are never touched. */
 const BANNER_CSS = `<style>
 .baby-banner{position:relative;display:block;width:100%;height:clamp(190px,27vw,320px);
 margin:0 0 28px;overflow:hidden;background:#1f130a;isolation:isolate}
 .baby-banner img{border:0;max-width:none}
 .baby-banner .baby-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
-filter:blur(1.5px) saturate(.8) brightness(.42)}
+filter:blur(2px) saturate(1.1) brightness(.5)}
 .baby-banner .baby-fg{position:absolute;top:0;bottom:0;right:clamp(14px,7vw,110px);height:100%;width:auto;
 max-width:52%;object-fit:contain;box-shadow:0 0 48px rgba(0,0,0,.55)}
 .baby-banner .baby-shade{position:absolute;inset:0;
@@ -194,7 +194,7 @@ function collect() {
 }
 
 /* The index, in the catalogue style of the other corpora: parchment, copper
- * serif heads and bookplate cards. The hero shows Cajal's plate whole, over a
+ * serif heads and bookplate cards. The hero shows Cassatt's painting whole, over a
  * darkened copy of itself, because the drawing is taller than any hero is wide. */
 const CSS = `
 :root{
@@ -228,7 +228,7 @@ a:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
 .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;
 min-height:clamp(560px,86vh,800px);background:var(--umber);color:#f7ecda}
 .hero-bg{position:absolute;inset:-24px;z-index:-3;background:#2a1c10 url("assets/hero-bg.jpg") 50% 50%/cover no-repeat;
-filter:blur(4px) saturate(.75) brightness(.4)}
+filter:blur(5px) saturate(1.15) brightness(.5)}
 .hero-fig{position:absolute;z-index:-2;top:50%;right:clamp(18px,8vw,150px);transform:translateY(-50%);
 height:min(84%,660px);width:auto;max-width:46%;object-fit:contain;box-shadow:0 0 70px rgba(0,0,0,.6)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
@@ -275,7 +275,7 @@ transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color 
 .card::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule-2);pointer-events:none;transition:border-color .25s;z-index:1}
 .art{margin:-17px -17px 15px;overflow:hidden;border-bottom:1px solid var(--rule);background:#2a1c10}
 .art img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;
-filter:saturate(.94) contrast(1.02);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+filter:saturate(1.04) contrast(1.02);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art img{transform:scale(1.035)}
 .card:hover{transform:translateY(-3px);border-color:var(--cu);box-shadow:0 22px 36px -24px rgba(70,35,10,.6)}
 .tag{display:flex;align-items:center;gap:8px;margin:0 0 11px;
@@ -326,7 +326,7 @@ function render(items) {
   const live = groups.filter(g => g.items.length);
   const total = items.length;
   const credits = items.map(it => artFor(it.slug)).filter(Boolean);
-  const HERO = 'Santiago Ramón y Cajal, a plate from Beitrag zum Studium der Medulla Oblongata, 1896';
+  const HERO = 'Mary Cassatt, The Child’s Bath, 1893';
 
   const card = it => `
       <article class="card">
@@ -360,7 +360,7 @@ function render(items) {
 
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <img class="hero-fig" src="assets/hero-fig.jpg" alt="${esc(HERO)}" width="960" height="1348">
+  <img class="hero-fig" src="assets/hero-fig.jpg" alt="${esc(HERO)}" width="917" height="1400">
   <div class="hero-in">
     <h1>Digital <span>Baby</span></h1>
     <p class="gloss">Infans <i>not yet speaking</i></p>
@@ -391,7 +391,7 @@ ${live.map(groupHtml).join('\n\n')}
 <footer class="site-foot"><div class="in">
   <p><b>Digital Baby</b> &middot; research chats from the CHARITH project. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} page${total === 1 ? '' : 's'}. Quotations from the literature are made for scholarly comment and criticism, and each is attributed with its page.</p>
   <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a>, <a href="../descartes/">Cogito?</a>, <a href="../anatomy/">Anatomy</a>, <a href="../la-masson-2002/">La Masson 2002</a>, <a href="../active-inference/">Active Inference</a>, and <a href="../">the Lyceum</a>.</p>
-  <p>Banner: ${esc(HERO)} &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Beitrag_zum_Studium_der_Medulla_Oblongata,_des_Kleinhirns_und_des_Ursprungs_der_Gehirnnerven_(1896)_(14578804988).jpg">Wikimedia Commons</a>. Behind the banner on every page: the same plate, darkened and blurred.</p>
+  <p>Banner: ${esc(HERO)}, Art Institute of Chicago &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg">Wikimedia Commons</a>. Behind the banner on every page: a band of the same painting, darkened and blurred.</p>
   ${credits.length ? `<details>
     <summary>Card artwork &mdash; ${credits.length} public-domain work${credits.length === 1 ? '' : 's'}</summary>
     <ul>${credits.map(c => `

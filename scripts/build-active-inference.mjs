@@ -17,6 +17,7 @@
 import { readdirSync, statSync, mkdirSync, copyFileSync, cpSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join, basename, extname, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripEditNotes } from './strip-edit-notes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -783,7 +784,7 @@ ${sceneHtml}
 
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
-  <p><b>Active Inference</b> &middot; Karl Friston&rsquo;s framework for COGITO. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} page${total === 1 ? '' : 's'}. Questions are the author&rsquo;s, corrected for grammar and spelling only; answers are reproduced as given.</p>
+  <p><b>Active Inference</b> &middot; Karl Friston&rsquo;s framework for COGITO. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} page${total === 1 ? '' : 's'}. Questions are the author&rsquo;s; answers are reproduced as given.</p>
   <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a> &mdash; Plato and the Socratic Question, <a href="../descartes/"><b>Cogito?</b></a> &mdash; Descartes, <a href="../anatomy/"><b>Anatomy</b></a> &mdash; of an abstract theory, <a href="../la-masson-2002/"><b>La Masson 2002</b></a> &mdash; hybrid thalamic circuits, and <a href="../">the Lyceum</a>.</p>
   <p>Banner: Michelangelo, <i>The Creation of Adam</i> (about 1512, Sistine Chapel ceiling) &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Michelangelo_-_Creation_of_Adam_(cropped).jpg">Wikimedia Commons</a>.</p>
   <p>Behind the banner on every page: the same fresco, in a wider photograph &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:%27Adam%27s_Creation_Sistine_Chapel_ceiling%27_by_Michelangelo_JBU33cut.jpg">Wikimedia Commons</a>.</p>
@@ -833,7 +834,8 @@ if (!DRY) {
       else console.warn(`     ! ${it.out}: no <body> or </style> to anchor a banner — published without one`);
     }
 
-    html = addNotes(html ?? readFileSync(it.src, 'utf8'));
+    html = stripEditNotes(html ?? readFileSync(it.src, 'utf8'));   // no spelling or grammar edit notes on the site (the author's request)
+    html = addNotes(html);
     if (html !== null) writeFileSync(dest, html, 'utf8');
     else copyFileSync(it.src, dest);                 // verbatim
     if (it.pdf) copyFileSync(it.pdf, join(OUT, it.slug + '.pdf'));

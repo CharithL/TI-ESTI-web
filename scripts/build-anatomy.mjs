@@ -16,6 +16,7 @@
 import { readdirSync, statSync, mkdirSync, copyFileSync, cpSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join, basename, extname, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripEditNotes } from './strip-edit-notes.mjs';
 import { inflateRawSync } from 'node:zlib';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -751,7 +752,7 @@ ${sceneHtml}
 
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
-  <p><b>Anatomy</b> &middot; of an abstract theory. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} pages. Questions are the author&rsquo;s, corrected for grammar and spelling only; answers are reproduced as given.</p>
+  <p><b>Anatomy</b> &middot; of an abstract theory. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} pages. Questions are the author&rsquo;s; answers are reproduced as given.</p>
   <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a> &mdash; Plato and the Socratic Question, <a href="../descartes/"><b>Cogito?</b></a> &mdash; Descartes, and <a href="../">the Lyceum</a>.</p>
   <p>Banner: Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766) &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Wright_of_Derby,_The_Orrery.jpg">Wikimedia Commons</a>.</p>
   <p>Behind the banner on every page: Joseph Wright of Derby, <i>An Experiment on a Bird in the Air Pump</i> (1768) &mdash; public domain.</p>
@@ -801,7 +802,8 @@ if (!DRY) {
       else console.warn(`     ! ${it.out}: no <body> or </style> to anchor a banner — published without one`);
     }
 
-    html = addNotes(html ?? readFileSync(it.src, 'utf8'));
+    html = stripEditNotes(html ?? readFileSync(it.src, 'utf8'));   // no spelling or grammar edit notes on the site (the author's request)
+    html = addNotes(html);
     if (html !== null) writeFileSync(dest, html, 'utf8');
     else copyFileSync(it.src, dest);                 // verbatim
     if (it.pdf) copyFileSync(it.pdf, join(OUT, it.slug + '.pdf'));

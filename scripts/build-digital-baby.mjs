@@ -21,6 +21,7 @@
 import { readdirSync, statSync, mkdirSync, cpSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join, basename, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripEditNotes } from './strip-edit-notes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -423,7 +424,7 @@ if (!DRY) {
   if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
   for (const it of items) {
-    let html = readFileSync(it.src, 'utf8');
+    let html = stripEditNotes(readFileSync(it.src, 'utf8'));   // no spelling or grammar edit notes on the site (the author's request)
     const art = artFor(it.slug);
     if (art && existsSync(join(ASSETS, 'banner', it.slug + '.jpg'))) {
       const withBanner = addBanner(html, it.slug, art);

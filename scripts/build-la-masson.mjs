@@ -17,6 +17,7 @@
 import { readdirSync, statSync, mkdirSync, copyFileSync, cpSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join, basename, extname, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripEditNotes } from './strip-edit-notes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -782,7 +783,7 @@ ${sceneHtml}
 
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
-  <p><b>La Masson 2002</b> &middot; hybrid thalamic circuits. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} page${total === 1 ? '' : 's'}. Questions are the author&rsquo;s, corrected for grammar and spelling only; answers are reproduced as given.</p>
+  <p><b>La Masson 2002</b> &middot; hybrid thalamic circuits. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} page${total === 1 ? '' : 's'}. Questions are the author&rsquo;s; answers are reproduced as given.</p>
   <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a> &mdash; Plato and the Socratic Question, <a href="../descartes/"><b>Cogito?</b></a> &mdash; Descartes, <a href="../anatomy/"><b>Anatomy</b></a> &mdash; of an abstract theory, and <a href="../">the Lyceum</a>.</p>
   <p>Banner: Antonio Muzzi, <i>Luigi Galvani compie esperimenti con la macchina elettrostatica alla presenza dei familiari</i> (1862, Palazzo Poggi, Bologna), detail &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Lucia_Galeazzi_Galvani_-_Antonio_Muzzi,_Luigi_Galvani_compie_esperimenti_con_la_macchina_elettrostatica_alla_presenza_dei_familiari,_1862_-_Palazzo_Poggi_abc2.jpg">Wikimedia Commons</a>.</p>
   <p>Behind the banner on every page: Luigi Galvani, a plate from <i>De viribus electricitatis in motu musculari</i> (1791) &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Luigi_Galvani_Experiment.jpeg">Wikimedia Commons</a>.</p>
@@ -832,7 +833,8 @@ if (!DRY) {
       else console.warn(`     ! ${it.out}: no <body> or </style> to anchor a banner — published without one`);
     }
 
-    html = addNotes(html ?? readFileSync(it.src, 'utf8'));
+    html = stripEditNotes(html ?? readFileSync(it.src, 'utf8'));   // no spelling or grammar edit notes on the site (the author's request)
+    html = addNotes(html);
     if (html !== null) writeFileSync(dest, html, 'utf8');
     else copyFileSync(it.src, dest);                 // verbatim
     if (it.pdf) copyFileSync(it.pdf, join(OUT, it.slug + '.pdf'));

@@ -22,6 +22,7 @@ import { readdirSync, statSync, mkdirSync, cpSync, readFileSync, writeFileSync, 
 import { join, basename, extname, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tidyQuestions } from './tidy-questions.mjs';
+import { guideItem } from './reading-guide.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -136,6 +137,12 @@ const GROUPS = [
 ];
 
 const TAG = () => 'RESEARCH CHAT';
+
+/* The reading guide: a page written for the site, not one of the chats. Its
+ * content is scripts/reading-guides/<GUIDE>.mjs; scripts/reading-guide.mjs
+ * renders it and counts the words of the chats being published, so its reading
+ * times follow them. It heads the index, in a group of its own ("Start here"). */
+const GUIDE = 'digital-baby';
 
 /* ------------------------------------------------------------------ */
 
@@ -270,6 +277,7 @@ font:700 1.5rem/1.2 var(--serif);letter-spacing:.09em;text-transform:uppercase;c
 .group::after{background:linear-gradient(270deg,transparent,var(--cu))}
 .gblurb{margin:0 0 26px;text-align:center;font:italic 400 15.5px/1.5 var(--serif);color:var(--ink-3)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+#start + .gblurb + .grid{grid-template-columns:repeat(2,minmax(0,1fr))}   /* the lone guide card, as wide as a chat card */
 .card{position:relative;display:flex;flex-direction:column;min-width:0;
 padding:22px 22px 16px;background:var(--panel);border:1px solid var(--rule);border-radius:2px;box-shadow:var(--shadow);
 transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
@@ -316,16 +324,24 @@ transition:background-color .2s,color .2s}
 .wrap{padding:44px 18px 40px}
 .intro{padding:20px}
 .group{gap:12px;margin-top:48px;font-size:1.2rem}
-.grid{grid-template-columns:1fr}}
+.grid,#start + .gblurb + .grid{grid-template-columns:1fr}}
 `;
 
 function render(items) {
-  const groups = GROUPS.map(g => ({ ...g, items: items.filter(g.test) }));
+  // a page that names its own group (the reading guide) comes first, in that group
+  const lead = [];
+  for (const it of items.filter(it => it.group)) {
+    let g = lead.find(x => x.key === it.group.key);
+    if (!g) lead.push(g = { ...it.group, items: [] });
+    g.items.push(it);
+  }
+  const groups = GROUPS.map(g => ({ ...g, items: items.filter(it => !it.group && g.test(it)) }));
   // each item belongs to the first group whose test it passes
   const seen = new Set();
   for (const g of groups) g.items = g.items.filter(it => !seen.has(it.slug) && seen.add(it.slug));
-  const live = groups.filter(g => g.items.length);
+  const live = [...lead, ...groups].filter(g => g.items.length);
   const total = items.length;
+  const chats = items.filter(it => !it.guide).length;
   const credits = items.map(it => artFor(it.slug)).filter(Boolean);
   const HERO = 'Mary Cassatt, The Child’s Bath, 1893';
 
@@ -373,14 +389,14 @@ function render(items) {
 <main>
 <div class="wrap">
 <div class="part">
-  <div class="part-eyebrow">Research chats &middot; ${total} page${total === 1 ? '' : 's'}</div>
+  <div class="part-eyebrow">${chats} research chat${chats === 1 ? '' : 's'} &middot; ${total} page${total === 1 ? '' : 's'}</div>
   <h2 class="part-title">CHARITH, the Digital Baby</h2>
   <p class="part-sub">An agent that learns language as an infant does, from its own perception and action and a caregiver who talks about what it attends to.</p>
 </div>
 
 <div class="intro">
-  <p>CHARITH is meant to acquire language the way a baby does: from a few built-in core systems, its own senses and actions, and a caregiver who talks about whatever it is attending to. A large language model plays the parent, never the brain. Each page here records one research conversation from the project in full, with Charith&rsquo;s questions quoted, the answers condensed, and the evidence labelled.</p>
-  <p>The first conversation is on Hebbian learning: why an association can be learned only where its signals meet on one neuron, and how the brain builds its sensory maps. The second follows the project from a game-playing agent to the digital baby, through core knowledge and the design, building and testing of a simulated womb in which CHARITH first learns its own body.</p>
+  <p>CHARITH is meant to acquire language the way a baby does: from a few built-in core systems, its own senses and actions, and a caregiver who talks about whatever it is attending to. A large language model plays the parent, never the brain. Each chat page records one research conversation from the project in full, with Charith&rsquo;s questions quoted, the answers condensed, and the evidence labelled.</p>
+  <p>The first conversation is on Hebbian learning: why an association can be learned only where its signals meet on one neuron, and how the brain builds its sensory maps. The second follows the project from a game-playing agent to the digital baby, through core knowledge and the design, building and testing of a simulated womb in which CHARITH first learns its own body. The reading guide gives an order that interleaves the two, and a short route through both.</p>
   <p>Related, in Anatomy: <a href="../anatomy/the-hard-problem-from-inside-the-horizon.html"><i>The Hard Problem from Inside the Horizon</i></a>, Charith&rsquo;s questions on Chalmers, among them whether people say they are conscious because they learned to.</p>
 </div>
 
@@ -411,8 +427,9 @@ ${live.map(groupHtml).join('\n\n')}
 console.log(`source : ${SOURCE}`);
 console.log(`output : ${OUT}${DRY ? '  (dry run — nothing written)' : ''}\n`);
 
-const items = collect();
-if (!items.length) { console.error('No documents matched the allowlist. Check --source.'); process.exit(1); }
+const docs = collect();
+if (!docs.length) { console.error('No documents matched the allowlist. Check --source.'); process.exit(1); }
+const items = [await guideItem(GUIDE, docs, it => readFileSync(it.src, 'utf8')), ...docs];
 
 for (const it of items) {
   console.log(`  ${it.tag.padEnd(14)} ${it.out.padEnd(48)} ${String(Math.round(it.bytes / 1024)).padStart(4)} KB`);
@@ -424,7 +441,7 @@ if (!DRY) {
   if (existsSync(OUT)) rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
   for (const it of items) {
-    let html = tidyQuestions(readFileSync(it.src, 'utf8'));   // Charith's questions without edit notes or answer limits (the author's request)
+    let html = tidyQuestions(it.html ?? readFileSync(it.src, 'utf8'));   // Charith's questions without edit notes or answer limits (the author's request)
     const art = artFor(it.slug);
     if (art && existsSync(join(ASSETS, 'banner', it.slug + '.jpg'))) {
       const withBanner = addBanner(html, it.slug, art);

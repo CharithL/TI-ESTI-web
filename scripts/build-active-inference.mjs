@@ -18,6 +18,7 @@ import { readdirSync, statSync, mkdirSync, copyFileSync, cpSync, readFileSync, w
 import { join, basename, extname, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tidyQuestions } from './tidy-questions.mjs';
+import { guideItem } from './reading-guide.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -237,6 +238,13 @@ const GROUPS = [
 ];
 
 const TAG = () => 'CONVERSATION';
+
+/* The reading guide: a page written for the site, not taken from the library, so
+ * ALLOW does not apply to it. Its content is scripts/reading-guides/<GUIDE>.mjs;
+ * scripts/reading-guide.mjs renders it and counts the words of the pages being
+ * published, so its reading times follow the documents. It heads the index, in a
+ * group of its own ("Start here"), and is not counted as a conversation. */
+const GUIDE = 'active-inference';
 
 /* ------------------------------------------------------------------ */
 
@@ -494,7 +502,7 @@ function relinkConversations(html, items) {
  * a group not listed anywhere joins the last scene. Files: scripts/assets/scene/. */
 const SCENES = [
   { img: 'scene', caption: 'René Descartes, the pineal gland in vision, from the Treatise of Man',
-    groups: ['conversations'] },
+    groups: ['start', 'conversations'] },
 ];
 
 /* Depth by parallax: the painting is shown as three layers cut from the same file
@@ -690,8 +698,8 @@ function render(items) {
     g.items.push(it);
   }
   const total = items.length;
-  const convs = new Set(items.map(it => it.src)).size;
-  const split = items.some(it => it.group);
+  const convs = new Set(items.filter(it => !it.guide).map(it => it.src)).size;
+  const split = items.some(it => it.group && !it.guide);
   const tally = `${convs} conversation${convs === 1 ? '' : 's'} &middot; ${total} page${total === 1 ? '' : 's'}`;
   const credits = items.map(it => artFor(it.slug)).filter(Boolean);
 
@@ -807,8 +815,9 @@ ${sceneHtml}
 console.log(`source : ${SOURCE}`);
 console.log(`output : ${OUT}${DRY ? '  (dry run — nothing written)' : ''}\n`);
 
-const items = expand(collect());
-if (!items.length) { console.error('No documents matched the allowlist. Check --source.'); process.exit(1); }
+const docs = expand(collect());
+if (!docs.length) { console.error('No documents matched the allowlist. Check --source.'); process.exit(1); }
+const items = [await guideItem(GUIDE, docs, it => it.html ?? (it.xform ? it.xform.html : readFileSync(it.src, 'utf8'))), ...docs];
 
 for (const it of items) {
   console.log(`  ${it.tag ? it.tag.padEnd(11) : '           '} ${it.out.padEnd(46)} ${String(Math.round(it.bytes / 1024)).padStart(4)} KB${it.pdf ? '  +pdf' : ''}`);

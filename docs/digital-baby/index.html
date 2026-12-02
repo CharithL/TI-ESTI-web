@@ -80,6 +80,7 @@ font:700 1.5rem/1.2 var(--serif);letter-spacing:.09em;text-transform:uppercase;c
 .group::after{background:linear-gradient(270deg,transparent,var(--cu))}
 .gblurb{margin:0 0 26px;text-align:center;font:italic 400 15.5px/1.5 var(--serif);color:var(--ink-3)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+#start + .gblurb + .grid{grid-template-columns:repeat(2,minmax(0,1fr))}   /* the lone guide card, as wide as a chat card */
 .card{position:relative;display:flex;flex-direction:column;min-width:0;
 padding:22px 22px 16px;background:var(--panel);border:1px solid var(--rule);border-radius:2px;box-shadow:var(--shadow);
 transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s,border-color .25s}
@@ -126,7 +127,7 @@ transition:background-color .2s,color .2s}
 .wrap{padding:44px 18px 40px}
 .intro{padding:20px}
 .group{gap:12px;margin-top:48px;font-size:1.2rem}
-.grid{grid-template-columns:1fr}}
+.grid,#start + .gblurb + .grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -145,15 +146,30 @@ transition:background-color .2s,color .2s}
 <main>
 <div class="wrap">
 <div class="part">
-  <div class="part-eyebrow">Research chats &middot; 2 pages</div>
+  <div class="part-eyebrow">2 research chats &middot; 3 pages</div>
   <h2 class="part-title">CHARITH, the Digital Baby</h2>
   <p class="part-sub">An agent that learns language as an infant does, from its own perception and action and a caregiver who talks about what it attends to.</p>
 </div>
 
 <div class="intro">
-  <p>CHARITH is meant to acquire language the way a baby does: from a few built-in core systems, its own senses and actions, and a caregiver who talks about whatever it is attending to. A large language model plays the parent, never the brain. Each page here records one research conversation from the project in full, with Charith&rsquo;s questions quoted, the answers condensed, and the evidence labelled.</p>
-  <p>The first conversation is on Hebbian learning: why an association can be learned only where its signals meet on one neuron, and how the brain builds its sensory maps. The second follows the project from a game-playing agent to the digital baby, through core knowledge and the design, building and testing of a simulated womb in which CHARITH first learns its own body.</p>
+  <p>CHARITH is meant to acquire language the way a baby does: from a few built-in core systems, its own senses and actions, and a caregiver who talks about whatever it is attending to. A large language model plays the parent, never the brain. Each chat page records one research conversation from the project in full, with Charith&rsquo;s questions quoted, the answers condensed, and the evidence labelled.</p>
+  <p>The first conversation is on Hebbian learning: why an association can be learned only where its signals meet on one neuron, and how the brain builds its sensory maps. The second follows the project from a game-playing agent to the digital baby, through core knowledge and the design, building and testing of a simulated womb in which CHARITH first learns its own body. The reading guide gives an order that interleaves the two, and a short route through both.</p>
   <p>Related, in Anatomy: <a href="../anatomy/the-hard-problem-from-inside-the-horizon.html"><i>The Hard Problem from Inside the Horizon</i></a>, Charith&rsquo;s questions on Chalmers, among them whether people say they are conscious because they learned to.</p>
+</div>
+
+<h3 class="group" id="start">Start here</h3>
+<p class="gblurb">A guide to the two chats: the order, a short route, the threads, and what remains to do.</p>
+<div class="grid">
+      <article class="card">
+        <div class="art"><img src="assets/art/reading-order.jpg" alt="Vincent van Gogh, First Steps (after Millet), 1890" loading="lazy" decoding="async" width="720" height="480"></div>
+        <div class="tag">READING ORDER</div>
+        <h4><a href="reading-order.html">The reading order</a></h4>
+        <p class="d">The two chats read in the order their ideas were formed, with a short route through both and what each left to do.</p>
+        <div class="foot-row">
+          <a class="btn" href="reading-order.html">Read</a>
+          <span class="kb">58 KB</span>
+        </div>
+      </article>
 </div>
 
 <h3 class="group" id="chats">The research chats</h3>
@@ -185,12 +201,13 @@ transition:background-color .2s,color .2s}
 
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
-  <p><b>Digital Baby</b> &middot; research chats from the CHARITH project. Generated 2026-12-02 &middot; 2 pages. Quotations from the literature are made for scholarly comment and criticism, and each is attributed with its page.</p>
+  <p><b>Digital Baby</b> &middot; research chats from the CHARITH project. Generated 2026-12-02 &middot; 3 pages. Quotations from the literature are made for scholarly comment and criticism, and each is attributed with its page.</p>
   <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a>, <a href="../descartes/">Cogito?</a>, <a href="../anatomy/">Anatomy</a>, <a href="../la-masson-2002/">La Masson 2002</a>, <a href="../active-inference/">Active Inference</a>, and <a href="../">the Lyceum</a>.</p>
   <p>Banner: Mary Cassatt, The Child’s Bath, 1893, Art Institute of Chicago &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Mary_Cassatt_-_The_Child%27s_Bath_-_Google_Art_Project.jpg">Wikimedia Commons</a>. Behind the banner on every page: a band of the same painting, darkened and blurred.</p>
   <details>
-    <summary>Card artwork &mdash; 2 public-domain works</summary>
+    <summary>Card artwork &mdash; 3 public-domain works</summary>
     <ul>
+      <li>Vincent van Gogh, First Steps (after Millet), 1890 &mdash; <a href="https://commons.wikimedia.org/wiki/File:First_Steps,_after_Millet_MET_DP124808.jpg">Commons</a></li>
       <li>John William Waterhouse, The Soul of the Rose, 1908 &mdash; <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Soul_of_the_Rose,_1903.jpg">Commons</a></li>
       <li>Pieter Bruegel the Elder, Children’s Games, 1560 &mdash; <a href="https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg">Commons</a></li>
     </ul>

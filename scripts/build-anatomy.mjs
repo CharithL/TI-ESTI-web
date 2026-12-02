@@ -17,6 +17,7 @@ import { readdirSync, statSync, mkdirSync, copyFileSync, cpSync, readFileSync, w
 import { join, basename, extname, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tidyQuestions } from './tidy-questions.mjs';
+import { guideItem } from './reading-guide.mjs';
 import { inflateRawSync } from 'node:zlib';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -319,6 +320,13 @@ const ARGUMENT = /^The Correlationist Moment/i;   // its own masthead: "The Argu
 const TAG = n => /study-guide/i.test(n) ? 'STUDY GUIDE' : DIALOGUE.test(n) ? 'DIALOGUE'
                : ARGUMENT.test(n) ? 'ARGUMENT' : 'CONVERSATION';
 
+/* The reading guide: a page written for the site, not taken from the library, so
+ * ALLOW does not apply to it. Its content is scripts/reading-guides/<GUIDE>.mjs;
+ * scripts/reading-guide.mjs renders it and counts the words of the pages being
+ * published, so its reading times follow the documents. It heads the index, in a
+ * group of its own ("Start here"), ahead of GROUPS, and is left out of the tally. */
+const GUIDE = 'anatomy';
+
 /* ------------------------------------------------------------------ */
 
 const dec = s => s
@@ -462,7 +470,7 @@ function relinkConversations(html, items) {
  * a group not listed anywhere joins the last scene. Files: scripts/assets/scene/. */
 const SCENES = [
   { img: 'scene', caption: 'Albrecht Dürer, Melencolia I, 1514',
-    groups: ['origin', 'anatomy', 'holds', 'guide'] },
+    groups: ['start', 'origin', 'anatomy', 'holds', 'guide'] },
 ];
 
 /* Depth by parallax: the painting is shown as three layers cut from the same file
@@ -647,17 +655,26 @@ transition:background-color .2s,color .2s}
 `;
 
 function render(items) {
+  /* a page that names its own group (the reading guide) comes first, in that
+   * group; every other page falls into GROUPS as before */
+  const lead = [];
   const groups = GROUPS.map(g => ({ ...g, items: [] }));
   for (const it of items) {
+    if (it.group) {
+      let g = lead.find(x => x.key === it.group.key);
+      if (!g) lead.push(g = { ...it.group, items: [] });
+      g.items.push(it);
+      continue;
+    }
     const g = groups.find(g => g.test(it.name));
     g.items.push(it);
   }
-  const live = groups.filter(g => g.items.length);
+  const live = [...lead, ...groups].filter(g => g.items.length);
   const total = items.length;
   const guides = items.filter(it => it.tag === 'STUDY GUIDE').length;
   const dialogues = items.filter(it => it.tag === 'DIALOGUE').length;
   const args = items.filter(it => it.tag === 'ARGUMENT').length;
-  const convs = total - guides - dialogues - args;
+  const convs = items.filter(it => !it.guide).length - guides - dialogues - args;
   const tally = `${convs} conversation${convs === 1 ? '' : 's'}`
     + (guides ? ` &middot; ${guides} study guide${guides === 1 ? '' : 's'}` : '')
     + (dialogues ? ` &middot; ${dialogues} dialogue${dialogues === 1 ? '' : 's'}` : '')
@@ -775,8 +792,9 @@ ${sceneHtml}
 console.log(`source : ${SOURCE}`);
 console.log(`output : ${OUT}${DRY ? '  (dry run — nothing written)' : ''}\n`);
 
-const items = collect();
-if (!items.length) { console.error('No documents matched the allowlist. Check --source.'); process.exit(1); }
+const docs = collect();
+if (!docs.length) { console.error('No documents matched the allowlist. Check --source.'); process.exit(1); }
+const items = [await guideItem(GUIDE, docs, it => it.html ?? (it.xform ? it.xform.html : readFileSync(it.src, 'utf8'))), ...docs];
 
 for (const it of items) {
   console.log(`  ${it.tag ? it.tag.padEnd(11) : '           '} ${it.out.padEnd(46)} ${String(Math.round(it.bytes / 1024)).padStart(4)} KB${it.pdf ? '  +pdf' : ''}`);

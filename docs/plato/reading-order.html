@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The reading order — τί ἐστι;</title>
+<meta name="description" content="A reading guide to τί ἐστι;, the Plato corpus: forty-one documents read as six projects, a spine through the whole, routes by the time you have, the threads that cross the projects, and what each concludes.">
+<style>
+:root{
+  --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+  --rule:#e6dfd0; --rule-2:#f2ecdf;
+  --br:#2c5a4c; --br-bg:#edf4f0;
+  --vl:#7a3b1f; --vl-bg:#f9efe8;
+  --kh:#3f4a86; --kh-bg:#eef0f9;
+  --pl:#7a5c17; --pl-bg:#f9f2dd;
+  --wf:#6b3878; --wf-bg:#f4ecf6;
+  --bs:#8a2f4a; --bs-bg:#fbecf0;
+  --fi:#116a75; --fi-bg:#e9f3f5;
+  --ir:#55661a; --ir-bg:#f2f4e4;
+  --neg:#9a3535; --neg-bg:#fbecea;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+    --rule:#332f28; --rule-2:#23211d;
+    --br:#8ac4b0; --br-bg:#14201c;
+    --vl:#dd9a76; --vl-bg:#241a14;
+    --kh:#95a2e0; --kh-bg:#181a26;
+    --pl:#d3b166; --pl-bg:#221d11;
+    --wf:#c99ad6; --wf-bg:#1f1524;
+    --bs:#e695ac; --bs-bg:#26141a;
+    --fi:#6fc9d6; --fi-bg:#0f1e21;
+    --ir:#b7c96a; --ir-bg:#1d2011;
+    --neg:#e08a86; --neg-bg:#251515; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+.title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+.title .eyebrow{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br);margin-bottom:20px}
+.title h1{font-size:2.8rem;line-height:1.1;margin:0 0 13px;font-weight:600;letter-spacing:-.03em}
+.title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0}
+
+.aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+.aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+.aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+.aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+.aim p:last-child{margin:0}
+
+.cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+.cav b{color:var(--neg)}
+
+nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+  margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+nav.toc ol{margin:0;padding-left:26px;font:14.8px/1.85 var(--sans)}
+nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+
+.pt{margin:96px 0 10px;padding:34px 36px;border-radius:16px;background:var(--panel);
+  border:1px solid var(--rule);border-top:6px solid var(--pl);scroll-margin-top:16px}
+.pt .k{font:700 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--pl);margin-bottom:16px}
+.pt h2{font-size:2rem;line-height:1.14;margin:0 0 12px;font-weight:600;letter-spacing:-.028em;border:none;padding:0}
+.pt p{margin:0 0 11px;font-size:16.2px;color:var(--ink-2);line-height:1.6}
+.pt p:last-child{margin:0}
+.pt .q{margin:14px 0 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+  font:400 15.4px/1.58 var(--sans);color:var(--ink-2)}
+
+h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+h3.br{color:var(--br)} h3.vl{color:var(--vl)} h3.kh{color:var(--kh)}
+h3.wf{color:var(--wf)} h3.bs{color:var(--bs)} h3.fi{color:var(--fi)} h3.ir{color:var(--ir)}
+.lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+p{margin:0 0 14px}
+a{color:var(--br)}
+.gk{font-style:italic;color:var(--br)}
+.pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+  color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+.card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+  border-left:4px solid var(--rule);border-radius:10px}
+.card.br{border-left-color:var(--br)} .card.vl{border-left-color:var(--vl)} .card.kh{border-left-color:var(--kh)}
+.card.wf{border-left-color:var(--wf)} .card.bs{border-left-color:var(--bs)} .card.fi{border-left-color:var(--fi)}
+.card.ir{border-left-color:var(--ir)}
+.card.key{border:2px solid var(--pl);border-left-width:5px;border-left-color:var(--pl);background:var(--pl-bg)}
+.card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px}
+.card.br .tag{color:var(--br)} .card.vl .tag{color:var(--vl)} .card.kh .tag{color:var(--kh)}
+.card.wf .tag{color:var(--wf)} .card.bs .tag{color:var(--bs)} .card.fi .tag{color:var(--fi)}
+.card.ir .tag{color:var(--ir)}
+.card.key .tag{color:var(--pl)}
+.card .h{font:600 16.6px/1.34 var(--sans);letter-spacing:-.013em;margin-bottom:7px}
+.card p{font-size:15.7px;margin:0 0 10px;color:var(--ink-2)}
+.card p:last-child{margin:0}
+
+.tx{margin:10px 0;padding:12px 16px;background:var(--bs-bg);border-left:3px solid var(--bs);border-radius:0 7px 7px 0}
+.tx .tn{display:inline-block;font:700 10.5px/1 var(--mono);background:var(--bs);color:#fff;
+  padding:3px 6px;border-radius:3px;margin-bottom:7px;letter-spacing:.04em}
+.tx .q{font-size:15.2px;line-height:1.56;margin:0 0 7px;font-style:italic}
+.tx .src{font:400 12.2px/1.42 var(--sans);color:var(--ink-3)}
+.tx .why{font:400 14.3px/1.56 var(--sans);color:var(--ink-2);margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,.07)}
+@media (prefers-color-scheme: dark){ .tx .why{border-top-color:rgba(255,255,255,.09)} }
+
+.ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+.ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:#fff;padding:5px 8px;border-radius:4px;margin-right:9px}
+.ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+
+blockquote{margin:11px 0;padding:12px 17px;border-radius:0 8px 8px 0;font-size:15.3px;line-height:1.58;font-style:italic}
+blockquote.br{background:var(--br-bg);border-left:3px solid var(--br)}
+blockquote.vl{background:var(--vl-bg);border-left:3px solid var(--vl)}
+blockquote.kh{background:var(--kh-bg);border-left:3px solid var(--kh)}
+blockquote.wf{background:var(--wf-bg);border-left:3px solid var(--wf)}
+blockquote.bs{background:var(--bs-bg);border-left:3px solid var(--bs)}
+blockquote.fi{background:var(--fi-bg);border-left:3px solid var(--fi)}
+blockquote.ir{background:var(--ir-bg);border-left:3px solid var(--ir)}
+blockquote cite{display:block;margin-top:8px;font:400 12.2px/1.45 var(--sans);color:var(--ink-3);font-style:normal}
+
+table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+  font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+td:first-child{font-weight:600;color:var(--ink)}
+tr:last-child td{border-bottom:none}
+th:first-child,td:first-child{padding-left:10px}   /* clear of the stripe a highlighted row carries */
+@media(max-width:700px){
+  table{font-size:12.7px;table-layout:fixed}
+  th,td{padding-right:8px;overflow-wrap:break-word;hyphens:auto}
+  th{letter-spacing:.04em;hyphens:manual}
+  table td.tm{white-space:normal}   /* "1 h 30 min" may wrap in a narrow column */
+  /* on a phone the narrow columns take more of the width, so their words stay whole */
+  th[style*="width:4%"]{width:11% !important}
+  th[style*="width:10%"],th[style*="width:12%"]{width:17% !important}
+  th[style*="width:16%"],th[style*="width:17%"],th[style*="width:18%"]{width:25% !important}
+  .pg{white-space:normal}
+}
+.yes{color:var(--fi);font-weight:700} .no{color:var(--neg);font-weight:700} .part{color:var(--pl);font-weight:700}
+
+.chain{counter-reset:c;margin:20px 0}
+.lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+  background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+.lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+  background:var(--kh);color:#fff;border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+.lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+.lk .d{font:400 15.2px/1.6 var(--sans);color:var(--ink-2)}
+.lk.gold{border:2px solid var(--pl);background:var(--pl-bg)} .lk.gold::before{background:var(--pl)}
+
+.box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+.box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+.box p{margin:0 0 10px;font-size:15.4px}
+.box p:last-child{margin:0}
+.box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+.box.warn{background:var(--neg-bg);border-color:transparent} .box.warn h4{color:var(--neg)}
+
+.bleed{width:min(1180px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}
+
+.prob{border:2.5px solid var(--ink-2);border-radius:6px;padding:20px 24px;background:var(--panel)}
+.prob .k{font:700 10.6px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);text-align:center;margin-bottom:14px}
+.prob .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.prob .two{grid-template-columns:1fr}}
+.prob .p{padding:13px 16px;background:var(--rule-2);border-radius:8px}
+.prob .p .h{font:600 14.8px/1.3 var(--sans);margin-bottom:6px}
+.prob .p .d{font:400 13.9px/1.52 var(--sans);color:var(--ink-2)}
+.prob .tie{margin-top:14px;text-align:center;font:400 13.9px/1.5 var(--sans);color:var(--ink-2)}
+
+.dn{display:flex;flex-direction:column;align-items:center;padding:10px 0}
+.dn .ln{width:3px;height:20px;background:var(--ink-3);opacity:.55}
+.dn .hd{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--ink-3);opacity:.6}
+.dn .lb{font:600 10.6px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:6px 0}
+
+.corr,.fix{margin:22px 0;padding:19px 24px;border-radius:12px;background:var(--neg-bg)}
+.corr h4,.fix h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--neg)}
+.corr ol{margin:0;padding-left:20px;font-size:15.3px;color:var(--ink-2)}
+.corr li{margin-bottom:10px} .corr li:last-child{margin-bottom:0}
+.fix p{margin:0 0 9px;font-size:15.3px;color:var(--ink-2)} .fix p:last-child{margin:0}
+.strike{text-decoration:line-through;text-decoration-color:var(--neg);text-decoration-thickness:2px;opacity:.68}
+
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+@media(max-width:760px){.lanes{grid-template-columns:1fr}}
+.lane .hd{font:700 10.6px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  padding:11px 14px;border-radius:8px;text-align:center;margin-bottom:14px}
+.lane.a .hd{background:var(--kh-bg);color:var(--kh)}
+.lane.b .hd{background:var(--vl-bg);color:var(--vl)}
+.nd{position:relative;padding:15px 18px 15px 54px;background:var(--panel);
+  border:1px solid var(--rule);border-radius:11px}
+.nd .num{position:absolute;left:15px;top:14px;width:26px;height:26px;border-radius:50%;
+  color:#fff;font:700 12.5px/26px var(--sans);text-align:center}
+.lane.a .nd .num{background:var(--kh)} .lane.b .nd .num{background:var(--vl)}
+.nd .t{font:600 15.2px/1.34 var(--sans);letter-spacing:-.012em;margin-bottom:5px}
+.nd .d{font:400 14.3px/1.55 var(--sans);color:var(--ink-2)}
+.nd.seed{border-style:dashed}
+.nd.hot{border:2px solid var(--pl);background:var(--pl-bg)}
+.arw{display:flex;flex-direction:column;align-items:center;padding:7px 0}
+.arw .ln{width:2px;height:14px;background:var(--ink-3);opacity:.5}
+.arw .lb{font:600 10.6px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);padding:5px 9px;background:var(--bg);border-radius:5px}
+.arw .hd2{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;
+  border-top:8px solid var(--ink-3);opacity:.6}
+.merge{margin-top:22px;display:flex;justify-content:center}
+.merge .m{font:600 10.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.term{margin:16px 0 0;padding:30px 32px;border-radius:16px;background:var(--pl-bg);
+  border:3px solid var(--pl);text-align:center}
+.term .k{font:700 10.6px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pl);margin-bottom:14px}
+.term .big{font:600 1.2rem/1.46 Charter,Georgia,serif;letter-spacing:-.015em;margin:0 0 10px}
+.term p{font:400 15px/1.58 var(--sans);color:var(--ink-2);margin:0}
+
+.grad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;clear:both}
+@media(max-width:820px){.grad{grid-template-columns:1fr}}
+.gc{padding:17px 19px;border-radius:11px;background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--rule)}
+.gc.s1{border-top-color:var(--fi)} .gc.s2{border-top-color:var(--pl)} .gc.s3{border-top-color:var(--neg)}
+.gc .h{font:700 14.6px/1.3 var(--sans);margin-bottom:4px}
+.gc.s1 .h{color:var(--fi)} .gc.s2 .h{color:var(--pl)} .gc.s3 .h{color:var(--neg)}
+.gc .sub{font:600 10.4px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.gc .d{font:400 13.9px/1.55 var(--sans);color:var(--ink-2)}
+
+.layers{counter-reset:L;margin:20px 0}
+.ly{counter-increment:L;position:relative;padding:15px 19px 15px 60px;margin-bottom:10px;border-radius:10px}
+.ly::before{content:"L" counter(L);position:absolute;left:16px;top:14px;width:32px;height:26px;
+  border-radius:5px;font:700 12px/26px var(--mono);text-align:center;color:#fff}
+.ly.obs{background:var(--fi-bg)} .ly.obs::before{background:var(--fi)}
+.ly.thy{background:var(--neg-bg)} .ly.thy::before{background:var(--neg)}
+.ly .t{font:600 15.4px/1.34 var(--sans);margin-bottom:4px}
+.ly .d{font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+.ly .vd{display:inline-block;margin-top:8px;font:700 10.6px/1 var(--sans);letter-spacing:.1em;
+  text-transform:uppercase;padding:5px 9px;border-radius:20px}
+.ly.obs .vd{background:var(--fi);color:#fff} .ly.thy .vd{background:var(--neg);color:#fff}
+
+.foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+.foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+
+/* ---- mind map ---- */
+.mm{margin-top:26px;margin-bottom:26px;background:var(--panel);border:1px solid var(--rule);border-radius:13px;overflow:hidden}
+.mm.full{position:fixed;inset:14px;z-index:99;margin:0;width:auto;transform:none;left:14px;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+.mmbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--rule);background:var(--rule-2)}
+.mmbar button{font:600 12px/1 var(--sans);padding:7px 11px;border-radius:7px;border:1px solid var(--rule);
+  background:var(--panel);color:var(--ink-2);cursor:pointer}
+.mmbar button:hover{color:var(--br);border-color:var(--br)}
+.mmbar button.on{background:var(--br);color:#fff;border-color:var(--br)}
+.mmbar .tip{margin-left:auto;font:400 11.6px/1.4 var(--sans);color:var(--ink-3)}
+.mmstage{position:relative;height:640px;overflow:hidden;cursor:grab;background:var(--bg)}
+.mm.full .mmstage{height:calc(100% - 46px)}
+.mmstage.drag{cursor:grabbing}
+.mmcanvas{position:absolute;top:0;left:0;transform-origin:0 0}
+.mmsvg{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+.mmn{position:absolute;padding:9px 13px;border-radius:9px;background:var(--panel);
+  border:1.5px solid var(--rule);font:600 13px/1.36 var(--sans);color:var(--ink);
+  width:232px;cursor:pointer;user-select:none;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.mmn.root{width:190px}
+.mmn .sm{display:block;font:400 11.6px/1.4 var(--sans);color:var(--ink-3);margin-top:3px}
+.mmn.c-br{border-color:var(--br);background:var(--br-bg)}
+.mmn.c-vl{border-color:var(--vl);background:var(--vl-bg)}
+.mmn.c-kh{border-color:var(--kh);background:var(--kh-bg)}
+.mmn.c-wf{border-color:var(--wf);background:var(--wf-bg)}
+.mmn.c-bs{border-color:var(--bs);background:var(--bs-bg)}
+.mmn.c-fi{border-color:var(--fi);background:var(--fi-bg)}
+.mmn.c-ir{border-color:var(--ir);background:var(--ir-bg)}
+.mmn.c-key{border-width:2.5px;border-color:var(--pl);background:var(--pl-bg)}
+.mmn.c-neg{border-color:var(--neg);background:var(--neg-bg)}
+.mmn.root{font-size:15px;border-width:3px;border-color:var(--ink-2);background:var(--panel)}
+.mmn .cnt{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+  border-radius:50%;background:var(--ink-3);color:var(--panel);font:700 10.5px/18px var(--mono);text-align:center}
+
+/* ================= TEXTBOOK LAYER ================= */
+h2,h3{clear:both}
+
+/* --- part opener --- */
+.opener{display:grid;grid-template-columns:216px 1fr;margin:96px 0 10px;clear:both;
+  background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden;scroll-margin-top:16px}
+@media(max-width:780px){.opener{grid-template-columns:1fr}}
+.opener .rail{background:var(--pl-bg);padding:26px 20px;border-right:1px solid var(--rule)}
+@media(max-width:780px){.opener .rail{border-right:none;border-bottom:1px solid var(--rule)}}
+.opener .tab{display:inline-block;background:var(--pl);color:#fff;font:700 10.4px/1 var(--sans);
+  letter-spacing:.18em;text-transform:uppercase;padding:8px 12px;border-radius:3px;margin-bottom:20px}
+.opener .rail h4{margin:0 0 7px;font:700 9.8px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--pl)}
+.opener .rail p{margin:0 0 17px;font:400 13px/1.55 var(--sans);color:var(--ink-2)}
+.opener .kv{font:400 12.6px/1.5 var(--sans);color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px}
+.opener .kv b{display:block;color:var(--ink);font-size:13.2px;margin-bottom:2px}
+.opener .obody{padding:30px 34px 32px}
+.opener .pno{font:700 66px/1 var(--sans);letter-spacing:-.05em;color:var(--pl);opacity:.2;margin-bottom:-18px}
+.opener .obody h2{font-size:2rem;line-height:1.12;margin:0 0 12px;font-weight:600;letter-spacing:-.03em;border:none;padding:0;clear:none}
+.opener .stand{font-size:1.05rem;line-height:1.48;color:var(--ink-2);font-style:italic;margin:0 0 20px;
+  padding-bottom:17px;border-bottom:2px solid var(--pl)}
+.opener .obody p{margin:0 0 12px;font-size:15.9px;color:var(--ink-2);line-height:1.6}
+.opener .q{margin:16px 0 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+  font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+
+/* --- scholar side box --- */
+.sch{float:right;width:276px;margin:5px 0 20px 28px;background:var(--panel);
+  border:1px solid var(--rule);border-top:5px solid var(--ink-3);border-radius:9px;overflow:hidden}
+@media(max-width:860px){.sch{float:none;width:auto;margin:22px 0}}
+.sch .pic{height:172px;background:var(--rule-2);display:flex;align-items:center;justify-content:center;
+  border-bottom:1px solid var(--rule);overflow:hidden}
+.sch .pic img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block;filter:saturate(.9)}
+.sch .pic.duo{gap:1px;background:var(--rule)}
+.sch .pic.duo img{width:calc(50% - .5px);height:100%}
+.sch .cap.duo{display:flex;gap:1px;padding:7px 10px 0}
+.sch .cap.duo span{flex:1;text-align:center;min-width:0}
+.sch .pic.book{height:214px;padding:13px}
+.sch .pic.book img{object-fit:contain;object-position:center;filter:none;box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:2px}
+.sch .cap{padding:7px 17px 0;font:400 11px/1.4 var(--sans);color:var(--ink-3);text-align:center;letter-spacing:.02em}
+.sch .mono{width:88px;height:88px;border-radius:50%;border:2.5px solid var(--ink-3);
+  display:flex;align-items:center;justify-content:center;font:600 27px/1 var(--sans);color:var(--ink-3);background:var(--panel)}
+.sch .body{padding:15px 17px}
+.sch .nm{font:700 16.2px/1.2 var(--sans);letter-spacing:-.014em;margin-bottom:2px}
+.sch .dt{font:400 11.6px/1.4 var(--mono);color:var(--ink-3);margin-bottom:11px}
+.sch .pos{font:400 13.4px/1.52 var(--sans);color:var(--ink-2);margin-bottom:12px;
+  padding-bottom:12px;border-bottom:1px solid var(--rule-2)}
+.sch .lbl{font:700 9.4px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.sch ul{margin:0 0 12px;padding-left:15px;font:400 12.7px/1.5 var(--sans);color:var(--ink-2)}
+.sch li{margin-bottom:4px}
+.sch .where{background:var(--rule-2);margin:0 -17px -15px;padding:11px 17px;
+  font:400 12.4px/1.5 var(--sans);color:var(--ink-2)}
+.sch.c-vl{border-top-color:var(--vl)} .sch.c-vl .mono{border-color:var(--vl);color:var(--vl)}
+.sch.c-vl .pic{background:var(--vl-bg)} .sch.c-vl .where{background:var(--vl-bg)} .sch.c-vl .where b{color:var(--vl)}
+.sch.c-kh{border-top-color:var(--kh)} .sch.c-kh .mono{border-color:var(--kh);color:var(--kh)}
+.sch.c-kh .pic{background:var(--kh-bg)} .sch.c-kh .where{background:var(--kh-bg)} .sch.c-kh .where b{color:var(--kh)}
+.sch.c-ir{border-top-color:var(--ir)} .sch.c-ir .mono{border-color:var(--ir);color:var(--ir)}
+.sch.c-ir .pic{background:var(--ir-bg)} .sch.c-ir .where{background:var(--ir-bg)} .sch.c-ir .where b{color:var(--ir)}
+.sch.c-br{border-top-color:var(--br)} .sch.c-br .mono{border-color:var(--br);color:var(--br)}
+.sch.c-br .pic{background:var(--br-bg)} .sch.c-br .where{background:var(--br-bg)} .sch.c-br .where b{color:var(--br)}
+.sch.c-fi{border-top-color:var(--fi)} .sch.c-fi .mono{border-color:var(--fi);color:var(--fi)}
+.sch.c-fi .pic{background:var(--fi-bg)} .sch.c-fi .where{background:var(--fi-bg)} .sch.c-fi .where b{color:var(--fi)}
+.sch.c-wf{border-top-color:var(--wf)} .sch.c-wf .mono{border-color:var(--wf);color:var(--wf)}
+.sch.c-wf .pic{background:var(--wf-bg)} .sch.c-wf .where{background:var(--wf-bg)} .sch.c-wf .where b{color:var(--wf)}
+.sch.c-bs{border-top-color:var(--bs)} .sch.c-bs .mono{border-color:var(--bs);color:var(--bs)}
+.sch.c-bs .pic{background:var(--bs-bg)} .sch.c-bs .where{background:var(--bs-bg)} .sch.c-bs .where b{color:var(--bs)}
+
+/* --- evidence panel (restyles .tx) --- */
+.tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);
+  border-left:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.tx .tn{display:block;background:var(--bs);color:#fff;padding:9px 16px;border-radius:0;
+  margin:0;font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+.tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+.tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+.tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+  font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+/* --- gate strip --- */
+.gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+  border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+@media(max-width:760px){.gstrip{grid-template-columns:44px 1fr}}
+.gstrip .n{background:var(--br);color:#fff;font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+.gstrip .t{padding:13px 16px}
+.gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+.gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+.gstrip .v{background:var(--neg-bg);color:var(--neg);padding:13px 14px;border-left:1px solid var(--rule);
+  font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center}
+@media(max-width:760px){.gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)}}
+
+/* --- reference band --- */
+.band{display:grid;grid-template-columns:1fr 1fr;margin:34px 0 8px;clear:both;
+  border:1px solid var(--rule);border-radius:11px;overflow:hidden}
+@media(max-width:760px){.band{grid-template-columns:1fr}}
+.band .col{padding:22px 26px}
+.band .col:first-child{background:var(--br-bg);border-right:1px solid var(--rule)}
+@media(max-width:760px){.band .col:first-child{border-right:none;border-bottom:1px solid var(--rule)}}
+.band h4{margin:0 0 13px;font:700 10.2px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--br)}
+.band .col:last-child h4{color:var(--pl)}
+.band dl{margin:0;font:400 13.4px/1.54 var(--sans)}
+.band dt{font-weight:700;color:var(--ink);margin-top:11px}
+.band dt:first-child{margin-top:0}
+.band dd{margin:2px 0 0;color:var(--ink-2)}
+
+/* review-article front matter */
+.wur{margin:26px 0 0;padding:24px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
+.wur h4{margin:0 0 4px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--br)}
+.wur .note{margin:0 0 14px;font:400 13.4px/1.6 var(--sans);color:var(--ink-3)}
+.wur table{margin:0}
+.wur td:first-child{width:46%;font-weight:400;color:var(--ink)}
+.wur td:last-child{width:13%;white-space:nowrap;font:600 12.4px/1.5 var(--mono);color:var(--ink-3)}
+.wur .au{font-weight:700}
+.wur .also{margin:15px 0 0;font:400 13.4px/1.62 var(--sans);color:var(--ink-3);
+  border-top:1px solid var(--rule-2);padding-top:13px}
+@media(max-width:640px){ .wur{padding:18px 15px} .wur td:first-child,.wur td:last-child{width:auto} }
+
+/* generic verdict / transition / pull-quote (were previously scoped only) */
+.q{margin:16px 0;padding:14px 18px;background:var(--pl-bg);border-radius:9px;
+  font:400 15.4px/1.58 var(--sans);color:var(--ink-2)}
+.tie{margin:24px 0 6px;text-align:center;font:400 14.2px/1.55 var(--sans);color:var(--ink-2)}
+.pull{margin:15px 0;font:600 1.14rem/1.45 var(--sans);letter-spacing:-.012em;
+  color:var(--ink);text-align:center}
+.box .pull{color:var(--pl)}
+
+.debt td{font-weight:400;color:var(--ink-2)}
+.debt td[rowspan]{font-weight:700;color:var(--ink);vertical-align:top}
+.debt td.payer{font-weight:600;color:var(--ink)}
+
+/* ============================ PRINT ============================ */
+.printonly{display:none}
+@media print{
+  @page{size:A4;margin:22mm 20mm 20mm 20mm}
+  :root,:root[data-theme="dark"]{
+    --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666;
+    --rule:#c6bfb1; --rule-2:#ece6db;
+    --br:#25493e; --br-bg:#f0f5f2;
+    --vl:#6b3319; --vl-bg:#faf1ea;
+    --kh:#333e78; --kh-bg:#f0f2fa;
+    --pl:#6a4f12; --pl-bg:#faf4e2;
+    --wf:#5c2f68; --wf-bg:#f6eef8;
+    --bs:#7a2841; --bs-bg:#fcedf1;
+    --fi:#0d5b65; --fi-bg:#ecf4f6;
+    --ir:#48570f; --ir-bg:#f4f6e8;
+    --neg:#8a2e2e; --neg-bg:#fceeec;
+  }
+  html,body{background:#fff !important;color:var(--ink)}
+  body{font-size:10.3pt;line-height:1.5}
+  .wrap{max-width:none;margin:0;padding:0}
+  .bleed{width:auto;margin-left:0;transform:none}
+  p,li,dd,td,th{orphans:3;widows:3}
+  a{color:inherit;text-decoration:none}
+  .printonly{display:block}
+
+  /* --- title page --- */
+  .title{padding:52mm 0 0;border-bottom:none;break-after:page}
+  .title h1{font-size:30pt}
+  .title .sub{font-size:12.6pt;margin-top:10px}
+  .title .eyebrow{margin-bottom:26px}
+
+  /* --- front matter --- */
+  .aim{padding:16px 18px;break-inside:avoid;break-after:auto}
+  .aim .big{font-size:12.6pt}
+  .wur{padding:14px 16px;break-before:page}
+  .cav{break-inside:avoid}
+  nav.toc{break-before:page;break-inside:avoid;columns:2;column-gap:22px;padding:0;border:none}
+  nav.toc .pl{break-after:avoid}
+  nav.toc ol{break-inside:avoid}
+
+  /* --- structure --- */
+  h2{font-size:15.6pt;margin:22pt 0 5pt;break-after:avoid;break-inside:avoid}
+  h3{margin:15pt 0 5pt;break-after:avoid;break-inside:avoid}
+  h2 + .lede, h2 + p, h3 + p{break-before:avoid}
+  .lede{break-after:avoid}
+  .opener,.pt{break-before:page;break-inside:avoid;margin:0 0 14pt}
+  .opener{grid-template-columns:170px 1fr}
+  .pt{padding:22px 24px}
+  .pt h2{font-size:22pt;break-before:auto}
+
+  /* --- blocks that must not split --- */
+  .card,.box,.ax,.q,.tie,.gc,.tx,.lk,.nd,.gstrip,.prob,.band,blockquote,
+  .sch,.chain,.lanes,.grad,.merge,figure,svg{break-inside:avoid}
+  table{break-inside:auto}
+  thead{display:table-header-group}
+  tr{break-inside:avoid}
+  .band{break-before:auto;margin-top:16pt}
+
+  /* --- scholar asides: keep as narrow floats, never split --- */
+  .sch{width:210px;margin:2px 0 12px 18px;box-shadow:none}
+  .sch .pic{height:132px}
+
+  /* --- interactive map: not printable --- */
+  .mm,#mm{display:none !important}
+  .foot{margin-top:26pt;break-before:auto}
+  .foot li{break-inside:avoid}
+}
+
+/* highlighted table row — the position adopted */
+tr.hot td{background:var(--pl-bg)}
+tr.hot td:first-child{box-shadow:inset 4px 0 0 var(--pl)}
+@media print{ tr.hot td{background:var(--pl-bg) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact} }
+
+
+/* ---- chat provenance strip ---- */
+.prov{margin:22px 0 0;padding:14px 20px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);
+  font:400 13.4px/1.6 var(--sans);color:var(--ink-2);display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.prov b{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+@media(max-width:700px){.prov{grid-template-columns:1fr 1fr}}
+
+/* ---- verification marks ---- */
+.ok{font:700 9.8px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--fi);background:var(--fi-bg);
+  padding:2px 5px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.uv{font:700 9.8px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--neg);background:var(--neg-bg);
+  padding:2px 5px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.sm{display:block;font:400 11.6px/1.4 var(--sans);color:var(--ink-3);margin-top:2px}
+
+/* ---- previous / next in the series ---- */
+.pnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:60px 0 0}
+.pnav a{display:block;padding:16px 20px;border:1px solid var(--rule);border-radius:11px;background:var(--panel);text-decoration:none;color:var(--ink)}
+.pnav a:hover{border-color:var(--pl)}
+.pnav .d{font:700 9.8px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+.pnav .t{font:600 15.4px/1.35 var(--sans)}
+.pnav .nx{text-align:right}
+@media(max-width:640px){.pnav{grid-template-columns:1fr}}
+@media print{.pnav{display:none}}
+
+/* ================= READING GUIDE ADDITIONS ================= */
+/* more lanes than the two the review pages needed */
+.lane.c .hd{background:var(--fi-bg);color:var(--fi)} .lane.c .nd .num{background:var(--fi)}
+.lane.d .hd{background:var(--ir-bg);color:var(--ir)} .lane.d .nd .num{background:var(--ir)}
+.lane.e .hd{background:var(--wf-bg);color:var(--wf)} .lane.e .nd .num{background:var(--wf)}
+.lane.f .hd{background:var(--bs-bg);color:var(--bs)} .lane.f .nd .num{background:var(--bs)}
+.lane.g .hd{background:var(--br-bg);color:var(--br)} .lane.g .nd .num{background:var(--br)}
+.lane.h .hd{background:var(--pl-bg);color:var(--pl)} .lane.h .nd .num{background:var(--pl)}
+.lanes.one{grid-template-columns:1fr}
+/* reading time, worked out at build time from the words on each page */
+.rt{display:inline-block;margin-left:7px;padding:3px 8px 2px;border-radius:20px;background:var(--rule-2);
+font:600 10.6px/1.3 var(--sans);letter-spacing:.04em;color:var(--ink-3);white-space:nowrap;vertical-align:1px}
+td.tm{white-space:nowrap;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+/* a heading row inside the pages-at-a-glance table */
+tr.grp td{padding:20px 0 8px;border-bottom:1.5px solid var(--rule);font:700 10.4px/1.3 var(--sans);letter-spacing:.15em;
+text-transform:uppercase;color:var(--pl)}
+tr.grp:first-child td{padding-top:4px}
+/* small marks: where to start, what is optional, what a later page overturned */
+.mk{display:inline-block;margin:0 0 0 6px;padding:2px 7px 1px;border-radius:5px;font:700 9.6px/1.4 var(--sans);
+letter-spacing:.1em;text-transform:uppercase;vertical-align:2px;white-space:nowrap}
+.mk.key{background:var(--pl-bg);color:var(--pl)}
+.mk.opt{background:var(--rule-2);color:var(--ink-3)}
+.mk.old{background:var(--neg-bg);color:var(--neg)}
+.mk.si{background:var(--wf-bg);color:var(--wf)}
+/* routes by the time a reader has */
+.routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+@media(max-width:820px){.routes{grid-template-columns:1fr}}
+.routes .gc ol{margin:10px 0 0;padding-left:20px;font:400 13.9px/1.55 var(--sans);color:var(--ink-2)}
+.routes .gc li{margin:0 0 6px}
+.routes .gc .tot{margin-top:12px;padding-top:9px;border-top:1px solid var(--rule-2);font:600 11.4px/1.4 var(--sans);color:var(--ink-3)}
+.gc.s4{border-top-color:var(--kh)} .gc.s4 .h{color:var(--kh)}
+.gc.s5{border-top-color:var(--br)} .gc.s5 .h{color:var(--br)}
+.gc.s6{border-top-color:var(--wf)} .gc.s6 .h{color:var(--wf)}
+.lk .d a,.nd .d a{color:var(--br)}
+.lanes + .lanes{margin-top:24px}
+.mmn.c-pl{border-color:var(--pl);background:var(--pl-bg)}
+</style>
+</head>
+<body>
+<style>
+.tiesti-banner{position:relative;display:block;width:100%;height:clamp(190px,27vw,320px);
+margin:0 0 28px;overflow:hidden;background:#1f130a;isolation:isolate}
+.tiesti-banner img{border:0;max-width:none}
+.tiesti-banner .tiesti-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+filter:blur(1.5px) saturate(.8) brightness(.46)}
+.tiesti-banner .tiesti-fg{position:absolute;top:0;bottom:0;right:clamp(14px,7vw,110px);height:100%;width:auto;
+max-width:52%;object-fit:contain;box-shadow:0 0 48px rgba(0,0,0,.55)}
+.tiesti-banner .tiesti-shade{position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(20,11,4,.8),rgba(20,11,4,.16) 58%),
+linear-gradient(0deg,rgba(20,11,4,.5),transparent 42%)}
+.tiesti-banner .tiesti-home{position:absolute;z-index:2;left:clamp(16px,4.5vw,52px);top:50%;transform:translateY(-50%);
+font:700 clamp(2rem,4.8vw,3.5rem)/1 Constantia,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+color:#fbf2e3;text-decoration:none;text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.tiesti-banner .tiesti-home span{color:#e8b27a;font-weight:400}
+.tiesti-banner .tiesti-home:hover{color:#e8b27a}
+.tiesti-banner .tiesti-cap{position:absolute;z-index:2;right:14px;bottom:9px;margin:0;max-width:62%;text-align:right;
+font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacing:.04em;color:rgba(247,236,218,.7)}
+@media (max-width:640px){
+.tiesti-banner{height:clamp(150px,42vw,210px)}
+.tiesti-banner .tiesti-fg{max-width:60%;right:10px}
+.tiesti-banner .tiesti-home{font-size:1.75rem;left:15px}
+.tiesti-banner .tiesti-cap{display:none}}
+@media print{.tiesti-banner{display:none}}
+</style>
+<div class="tiesti-banner">
+  <img class="tiesti-bg" src="assets/banner-bg.jpg" alt="" aria-hidden="true">
+  <img class="tiesti-fg" src="assets/banner/reading-order.jpg" alt="Master of the Campana Cassoni, Theseus and the Minotaur, c. 1510 (photograph: Rvalette)">
+  <div class="tiesti-shade"></div>
+  <a class="tiesti-home" href="./" lang="grc" title="τί ἐστι; — all documents">τί ἐστι<span>;</span></a>
+  <p class="tiesti-cap">Master of the Campana Cassoni, Theseus and the Minotaur, c. 1510 (photograph: Rvalette)</p>
+</div>
+<div class="wrap">
+<div class="title">
+  <div class="eyebrow">Reading guide &middot; Ti Esti &middot; forty-one documents, six projects</div>
+  <h1><span lang="grc">τί ἐστι;</span></h1>
+  <p class="sub">Forty-one documents on Plato and the Socratic question, read not by kind but by the question each project asks, with a spine through the whole and shorter routes for a reader who has an hour, an afternoon or a week</p>
+</div>
+
+<div class="prov">
+  <div><b>Documents</b>41, in six projects</div>
+  <div><b>Kinds</b>Reviews, papers, master documents, notes, sweeps, guides and maps</div>
+  <div><b>Languages</b>English; two documents in Sinhala</div>
+  <div><b>Reading time</b>About 29 h 45 min in all</div>
+</div>
+
+<div class="box">
+  <h4>Abstract</h4>
+<p>The index sorts these documents by kind: reviews, papers, master documents, notes. That is how they were made, not how they are read. Read by question, they fall into six projects. Each project has a hub, the page where its argument is gathered; the other pages are its parts, its maps, its earlier drafts or its source notes.</p>
+  <ul>
+    <li><b>I &middot; The elenchus.</b> How Socrates argues, and how Vlastos takes that method to the Forms.</li>
+    <li><b>II &middot; Socratic metaphysics.</b> Whether asking &ldquo;what is piety?&rdquo; already commits Socrates to a metaphysics.</li>
+    <li><b>III &middot; Gail Fine on the Forms.</b> What the Forms are, on the most careful modern reading, and how to read her.</li>
+    <li><b>IV &middot; Plato&rsquo;s metaphysics.</b> From definition to Form to receptacle: the book chapter, its companion on the <i>Timaeus</i>, and guides to the field.</li>
+    <li><b>V &middot; Development and design.</b> Whether Plato changed his mind, and whether the dialogues can tell us what Socrates thought.</li>
+    <li><b>VI &middot; What justifies the question.</b> The papers: why ask &ldquo;what is F?&rdquo; first at all.</li>
+  </ul>
+  <p><b>The order of the projects is an argument.</b> It runs from the method (I), to what the method commits Socrates to (II), to what the Forms are (III, IV), and then turns back on the whole enterprise: by what right we read a development into the dialogues (V), and by what right the question is asked at all (VI). Section 01 gives a spine of nine pages that carries the argument through all six.</p>
+  <p><b>What the corpus finds, in one line.</b> &ldquo;What is F?&rdquo; does not by itself give a Form; it gets there only through premises Plato argues for late, if at all. And the demand to define first is not false but downstream: it rests on presuppositions that raise questions of their own.</p>
+</div>
+
+<div class="aim">
+  <div class="lbl">The question the forty-one documents share</div>
+  <p class="big">What does Socrates&rsquo; question, &ldquo;what is it?&rdquo;, commit him to, and what entitles him to ask it?</p>
+<p><b>Two halves.</b> Projects I to IV follow the commitments forward: from the method of refutation to definitions, from definitions to Forms, from Forms to the receptacle in the <i>Timaeus</i>. Projects V and VI turn back: whether the order in which the dialogues are read is evidence of anything, and whether the priority of definition can be justified without a regress.</p>
+</div>
+
+<div class="cav"><b>How to use this guide.</b> Projects are numbered I&ndash;VI here and pages 1&ndash;41 in reading order. In each project the hub comes first or second and is marked <span class="mk key">hub</span>; <span class="mk old">earlier draft</span> marks a page superseded by a later one; <span class="mk si">සිංහල</span> marks the two pages in Sinhala; <span class="mk opt">reference</span> marks guides to scholars&rsquo; books, read beside the book rather than straight through. Most pages open with a map of their own argument and end with an interactive tree; quotations carry their page, and claims that are Charith&rsquo;s rather than a cited author&rsquo;s are marked as such.</div>
+
+<nav class="toc">
+  <div class="pl">This guide</div>
+  <ol start="0">
+    <li><a href="#atlas">The forty-one documents at a glance</a></li>
+    <li><a href="#spine">Where to start: a spine through the whole</a></li>
+    <li><a href="#projects">The six projects, each in its order</a></li>
+    <li><a href="#routes">Routes, by the time you have</a></li>
+    <li><a href="#threads">Six threads that cross the projects</a></li>
+    <li><a href="#found">What each project concludes</a></li>
+    <li><a href="#notes">Notes on the corpus</a></li>
+    <li><a href="#map">The whole corpus as a map</a></li>
+  </ol>
+</nav>
+
+<h2 id="atlas"><span class="n">00</span>The forty-one documents at a glance</h2>
+<p class="lede">Grouped by project, each in its reading order.</p>
+<table class="atlas">
+  <thead><tr><th style="width:4%">#</th><th style="width:31%">Page</th><th style="width:10%;white-space:nowrap">Reading</th><th>The line to keep</th></tr></thead>
+  <tbody>
+    <tr class="grp"><td colspan="4">I &middot; The elenchus: from refutation to the Forms</td></tr>
+    <tr><td>1</td><td><a href="argument-vlastos-elenchus.html"><b>How Vlastos Builds His Case</b></a><span class="sm">Argument &middot; Vlastos, &ldquo;The Socratic Elenchus&rdquo;, move by move</span></td><td class="tm">20 min</td><td>Vlastos begins by refuting his own earlier view: Socrates believes the elenchus proves moral theses true, which he can believe only by relying on an unstated assumption about the human mind.</td></tr>
+    <tr class="hot"><td>2</td><td><a href="master-from-elenchus-to-forms.html"><b>From Elenchus to Forms</b></a> <span class="mk key">hub</span><span class="sm">Master document &middot; Robinson, Vlastos, Irwin, Nozick, Fine</span></td><td class="tm">1 h 30 min</td><td>Vlastos&rsquo;s chain: the elenchus proves more than its form allows, so it assumes (A); (A) cannot be supported from inside, the <i>Meno</i> grounds it by recollection, and recollection needs Forms. Irwin, Nozick and Fine examine the chain; they are not rungs on it.</td></tr>
+    <tr><td>3</td><td><a href="flowchart-corrected-flow.html"><b>The corrected flow</b></a><span class="sm">Flowchart &middot; the chain on one page</span></td><td class="tm">6 min</td><td>The chain with the three who test it set off the spine: each attacks one node, and the node tells you what is at stake.</td></tr>
+    <tr><td>4</td><td><a href="map-five-solutions.html"><b>The five solutions</b></a><span class="sm">Map &middot; Fine&rsquo;s five solutions</span></td><td class="tm">6 min</td><td>There are two problems, not one, and the solution Irwin holds, which Fine adopts, solves only one of them.</td></tr>
+    <tr><td>5</td><td><a href="debate-nozick-vs-fine.html"><b>Nozick and Fine on Socratic Ignorance</b></a><span class="sm">Debate &middot; Nozick 1995, Fine 1996</span></td><td class="tm">25 min</td><td>All four, Vlastos, Irwin, Nozick and Fine, agree that Socrates is sincere; they disagree about what he thinks he has.</td></tr>
+    <tr><td>6</td><td><a href="development-elenchus-to-forms.html"><b>From Elenchus to Forms: Robinson to Vlastos</b></a><span class="sm">Development &middot; the earlier companion piece, and Irwin&rsquo;s reply</span></td><td class="tm">35 min</td><td>Irwin&rsquo;s position did not change between 1977 and 1995; his defence did, completely, now resting the disavowal of knowledge on the priority of definition.</td></tr>
+    <tr><td>7</td><td><a href="mindmap-elenchus-to-forms.html"><b>From Elenchus to Forms: the mind map</b></a><span class="sm">Mind map &middot; the whole debate as a tree</span></td><td class="tm">1 min</td><td>Robinson to Fine as one interactive tree, for finding your place in the master document.</td></tr>
+    <tr><td>8</td><td><a href="anthology-the-problem-of-the-elenchus.html"><b>From Vlastos to Santana</b></a><span class="sm">Anthology &middot; the problem of the elenchus, 1983&ndash;2009</span></td><td class="tm">2 h 15 min</td><td>Twenty-one contributions in Wolfsdorf&rsquo;s order, each in its own words. The founding thesis is withdrawn in the volume in which it appeared, and everything after is a fight over what survives.</td></tr>
+    <tr class="grp"><td colspan="4">II &middot; Socratic metaphysics: what the <i>Euthyphro</i> is committed to</td></tr>
+    <tr class="hot"><td>9</td><td><a href="review-socratic-metaphysics.html"><b>Socratic Metaphysics</b></a> <span class="mk key">hub</span><span class="sm">Review &middot; Prior and his five opponents</span></td><td class="tm">3 h</td><td>The &ldquo;no&rdquo; verdicts share one instrument, and nobody in this literature has argued, as a thesis, that the <i>Euthyphro</i> contains no metaphysical theory: the negative has been assumed, inherited or reached as a by-product.</td></tr>
+    <tr><td>10</td><td><a href="master-dancy-and-the-threshold.html"><b>Dancy and the Threshold</b></a><span class="sm">Master document &middot; Dancy&rsquo;s criterion, and Charith&rsquo;s objections</span></td><td class="tm">55 min</td><td>Subtract four distinctions the literature runs together and one claim of Dancy&rsquo;s is left: the Socratic arguments do not require an ontology. And it enters his method as a property of the method before the method is run.</td></tr>
+    <tr><td>11</td><td><a href="dancy-complete-study-guide.html"><b>Dancy · Plato’s Introduction of Forms · Complete study guide</b></a> <span class="mk opt">reference</span><span class="sm">Study guide &middot; Dancy, <i>Plato&rsquo;s Introduction of Forms</i></span></td><td class="tm">2 h 50 min</td><td>Dancy&rsquo;s book chapter by chapter, from Socratic definitions to pure standards and explanatory Forms.</td></tr>
+    <tr class="grp"><td colspan="4">III &middot; Gail Fine on the Forms</td></tr>
+    <tr><td>12</td><td><a href="path-how-to-read-gail-fine.html"><b>How to read Gail Fine</b></a> <span class="mk key">hub</span><span class="sm">Reading path &middot; three books, nine stages</span></td><td class="tm">15 min</td><td>A staged path through Fine&rsquo;s three books, from orientation to the synthesis, with three routes by time and six traps.</td></tr>
+    <tr><td>13</td><td><a href="method-how-gail-fine-argues.html"><b>How Gail Fine Builds an Argument</b></a><span class="sm">Method &middot; how she builds an argument</span></td><td class="tm">15 min</td><td>She says the same thing in both introductions, deliberately, with three additions; where she writes &ldquo;in my view&rdquo; she has stepped out of the survey voice to commit.</td></tr>
+    <tr class="hot"><td>14</td><td><a href="fine-on-the-forms-synthesis.html"><b>Gail Fine on Plato's Theory of Forms</b></a><span class="sm">Synthesis &middot; across three books</span></td><td class="tm">15 min</td><td>Forms are not meanings or particulars but explanatory properties. The engine is compresence, not flux; difference is not separation; and there are no two worlds.</td></tr>
+    <tr><td>15</td><td><a href="fine-against-the-two-worlds.html"><b>Fine on the Two Worlds Theory</b></a><span class="sm">Argument &middot; the two worlds, stage by stage</span></td><td class="tm">20 min</td><td>The two worlds survive as two kinds of entity and collapse as two sealed compartments of the mind: sensibles can be known, and knowledge is a kind of belief.</td></tr>
+    <tr><td>16</td><td><a href="compare-irwin-vs-fine.html"><b>Irwin vs. Fine</b></a><span class="sm">Comparison &middot; Irwin and Fine</span></td><td class="tm">8 min</td><td>Not the two sides you expect: Irwin answers why there had to be Forms, Fine what they are. Read Irwin&rsquo;s chapter V before the hinge of the reading path.</td></tr>
+    <tr><td>17</td><td><a href="compare-white-irwin-fine.html"><b>White, Irwin, Fine</b></a><span class="sm">Comparison &middot; White, Irwin and Fine</span></td><td class="tm">8 min</td><td>All three build the metaphysics out of the epistemology. The real disagreement turns on one idea, White&rsquo;s &ldquo;really F&rdquo;, which once granted forces two worlds.</td></tr>
+    <tr><td>18</td><td><a href="dispute-what-demand-do-the-forms-answer.html"><b>What Demand Do the Forms Answer?</b></a><span class="sm">Dispute map &middot; twelve positions</span></td><td class="tm">20 min</td><td>What demand do the Forms answer? The head-on conflict is Cherniss against Fine over <i>Phaedo</i> 74b&ndash;c; Prior and Grabowski reject the question instead of answering it.</td></tr>
+    <tr class="grp"><td colspan="4">IV &middot; Plato&rsquo;s metaphysics: definition, Form, receptacle</td></tr>
+    <tr><td>19</td><td><a href="start-here-reading-guide.html"><b>Entering Plato's Metaphysics &amp; Epistemology</b></a><span class="sm">Field guide &middot; for a modern philosopher</span></td><td class="tm">25 min</td><td>Where to start in the books: a weekend route through Silverman, the <i>Meno</i>, the <i>Phaedo</i> and the <i>Republic</i>, eight traps, and a map of the dialogues.</td></tr>
+    <tr class="hot"><td>20</td><td><a href="note-platos-metaphysics-chapter-1-the-missing-link.html"><b>Plato’s Metaphysics Chapter 1 – The Missing Link</b></a> <span class="mk key">hub</span><span class="sm">Chapter 1 of a book on Plato&rsquo;s metaphysics</span></td><td class="tm">55 min</td><td>&ldquo;What is F?&rdquo; does not by itself give a Form. Five steps get there; the last hides two claims, existence and separation, that the middle dialogues assert but do not argue, and <i>Timaeus</i> 51b&ndash;52a is the one place Plato states the Forms&rsquo; existence as a conclusion.</td></tr>
+    <tr><td>21</td><td><a href="master-reading-the-timaeus.html"><b>Reading the Timaeus</b></a><span class="sm">Companion to Chapter 1 &middot; a working study</span></td><td class="tm">20 min</td><td>The <i>Timaeus</i> is Plato&rsquo;s and late. In 48e&ndash;52d the what-is-it test is run on the elements, which fail it; the receptacle passes it, and only the Forms pass it fully.</td></tr>
+    <tr><td>22</td><td><a href="definition-form-receptacle.html"><b>Definition, Form, Receptacle</b></a><span class="sm">Wrap-up &middot; the three steps as one map</span></td><td class="tm">9 min</td><td>Plato needs definitions; definitions with an ontological dimension become Forms; Forms need a receptacle. On every branch a regress stops in something that needs no next link.</td></tr>
+    <tr><td>23</td><td><a href="anthology-platos-metaphysics.html"><b>Plato's Metaphysics</b></a><span class="sm">Anthology &middot; seven problems, in his words and theirs</span></td><td class="tm">1 h</td><td>Why posit Forms, what they are, participation, knowledge and belief, the Sun, Line and Cave, Plato against Plato, and the rescue of falsehood, each with the passages checked.</td></tr>
+    <tr><td>24</td><td><a href="canon-most-cited-articles.html"><b>The canon of articles</b></a><span class="sm">Canon &middot; the articles the field argues with</span></td><td class="tm">14 min</td><td>Counted across Fine&rsquo;s anthology and <i>On Ideas</i>, Owen outranks Vlastos almost two to one: the map of whose positions still have to be answered.</td></tr>
+    <tr><td>25</td><td><a href="silverman-dialectic-of-essence-reading-guide.html"><b>Allan Silverman · The Dialectic of Essence · Reading guide</b></a> <span class="mk opt">reference</span><span class="sm">Reading guide &middot; Silverman, <i>The Dialectic of Essence</i></span></td><td class="tm">45 min</td><td>Silverman&rsquo;s book chapter by chapter, as maps of its argument.</td></tr>
+    <tr><td>26</td><td><a href="sayre-platos-late-ontology-reading-guide.html"><b>Kenneth M. Sayre · Plato’s Late Ontology · Reading guide</b></a> <span class="mk opt">reference</span><span class="sm">Reading guide &middot; Sayre, <i>Plato&rsquo;s Late Ontology</i></span></td><td class="tm">45 min</td><td>Sayre&rsquo;s book chapter by chapter, as maps of its argument.</td></tr>
+    <tr class="grp"><td colspan="4">V &middot; Development and design: did Plato change his mind?</td></tr>
+    <tr><td>27</td><td><a href="the-historicity-gate.html"><b>The Historicity Gate</b></a><span class="sm">Map &middot; the historicity of Socrates</span></td><td class="tm">3 min</td><td>Three tests of whether the dialogues can tell us what Socrates thought, all failed: the genre is fiction, the authors share an inheritance, and their agreement is intertextuality, not corroboration.</td></tr>
+    <tr class="hot"><td>28</td><td><a href="review-development-and-design.html"><b>Development and Design</b></a> <span class="mk key">hub</span><span class="sm">Review &middot; Brandwood, Nails, Thesleff, Vlastos, Kahn</span></td><td class="tm">2 h 40 min</td><td>Zero the chronology and ask what survives: internal evidence yields an order of dependence, not of composition, so developmentalism cannot be derived from the texts alone. The position it adopts is a logical-first developmentalism.</td></tr>
+    <tr><td>29</td><td><a href="paper-creaks-unreliably.html"><b>Creaks Unreliably</b></a><span class="sm">Paper &middot; Nails, Thesleff and the state of developmentalism</span></td><td class="tm">30 min</td><td>What Nails and Thesleff establish about the order of composition and what they do not, whether developmentalism is over, and what that costs the priority-of-definition paper.</td></tr>
+    <tr><td>30</td><td><a href="bromberg-2019-ch1-greek-tragedy-and-the-socratic-tradition.html"><b>Bromberg, &quot;Greek Tragedy and the Socratic Tradition&quot;</b></a><span class="sm">Argument map &middot; Bromberg on Greek tragedy</span></td><td class="tm">4 min</td><td>Tragedy is evidence for the reception of Socrates once the question is what his name already meant, and by when: an idea of Socrates was circulating by the 420s, before Plato.</td></tr>
+    <tr><td>31</td><td><a href="master-development-and-design.html"><b>Development and Design: the earlier draft</b></a> <span class="mk old">earlier draft</span><span class="sm">Master document &middot; Brandwood, Vlastos, Kahn, Wolfsdorf</span></td><td class="tm">1 h 35 min</td><td>The review in an earlier form, with Brandwood, Vlastos, Kahn and Wolfsdorf and the same result; the review adds Nails and Thesleff. Read the review.</td></tr>
+    <tr class="grp"><td colspan="4">VI &middot; What justifies the question: the papers</td></tr>
+    <tr><td>32</td><td><a href="master-how-the-argument-was-built.html"><b>Starting Where Socrates Starts</b></a> <span class="mk key">start</span><span class="sm">Master document &middot; the research trail</span></td><td class="tm">20 min</td><td>Socrates&rsquo; question asked from the inside: four problems packed in it, all four about the question rather than the answer, and the paper they imply.</td></tr>
+    <tr class="hot"><td>33</td><td><a href="paper-the-same-question-from-the-beginning.html"><b>The Same Question from the Beginning</b></a> <span class="mk key">hub</span><span class="sm">Paper &middot; the two papers merged</span></td><td class="tm">2 h 15 min</td><td>Two regresses in the priority of definition, four places they could stop, and aporia seen from the side of the answer. Nothing here refutes the priority of definition; it is downstream.</td></tr>
+    <tr><td>34</td><td><a href="paper-what-justifies-the-question.html"><b>What Justifies the Question?</b></a> <span class="mk old">earlier draft</span><span class="sm">Paper &middot; the first half, on its own</span></td><td class="tm">55 min</td><td>The question presupposes unity, explanatoriness, coextension, semantic fit and a unique answer; each presupposition is a question in turn, and the regress makes the priority of definition downstream, not false.</td></tr>
+    <tr><td>35</td><td><a href="paper-informative-synonyms.html"><b>Informative Synonyms</b></a> <span class="mk old">earlier draft</span><span class="sm">Paper &middot; the second half, on its own</span></td><td class="tm">50 min</td><td>The paradox of analysis applies to the Socratic demand for a definition; the literature has reached its remedy without knowing it, and the remedy with the priority principle yields an unformulated regress.</td></tr>
+    <tr><td>36</td><td><a href="sweep-langford-and-the-paradox-of-analysis.html"><b>The Langford Sweep</b></a><span class="sm">Sweep &middot; Langford and the paradox of analysis</span></td><td class="tm">35 min</td><td>One near-direct statement linking the paradox to Socrates and two partial ones, all by one author in one reference work, none developed: checked in the books, not assumed.</td></tr>
+    <tr><td>37</td><td><a href="note-the-paradox-and-the-regress.html"><b>The Paradox and the Regress</b></a><span class="sm">Note &middot; toward the paper&rsquo;s &sect;3.3</span></td><td class="tm">13 min</td><td>Six formulations of the paradox of analysis side by side: Husserl&rsquo;s first horn is circularity, Langford&rsquo;s is triviality, and the escapes each needs aggravate the other.</td></tr>
+    <tr><td>38</td><td><a href="note-the-matrix.html"><b>The Matrix</b></a><span class="sm">Source note &middot; for &sect;1 and &sect;8 of the merged paper</span></td><td class="tm">20 min</td><td><i>Meno</i> 78d&ndash;79e in full, Benson&rsquo;s use of Belnap and Steel, and what a Belnap matrix is not, including whether it is like an embedding matrix.</td></tr>
+    <tr><td>39</td><td><a href="note-the-determinable.html"><b>The Determinable</b></a><span class="sm">Source note &middot; a correction to &sect;1</span></td><td class="tm">15 min</td><td>The determinable Charith proposed is Belnap and Steel&rsquo;s own equivalence-question, the form Benson calls accurate and sets aside; it is right, and it makes the problem worse.</td></tr>
+    <tr class="grp"><td colspan="4">In Sinhala</td></tr>
+    <tr><td>40</td><td><a href="sinhala-elenchus-to-forms.html"><b>එලෙන්කස් සිට ආකෘති දක්වා</b></a> <span class="mk si">සිංහල</span><span class="sm">From Elenchus to Forms, the master document, in Sinhala</span></td><td class="tm">50 min</td><td>From Elenchus to Forms, its sections and their order kept, in Sinhala.</td></tr>
+    <tr><td>41</td><td><a href="sinhala-vlastos-elenchus.html"><b>ව්ලාස්ටොස්</b></a> <span class="mk si">සිංහල</span><span class="sm">Vlastos, &ldquo;The Socratic Elenchus&rdquo;: a study guide in Sinhala</span></td><td class="tm">6 min</td><td>The structure of Vlastos&rsquo;s argument: Socrates has a method but no name for it, the standard elenchus in four steps, and Vlastos&rsquo;s reversal.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="spine"><span class="n">01</span>Where to start: a spine through the whole</h2>
+<p class="lede">Nine steps, one or two pages each, that carry the corpus&rsquo;s argument through all six projects. Where a page is long, the step names the sections to read; the rest of the page can wait.</p>
+<div class="chain">
+  <div class="lk"><div class="t"><a href="the-historicity-gate.html">The Historicity Gate</a> <span class="rt">3 min</span></div><div class="d">Before anything else, what kind of text a dialogue is: three tests of whether Plato can tell us what Socrates thought, and why all three fail. Project V.</div></div>
+  <div class="lk"><div class="t"><a href="argument-vlastos-elenchus.html">How Vlastos Builds His Case</a> <span class="rt">20 min</span></div><div class="d">The method itself, move by move: the elenchus, the &ldquo;say what you believe&rdquo; rule, and the unstated assumption (A). Project I.</div></div>
+  <div class="lk gold"><div class="t"><a href="master-from-elenchus-to-forms.html">From Elenchus to Forms</a>: <a href="master-from-elenchus-to-forms.html#atlas">the map</a>, <a href="master-from-elenchus-to-forms.html#probs">&sect;01&ndash;03</a> and <a href="master-from-elenchus-to-forms.html#chain">&sect;20&ndash;23</a> <span class="rt">15 min</span></div><div class="d">The problem, which is two problems; the five solutions and what each costs; then the chain from elenchus to Forms and the three who test it. Project I&rsquo;s hub.</div></div>
+  <div class="lk gold"><div class="t"><a href="review-socratic-metaphysics.html">Socratic Metaphysics</a>: <a href="review-socratic-metaphysics.html#question">&sect;01&ndash;04</a> and <a href="review-socratic-metaphysics.html#leaves">&sect;18</a> <span class="rt">35 min</span></div><div class="d">Whether the <i>Euthyphro</i>&rsquo;s demand already carries a metaphysics: the two proof texts, what all five opponents agree, the threshold problem, and what the chapter establishes. Project II&rsquo;s hub.</div></div>
+  <div class="lk"><div class="t"><a href="fine-on-the-forms-synthesis.html">Gail Fine on the Forms</a> <span class="rt">15 min</span></div><div class="d">What the Forms are on the best modern defence: explanatory properties, separate only in that they could exist uninstantiated, and no two worlds. Project III.</div></div>
+  <div class="lk gold"><div class="t"><a href="note-platos-metaphysics-chapter-1-the-missing-link.html">The Missing Link</a> <span class="rt">55 min</span></div><div class="d">Why &ldquo;what is F?&rdquo; does not by itself give a Form: the five steps, the two claims left unargued, and the one passage that argues them. Project IV&rsquo;s hub.</div></div>
+  <div class="lk"><div class="t"><a href="master-reading-the-timaeus.html">Reading the Timaeus</a> <span class="rt">20 min</span></div><div class="d">That passage, <i>Timaeus</i> 51b&ndash;52a, read closely: the what-is-it test run on the elements, and the one argument for the Forms&rsquo; existence. Project IV.</div></div>
+  <div class="lk gold"><div class="t"><a href="review-development-and-design.html">Development and Design</a>: <a href="review-development-and-design.html#stress">&sect;01&ndash;03</a>, <a href="review-development-and-design.html#adopted">&sect;30</a> and <a href="review-development-and-design.html#unsettled">&sect;32</a> <span class="rt">35 min</span></div><div class="d">The turn back: suppose Plato wrote everything in one year, and ask which developmental claims survive. Then the position adopted, and what is not settled. Project V&rsquo;s hub.</div></div>
+  <div class="lk gold"><div class="t"><a href="master-how-the-argument-was-built.html">Starting Where Socrates Starts</a> <span class="rt">20 min</span>, then <a href="paper-the-same-question-from-the-beginning.html">The Same Question from the Beginning</a> <span class="rt">2 h 15 min</span></div><div class="d">The question turned on itself: the research trail that found four problems in it, and the paper that follows two of them into a regress. Project VI.</div></div>
+</div>
+<p><b>Why this order?</b> It follows the commitments of Socrates&rsquo; question forward and then turns back on them, as the Descartes reviews do. The historicity gate comes first because every later step reads Socrates in Plato&rsquo;s dialogues, and the gate says what that can and cannot mean. The papers come last because they ask what entitles anyone to start where the first eight steps start.</p>
+<p><b>Already know the field?</b> Start at the hub of the project you need; each hub links to its parts. <b>New to it?</b> Read <a href="start-here-reading-guide.html">the guide for a modern philosopher</a> first: it says which books to open, in what order, and the eight traps for a reader arriving from modern philosophy.</p>
+
+<h2 id="projects"><span class="n">02</span>The six projects, each in its order</h2>
+<p class="lede">Every document, in the order to read it within its project. The highlighted page in each is the hub.</p>
+<div class="lanes">
+  <div class="lane a">
+    <div class="hd">I &middot; The elenchus</div>
+    <div class="nd"><span class="num">1</span><div class="t"><a href="argument-vlastos-elenchus.html">How Vlastos Builds His Case</a><span class="rt">20 min</span></div><div class="d">Vlastos&rsquo;s own case, before the debate about it.</div></div>
+    <div class="nd hot"><span class="num">2</span><div class="t"><a href="master-from-elenchus-to-forms.html">From Elenchus to Forms</a><span class="rt">1 h 30 min</span></div><div class="d">The hub. It gathers the pages below: its <a href="master-from-elenchus-to-forms.html#five">&sect;02</a> is the five-solutions map, <a href="master-from-elenchus-to-forms.html#disavow">&sect;10&ndash;13</a> the development page, <a href="master-from-elenchus-to-forms.html#noz1">&sect;14&ndash;19</a> the Nozick&ndash;Fine debate, <a href="master-from-elenchus-to-forms.html#spine">&sect;22&ndash;23</a> the flowchart.</div></div>
+    <div class="nd"><span class="num">3</span><div class="t"><a href="flowchart-corrected-flow.html">The corrected flow</a><span class="rt">6 min</span></div><div class="d">The chain on one page: the quickest way back into the master.</div></div>
+    <div class="nd"><span class="num">4</span><div class="t"><a href="map-five-solutions.html">The five solutions</a><span class="rt">6 min</span></div><div class="d">Fine&rsquo;s map of the field, with Charith&rsquo;s sketch corrected.</div></div>
+    <div class="nd"><span class="num">5</span><div class="t"><a href="debate-nozick-vs-fine.html">Nozick and Fine on Socratic Ignorance</a><span class="rt">25 min</span></div><div class="d">The Nozick&ndash;Fine exchange as a four-way grid.</div></div>
+    <div class="nd"><span class="num">6</span><div class="t"><a href="development-elenchus-to-forms.html">Robinson to Vlastos</a><span class="rt">35 min</span></div><div class="d">The earlier companion piece: Vlastos&rsquo;s chapter II and Irwin&rsquo;s reply of 1995.</div></div>
+    <div class="nd"><span class="num">7</span><div class="t"><a href="mindmap-elenchus-to-forms.html">The mind map</a><span class="rt">1 min</span></div><div class="d">The debate as a full-screen interactive tree.</div></div>
+    <div class="nd"><span class="num">8</span><div class="t"><a href="anthology-the-problem-of-the-elenchus.html">From Vlastos to Santana</a><span class="rt">2 h 15 min</span></div><div class="d">Afterwards: what twenty-six years of scholarship made of Vlastos.</div></div>
+  </div>
+  <div class="lane b">
+    <div class="hd">II &middot; Socratic metaphysics</div>
+    <div class="nd hot"><span class="num">9</span><div class="t"><a href="review-socratic-metaphysics.html">Socratic Metaphysics</a><span class="rt">3 h</span></div><div class="d">The hub: Prior&rsquo;s chapter, his five opponents, and the <i>Euthyphro</i> in four hands (<a href="review-socratic-metaphysics.html#text">&sect;21</a>). Its structure is the model for the Descartes reviews.</div></div>
+    <div class="nd"><span class="num">10</span><div class="t"><a href="master-dancy-and-the-threshold.html">Dancy and the Threshold</a><span class="rt">55 min</span></div><div class="d">Dancy in his own words, and the place where his conclusion enters his method.</div></div>
+    <div class="nd"><span class="num">11</span><div class="t"><a href="dancy-complete-study-guide.html">Dancy · Plato’s Introduction of Forms · Complete study guide</a><span class="rt">2 h 50 min</span></div><div class="d">Dancy&rsquo;s book chapter by chapter: read beside the book.</div></div>
+  </div>
+</div>
+<div class="lanes">
+  <div class="lane c">
+    <div class="hd">III &middot; Gail Fine on the Forms</div>
+    <div class="nd hot"><span class="num">12</span><div class="t"><a href="path-how-to-read-gail-fine.html">How to read Gail Fine</a><span class="rt">15 min</span></div><div class="d">The hub: what to read in her three books, in what order, and which pages.</div></div>
+    <div class="nd"><span class="num">13</span><div class="t"><a href="method-how-gail-fine-argues.html">How Gail Fine Builds an Argument</a><span class="rt">15 min</span></div><div class="d">How she argues, so that her &ldquo;in my view&rdquo; can be told from her survey voice.</div></div>
+    <div class="nd"><span class="num">14</span><div class="t"><a href="fine-on-the-forms-synthesis.html">Gail Fine on Plato's Theory of Forms</a><span class="rt">15 min</span></div><div class="d">Where the path ends: the synthesis across the three books.</div></div>
+    <div class="nd"><span class="num">15</span><div class="t"><a href="fine-against-the-two-worlds.html">Fine on the Two Worlds Theory</a><span class="rt">20 min</span></div><div class="d">One stage of it in detail: the two worlds removed, and what replaces them.</div></div>
+    <div class="nd"><span class="num">16</span><div class="t"><a href="compare-irwin-vs-fine.html">Irwin vs. Fine</a><span class="rt">8 min</span></div><div class="d">Irwin beside her: the long version of the argument she compresses.</div></div>
+    <div class="nd"><span class="num">17</span><div class="t"><a href="compare-white-irwin-fine.html">White, Irwin, Fine</a><span class="rt">8 min</span></div><div class="d">White added: the one idea that forces two worlds.</div></div>
+    <div class="nd"><span class="num">18</span><div class="t"><a href="dispute-what-demand-do-the-forms-answer.html">What Demand Do the Forms Answer?</a><span class="rt">20 min</span></div><div class="d">The wider dispute: twelve answers to what the Forms are for.</div></div>
+  </div>
+  <div class="lane d">
+    <div class="hd">IV &middot; Plato&rsquo;s metaphysics</div>
+    <div class="nd"><span class="num">19</span><div class="t"><a href="start-here-reading-guide.html">Entering Plato's Metaphysics &amp; Epistemology</a><span class="rt">25 min</span></div><div class="d">For a newcomer: the books, the traps and a weekend route.</div></div>
+    <div class="nd hot"><span class="num">20</span><div class="t"><a href="note-platos-metaphysics-chapter-1-the-missing-link.html">Plato’s Metaphysics Chapter 1 – The Missing Link</a><span class="rt">55 min</span></div><div class="d">The hub: Chapter 1, the missing link between definition and Form.</div></div>
+    <div class="nd"><span class="num">21</span><div class="t"><a href="master-reading-the-timaeus.html">Reading the Timaeus</a><span class="rt">20 min</span></div><div class="d">Its companion: the one argument for the Forms&rsquo; existence.</div></div>
+    <div class="nd"><span class="num">22</span><div class="t"><a href="definition-form-receptacle.html">Definition, Form, Receptacle</a><span class="rt">9 min</span></div><div class="d">The wrap-up: definition, Form and receptacle on one map.</div></div>
+    <div class="nd"><span class="num">23</span><div class="t"><a href="anthology-platos-metaphysics.html">Plato's Metaphysics</a><span class="rt">1 h</span></div><div class="d">Seven problems in Plato&rsquo;s words and his commentators&rsquo;.</div></div>
+    <div class="nd"><span class="num">24</span><div class="t"><a href="canon-most-cited-articles.html">The canon of articles</a><span class="rt">14 min</span></div><div class="d">Whose articles still have to be answered.</div></div>
+    <div class="nd"><span class="num">25</span><div class="t"><a href="silverman-dialectic-of-essence-reading-guide.html">Allan Silverman · The Dialectic of Essence · Reading guide</a><span class="rt">45 min</span></div><div class="d">Silverman&rsquo;s book, chapter by chapter: reference.</div></div>
+    <div class="nd"><span class="num">26</span><div class="t"><a href="sayre-platos-late-ontology-reading-guide.html">Kenneth M. Sayre · Plato’s Late Ontology · Reading guide</a><span class="rt">45 min</span></div><div class="d">Sayre&rsquo;s book, chapter by chapter: reference.</div></div>
+  </div>
+</div>
+<div class="lanes">
+  <div class="lane e">
+    <div class="hd">V &middot; Development and design</div>
+    <div class="nd"><span class="num">27</span><div class="t"><a href="the-historicity-gate.html">The Historicity Gate</a><span class="rt">3 min</span></div><div class="d">Three minutes on whether Plato can tell us what Socrates thought.</div></div>
+    <div class="nd hot"><span class="num">28</span><div class="t"><a href="review-development-and-design.html">Development and Design</a><span class="rt">2 h 40 min</span></div><div class="d">The hub: zero the chronology, and see what survives.</div></div>
+    <div class="nd"><span class="num">29</span><div class="t"><a href="paper-creaks-unreliably.html">Creaks Unreliably</a><span class="rt">30 min</span></div><div class="d">The chronology part as a paper, and its cost to the papers of project VI.</div></div>
+    <div class="nd"><span class="num">30</span><div class="t"><a href="bromberg-2019-ch1-greek-tragedy-and-the-socratic-tradition.html">Bromberg, &quot;Greek Tragedy and the Socratic Tradition&quot;</a><span class="rt">4 min</span></div><div class="d">One source behind the historicity gate, mapped.</div></div>
+    <div class="nd seed"><span class="num">31</span><div class="t"><a href="master-development-and-design.html">Development and Design: the earlier draft</a><span class="rt">1 h 35 min</span></div><div class="d">Only for the history of the argument; the review supersedes it.</div></div>
+  </div>
+  <div class="lane f">
+    <div class="hd">VI &middot; What justifies the question</div>
+    <div class="nd"><span class="num">32</span><div class="t"><a href="master-how-the-argument-was-built.html">Starting Where Socrates Starts</a><span class="rt">20 min</span></div><div class="d">The research trail: how the question turned into four problems.</div></div>
+    <div class="nd hot"><span class="num">33</span><div class="t"><a href="paper-the-same-question-from-the-beginning.html">The Same Question from the Beginning</a><span class="rt">2 h 15 min</span></div><div class="d">The hub: the merged paper, the version to read and cite.</div></div>
+    <div class="nd seed"><span class="num">34</span><div class="t"><a href="paper-what-justifies-the-question.html">What Justifies the Question?</a><span class="rt">55 min</span></div><div class="d">Its first half as a separate paper, for a shorter read.</div></div>
+    <div class="nd seed"><span class="num">35</span><div class="t"><a href="paper-informative-synonyms.html">Informative Synonyms</a><span class="rt">50 min</span></div><div class="d">Its second half as a separate paper.</div></div>
+    <div class="nd"><span class="num">36</span><div class="t"><a href="sweep-langford-and-the-paradox-of-analysis.html">The Langford Sweep</a><span class="rt">35 min</span></div><div class="d">The literature checked for the paradox of analysis.</div></div>
+    <div class="nd"><span class="num">37</span><div class="t"><a href="note-the-paradox-and-the-regress.html">The Paradox and the Regress</a><span class="rt">13 min</span></div><div class="d">Source note: the paradox&rsquo;s six formulations.</div></div>
+    <div class="nd"><span class="num">38</span><div class="t"><a href="note-the-matrix.html">The Matrix</a><span class="rt">20 min</span></div><div class="d">Source note: the <i>Meno</i> passage and Belnap&rsquo;s matrix.</div></div>
+    <div class="nd"><span class="num">39</span><div class="t"><a href="note-the-determinable.html">The Determinable</a><span class="rt">15 min</span></div><div class="d">Source note: the determinable, a correction to &sect;1.</div></div>
+  </div>
+</div>
+<p><b>Not in the lanes</b>: the two pages in Sinhala (40 and 41 in the table), <span lang="si"><a href="sinhala-elenchus-to-forms.html">එලෙන්කස් සිට ආකෘති දක්වා</a></span> <span class="rt">50 min</span>, the master document of project I, and <span lang="si"><a href="sinhala-vlastos-elenchus.html">ව්ලාස්ටොස්</a></span> <span class="rt">6 min</span>, a study guide to Vlastos&rsquo;s argument. Read them in place of the English pages they render, 2 and 1.</p>
+
+<h2 id="routes"><span class="n">03</span>Routes, by the time you have</h2>
+<p class="lede">Read whole, the corpus runs to about 29 h 45 min. These routes keep the argument at three lengths. Times are worked out from the pages and sections themselves.</p>
+<div class="routes">
+  <div class="gc s1">
+    <div class="h">The short route</div>
+    <div class="sub">The argument in outline</div>
+    
+    <ol><li><a href="the-historicity-gate.html">The Historicity Gate</a></li><li><a href="flowchart-corrected-flow.html">The corrected flow</a>: the chain from elenchus to Forms</li><li><a href="review-socratic-metaphysics.html#leaves">Socratic Metaphysics &sect;18</a>: what the chapter establishes</li><li><a href="note-platos-metaphysics-chapter-1-the-missing-link.html#s01">The Missing Link &sect;01</a>: the chain at a glance</li><li><a href="review-development-and-design.html#stress">Development and Design &sect;01</a>: zero the chronology</li><li><a href="master-how-the-argument-was-built.html">Starting Where Socrates Starts</a></li></ol>
+    <div class="tot">About 50 min of reading</div>
+  </div>
+  <div class="gc s2">
+    <div class="h">The spine</div>
+    <div class="sub">The nine steps of section 01</div>
+    <div class="d">The argument through all six projects, at the depth of its hubs.</div>
+    <ol><li><a href="the-historicity-gate.html">Historicity</a>, <a href="argument-vlastos-elenchus.html">Vlastos</a>, <a href="master-from-elenchus-to-forms.html#atlas">From Elenchus to Forms</a></li><li><a href="review-socratic-metaphysics.html#question">Socratic Metaphysics</a>, <a href="fine-on-the-forms-synthesis.html">Fine</a></li><li><a href="note-platos-metaphysics-chapter-1-the-missing-link.html">The Missing Link</a>, <a href="master-reading-the-timaeus.html">the Timaeus</a></li><li><a href="review-development-and-design.html#stress">Development and Design</a>, <a href="master-how-the-argument-was-built.html">the trail</a>, <a href="paper-the-same-question-from-the-beginning.html">the paper</a></li></ol>
+    <div class="tot">About 6 h of reading</div>
+  </div>
+  <div class="gc s3">
+    <div class="h">Every project, whole</div>
+    <div class="sub">The six hubs and their parts</div>
+    <div class="d">Every page except the earlier drafts, the Sinhala pages and the three book guides, which are read beside their books.</div>
+    <ol><li>Project I <span class="rt">5 h 15 min</span></li><li>Project II <span class="rt">3 h 55 min</span></li><li>Project III <span class="rt">1 h 45 min</span></li><li>Project IV <span class="rt">3 h</span></li><li>Project V <span class="rt">3 h 15 min</span></li><li>Project VI <span class="rt">3 h 55 min</span></li></ol>
+    <div class="tot">About 21 h 10 min of reading</div>
+  </div>
+</div>
+<p>The three book guides add 4 h 20 min, the two earlier drafts of the papers and the earlier draft of the review 3 h 20 min, and the two Sinhala pages 55 min.</p>
+
+<h2 id="threads"><span class="n">04</span>Six threads that cross the projects</h2>
+<p class="lede">The projects were written at different times and rarely cite one another, but the same few problems run through them. These are the places where one project answers another.</p>
+<table>
+  <thead><tr><th style="width:17%">Thread</th><th style="width:47%">Where it appears</th><th>Its sharpest statement</th></tr></thead>
+  <tbody>
+    <tr><td><b>The priority of definition</b></td><td>I (<a href="master-from-elenchus-to-forms.html#irwin95">Irwin answers back</a>: the disavowal rests on it); II (<a href="master-dancy-and-the-threshold.html">Dancy&rsquo;s requirements</a>); IV (<a href="note-platos-metaphysics-chapter-1-the-missing-link.html#s02">step 1 of the chain</a>); VI (<a href="paper-the-same-question-from-the-beginning.html">the merged paper</a>)</td><td>Not false but downstream: before asking whether knowing the definition comes first, ask what entitles anyone to ask for it (VI).</td></tr>
+    <tr><td><b>The <i>Euthyphro</i>&rsquo;s demand</b></td><td>II (<a href="review-socratic-metaphysics.html#texts">the two proof texts</a>, <a href="review-socratic-metaphysics.html#text">the text in four hands</a>); VI (<a href="paper-the-same-question-from-the-beginning.html">aporia at 11b</a>); IV (<a href="anthology-platos-metaphysics.html">why posit Forms at all?</a>)</td><td>Nobody has argued, as a thesis, that the dialogue contains no metaphysical theory (II).</td></tr>
+    <tr><td><b>The <i>Meno</i></b></td><td>I (<a href="master-from-elenchus-to-forms.html#chain">recollection grounds (A)</a>); III (<a href="path-how-to-read-gail-fine.html">the reading path</a>); VI (<a href="note-the-matrix.html">Meno 78d&ndash;79e</a>, <a href="paper-informative-synonyms.html">circularity at 79</a>); II (<a href="dancy-complete-study-guide.html">Dancy on why the Meno matters</a>)</td><td>Vlastos&rsquo;s chain runs through it: the <i>Meno</i> grounds (A) by recollection, and recollection needs Forms (I).</td></tr>
+    <tr><td><b>Separation and two worlds</b></td><td>III (<a href="fine-against-the-two-worlds.html">the two worlds</a>, <a href="compare-white-irwin-fine.html">White&rsquo;s &ldquo;really F&rdquo;</a>); II (<a href="review-socratic-metaphysics.html#vallen">two senses of separation</a>, <a href="review-socratic-metaphysics.html#separation">&sect;28</a>); IV (<a href="note-platos-metaphysics-chapter-1-the-missing-link.html#s06">step 5, the gap</a>)</td><td>Two kinds of entity, not two sealed compartments of the mind (III).</td></tr>
+    <tr><td><b>Chronology</b></td><td>V (<a href="review-development-and-design.html#stress">zero the chronology</a>, <a href="paper-creaks-unreliably.html">Creaks Unreliably</a>); I (<a href="master-from-elenchus-to-forms.html#chain">the developmental chain</a>); V&rarr;VI (<a href="paper-creaks-unreliably.html">what it costs the paper</a>)</td><td>Internal evidence yields an order of dependence, not of composition (V).</td></tr>
+    <tr><td><b>Regress</b></td><td>VI (<a href="paper-the-same-question-from-the-beginning.html">two regresses</a>, <a href="note-the-paradox-and-the-regress.html">the paradox and the regress</a>); IV (<a href="definition-form-receptacle.html">where each regress stops</a>, <a href="anthology-platos-metaphysics.html">participation and the Third Man</a>); II (<a href="review-socratic-metaphysics.html#belnap">the erotetic test</a>)</td><td>On every branch of the wrap-up map, a chain that would run forever ends in something that does not need the next link (IV).</td></tr>
+  </tbody>
+</table>
+<div class="box gold"><h4>The finding that crosses the most projects</h4><p>One step recurs in four projects without any of them naming it in the others: the move from a definition that never fails to an object that exists, separately. Project IV shows Plato asserting it in the middle dialogues and stating it as the conclusion of an argument only in the <i>Timaeus</i> (<a href="note-platos-metaphysics-chapter-1-the-missing-link.html#s06">The Missing Link, step 5</a>). Project I needs it at the last node of Vlastos&rsquo;s chain, where recollection needs Forms. Project II asks whether the <i>Euthyphro</i> already takes it, and project VI asks what entitles anyone to the first half of it, the demand for a definition. Read in this order, the corpus is one long examination of that step.</p></div>
+
+<h2 id="found"><span class="n">05</span>What each project concludes</h2>
+<p class="lede">Each hub&rsquo;s own conclusion, and what it leaves open.</p>
+<table>
+  <thead><tr><th style="width:16%">Project</th><th style="width:48%">Conclusion</th><th>Open</th></tr></thead>
+  <tbody>
+    <tr><td>I &middot; <a href="master-from-elenchus-to-forms.html">The elenchus</a></td><td>Vlastos&rsquo;s chain from elenchus to Forms, with Irwin, Nozick and Fine as its examiners.</td><td>The two nodes where the chain is weakest are marked in the master&rsquo;s own caveat.</td></tr>
+    <tr class="hot"><td>II &middot; <a href="review-socratic-metaphysics.html">Socratic metaphysics</a></td><td>The negative, that the <i>Euthyphro</i> has no metaphysics, has never been defended as a thesis; the two &ldquo;no&rdquo; verdicts share one instrument.</td><td>Where the threshold for &ldquo;having a metaphysics&rdquo; lies (<a href="review-socratic-metaphysics.html#where">&sect;16</a>); real definition, left open (<a href="review-socratic-metaphysics.html#realdef">&sect;30</a>).</td></tr>
+    <tr><td>III &middot; <a href="fine-on-the-forms-synthesis.html">Gail Fine</a></td><td>Forms are explanatory properties, separate only modally, and there are no two worlds.</td><td>Cherniss against Fine on <i>Phaedo</i> 74b&ndash;c (<a href="dispute-what-demand-do-the-forms-answer.html">the dispute</a>).</td></tr>
+    <tr class="hot"><td>IV &middot; <a href="note-platos-metaphysics-chapter-1-the-missing-link.html">Plato&rsquo;s metaphysics</a></td><td>&ldquo;What is F?&rdquo; does not by itself give a Form; existence and separation are argued only at <i>Timaeus</i> 51b&ndash;52a.</td><td>The Timaeus study is a working study and will grow; its open questions are listed (<a href="master-reading-the-timaeus.html#s10">&sect;10</a>).</td></tr>
+    <tr><td>V &middot; <a href="review-development-and-design.html">Development and design</a></td><td>Developmentalism is not derivable from internal evidence alone; the position adopted is a logical-first developmentalism. The historicity gate fails all three tests.</td><td>What is not settled, listed by the review itself (<a href="review-development-and-design.html#unsettled">&sect;32</a>).</td></tr>
+    <tr><td>VI &middot; <a href="paper-the-same-question-from-the-beginning.html">What justifies the question</a></td><td>The priority of definition is not false but downstream; the burden is on its defender to say which terms are exempt from the regress, and why.</td><td>Drafted for submission; the source notes correct and extend &sect;1 and &sect;8.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="notes"><span class="n">06</span>Notes on the corpus</h2>
+<div class="box warn"><h4>Hubs, parts and earlier drafts</h4><p>Three pages are earlier versions of others. <a href="master-development-and-design.html">Development and Design</a> is the earlier draft of <a href="review-development-and-design.html">Development and Design</a>, which adds Nails and Thesleff and reaches the same result; the index shows both, with nearly the same name. <a href="paper-what-justifies-the-question.html">What Justifies the Question?</a> and <a href="paper-informative-synonyms.html">Informative Synonyms</a> are the two halves of <a href="paper-the-same-question-from-the-beginning.html">The Same Question from the Beginning</a> in their earlier, separate form. Four more are parts of a hub: the five-solutions map, the development page, the Nozick&ndash;Fine debate and the corrected flow all reappear inside <a href="master-from-elenchus-to-forms.html">From Elenchus to Forms</a>.</p></div>
+<div class="box"><h4>Guides to books, and the guide to the field</h4><p><a href="dancy-complete-study-guide.html">Dancy · Plato’s Introduction of Forms · Complete study guide</a>, <a href="silverman-dialectic-of-essence-reading-guide.html">Allan Silverman · The Dialectic of Essence · Reading guide</a> and <a href="sayre-platos-late-ontology-reading-guide.html">Kenneth M. Sayre · Plato’s Late Ontology · Reading guide</a> are guides to other scholars&rsquo; books, chapter by chapter; they are read beside the book. <a href="start-here-reading-guide.html">Entering Plato's Metaphysics &amp; Epistemology</a> is a guide to the field&rsquo;s books for a reader new to it; this page is the guide to the documents themselves.</p></div>
+<div class="box"><h4>Formats</h4><p>The four papers and the Socratic Metaphysics review also have PDFs, linked from their cards in the index. <a href="mindmap-elenchus-to-forms.html">From Elenchus to Forms</a> runs full screen and has no banner. The two Sinhala pages are translations for reading, not separate arguments.</p></div>
+
+<h2 id="map"><span class="n">07</span>The whole corpus as a map</h2>
+<p class="lede">Each branch is a project; its leaves are the pages and what each finds. Click a node to open or close it. Drag to pan; hold Ctrl or &#8984; and scroll to zoom.</p>
+
+<p class="printonly"><i>The interactive map is available only in the web version; it reproduces, as a collapsible tree, the structure of the sections above.</i></p>
+<div class="mm bleed" id="mm">
+  <div class="mmbar">
+    <button id="mmFit">Fit</button>
+    <button id="mmAll">Expand all</button>
+    <button id="mmTwo">Two levels</button>
+    <button id="mmIn">+</button>
+    <button id="mmOut">&minus;</button>
+    <button id="mmFull">Full screen</button>
+    <span class="tip" id="mmTip">Scroll the page normally; hold Ctrl or &#8984; to zoom the map.</span>
+  </div>
+  <div class="mmstage" id="mmStage">
+    <svg class="mmsvg" id="mmSvg"></svg>
+    <div class="mmcanvas" id="mmCanvas"></div>
+  </div>
+</div>
+
+<div class="foot">
+  <h4>About this guide</h4>
+  <ul>
+    <li><b>Source</b>: the forty-one documents published here. Every statement in this guide is taken from them, mostly from each page&rsquo;s own summary or conclusion; the guide adds the projects, the order, the routes and the cross-references.</li>
+    <li><b>Model page</b>: the reading order of the Descartes reviews, whose structure, styles and map engine this guide reuses; that series is itself built on the structure of the Socratic Metaphysics review.</li>
+    <li><b>Written</b> 2 December 2026. When a new document is published in this corpus the build lists it at the foot of the table in section 00 until the guide places it.</li>
+    <li><b>Reading times</b> are worked out from the words on each page at about 200 a minute, the pace of careful reading. Tables, maps and diagrams take longer than their word count suggests.</li>
+  </ul>
+</div>
+
+</div>
+<script>
+(function(){
+var DATA = {"t":"τί ἐστι;","s":"Forty-one documents, six projects","c":"root","ch":[{"t":"I · THE ELENCHUS","s":"from refutation to the Forms","c":"c-kh","ch":[{"t":"How Vlastos builds his case","s":"the unstated assumption (A)"},{"t":"From Elenchus to Forms","s":"hub · the chain and its examiners","c":"c-key"},{"t":"Maps and parts","s":"flowchart · five solutions · debate · development"},{"t":"The anthology, 1983–2009","s":"what survives the withdrawal"},{"t":"In Sinhala","s":"the master; a study guide","c":"c-wf"}]},{"t":"II · SOCRATIC METAPHYSICS","s":"what the Euthyphro is committed to","c":"c-vl","ch":[{"t":"Prior and five opponents","s":"hub · the negative never defended","c":"c-key"},{"t":"Dancy and the threshold","s":"the conclusion inside the method"},{"t":"Dancy, chapter by chapter","s":"reference"}]},{"t":"III · GAIL FINE","s":"what the Forms are","c":"c-fi","ch":[{"t":"The reading path","s":"hub · three books, nine stages","c":"c-key"},{"t":"The synthesis","s":"explanatory properties; no two worlds"},{"t":"Method, two worlds, comparisons","s":"Irwin · White · the dispute"}]},{"t":"IV · PLATO’S METAPHYSICS","s":"definition, Form, receptacle","c":"c-ir","ch":[{"t":"The Missing Link","s":"hub · five steps, two claims unargued","c":"c-key"},{"t":"Reading the Timaeus","s":"the one argument for the Forms"},{"t":"Definition, Form, Receptacle","s":"where each regress stops"},{"t":"Guides to the field","s":"start here · anthology · canon · Silverman · Sayre"}]},{"t":"V · DEVELOPMENT AND DESIGN","s":"did Plato change his mind?","c":"c-wf","ch":[{"t":"The Historicity Gate","s":"three tests, all failed"},{"t":"Development and Design","s":"hub · zero the chronology","c":"c-key"},{"t":"Creaks Unreliably","s":"Nails and Thesleff"},{"t":"Bromberg","s":"Socrates before Plato"},{"t":"The earlier draft","s":"superseded by the review","c":"c-neg"}]},{"t":"VI · WHAT JUSTIFIES THE QUESTION","s":"the papers","c":"c-bs","ch":[{"t":"Starting Where Socrates Starts","s":"the research trail"},{"t":"The Same Question from the Beginning","s":"hub · downstream, not false","c":"c-key"},{"t":"Its two halves","s":"earlier drafts","c":"c-neg"},{"t":"Sweep and source notes","s":"Langford · paradox · matrix · determinable"}]},{"t":"THREADS","s":"where one project answers another","c":"c-br","ch":[{"t":"The priority of definition","s":"I · II · IV · VI"},{"t":"The Euthyphro’s demand","s":"II · VI · IV"},{"t":"The Meno","s":"I · III · VI"},{"t":"Separation and two worlds","s":"III · II · IV"},{"t":"Chronology","s":"V · I · VI"},{"t":"Regress","s":"VI · IV · II"}]}]};
+var stage=document.getElementById("mmStage"), canvas=document.getElementById("mmCanvas"),
+    svg=document.getElementById("mmSvg"), panel=document.getElementById("mm");
+var nodes=[], GAPX=52, GAPY=11;
+
+function build(d,parent,depth){
+  var el=document.createElement("div");
+  el.className="mmn "+(d.c||"");
+  el.innerHTML="<span>"+d.t+"</span>"+(d.s?"<span class='sm'>"+d.s+"</span>":"");
+  canvas.appendChild(el);
+  var n={el:el,parent:parent,depth:depth,children:[],collapsed:false};
+  nodes.push(n);
+  if(parent) parent.children.push(n);
+  (d.ch||[]).forEach(function(c){build(c,n,depth+1)});
+  if(n.children.length){
+    var b=document.createElement("span"); b.className="cnt"; b.textContent=n.children.length;
+    el.appendChild(b); n.badge=b;
+    el.addEventListener("click",function(e){e.stopPropagation();n.collapsed=!n.collapsed;layout();});
+  }
+  return n;
+}
+var root=build(DATA,null,0);
+
+function visible(n){ var p=n.parent; while(p){ if(p.collapsed) return false; p=p.parent; } return true; }
+
+function layout(){
+  nodes.forEach(function(n){ n.el.style.display = visible(n) ? "block" : "none"; });
+  var vis=nodes.filter(visible);
+  var colW={};
+  vis.forEach(function(n){ colW[n.depth]=Math.max(colW[n.depth]||0, n.el.offsetWidth); });
+  var colX={}, acc=0, d=0;
+  while(colW[d]!==undefined){ colX[d]=acc; acc+=colW[d]+GAPX; d++; }
+  var cursor=0;
+  (function place(n){
+    var kids = n.collapsed ? [] : n.children;
+    n.x = colX[n.depth]||0;
+    if(!kids.length){ n.y=cursor; cursor += n.el.offsetHeight + GAPY; }
+    else {
+      kids.forEach(place);
+      var f=kids[0], l=kids[kids.length-1];
+      n.y = (f.y + f.el.offsetHeight/2 + l.y + l.el.offsetHeight/2)/2 - n.el.offsetHeight/2;
+    }
+    if(n.badge) n.badge.textContent = n.collapsed ? n.children.length : "−";
+  })(root);
+  var minY=Infinity; vis.forEach(function(n){ if(n.y<minY) minY=n.y; });
+  vis.forEach(function(n){ n.el.style.left=n.x+"px"; n.el.style.top=(n.y-minY+10)+"px"; });
+  var maxX=0,maxY=0;
+  vis.forEach(function(n){ maxX=Math.max(maxX,n.x+n.el.offsetWidth); maxY=Math.max(maxY,n.y-minY+10+n.el.offsetHeight); });
+  W=maxX+20; H=maxY+20;
+  svg.setAttribute("width",W); svg.setAttribute("height",H);
+  var paths="";
+  vis.forEach(function(n){
+    if(!n.parent) return;
+    var p=n.parent, x1=p.x+p.el.offsetWidth, y1=p.y-minY+10+p.el.offsetHeight/2,
+        x2=n.x, y2=n.y-minY+10+n.el.offsetHeight/2, mx=(x1+x2)/2;
+    paths+="<path d='M"+x1+","+y1+" C"+mx+","+y1+" "+mx+","+y2+" "+x2+","+y2+
+           "' fill='none' stroke='currentColor' stroke-width='1.4' opacity='.34'/>";
+  });
+  svg.innerHTML=paths;
+  svg.style.color="var(--ink-3)";
+}
+
+var k=1, tx=0, ty=0, W=0, H=0;
+function apply(){
+  canvas.style.transform="translate("+tx+"px,"+ty+"px) scale("+k+")";
+  svg.style.transform="translate("+tx+"px,"+ty+"px) scale("+k+")";
+  svg.style.transformOrigin="0 0";
+}
+function fit(){
+  var r=stage.getBoundingClientRect();
+  k=Math.max(0.4, Math.min((r.width-30)/W,(r.height-30)/H,1.15));
+  if(!isFinite(k)||k<=0) k=0.6;
+  tx=(r.width-W*k)/2; ty=(r.height-H*k)/2; apply();
+}
+var dx=0,dy=0,down=false;
+stage.addEventListener("mousedown",function(e){down=true;dx=e.clientX-tx;dy=e.clientY-ty;stage.classList.add("drag");});
+window.addEventListener("mouseup",function(){down=false;stage.classList.remove("drag");});
+window.addEventListener("mousemove",function(e){ if(!down) return; tx=e.clientX-dx; ty=e.clientY-dy; apply(); });
+stage.addEventListener("wheel",function(e){
+  if(!panel.classList.contains("full") && !e.ctrlKey && !e.metaKey) return;
+  e.preventDefault();
+  var f = e.deltaY<0 ? 1.12 : 1/1.12, nk=Math.min(2.6,Math.max(0.16,k*f));
+  var r=stage.getBoundingClientRect(), mx=e.clientX-r.left, my=e.clientY-r.top;
+  tx=mx-(mx-tx)*(nk/k); ty=my-(my-ty)*(nk/k); k=nk; apply();
+},{passive:false});
+
+function setAll(v,maxDepth){
+  nodes.forEach(function(n){ if(n.children.length) n.collapsed = (maxDepth===undefined)? v : (n.depth>=maxDepth); });
+  layout();
+}
+document.getElementById("mmFit").onclick=function(){layout();fit();};
+document.getElementById("mmAll").onclick=function(){setAll(false);fit();};
+document.getElementById("mmTwo").onclick=function(){setAll(true,2);fit();};
+document.getElementById("mmIn").onclick=function(){k=Math.min(2.6,k*1.18);apply();};
+document.getElementById("mmOut").onclick=function(){k=Math.max(0.16,k/1.18);apply();};
+var bFull=document.getElementById("mmFull");
+bFull.onclick=function(){
+  var f=panel.classList.toggle("full");
+  bFull.classList.toggle("on",f);
+  bFull.textContent = f ? "Close" : "Full screen";
+  document.getElementById("mmTip").textContent = f
+    ? "Scroll to zoom · drag to pan · Esc or Close to return to the document."
+    : "Scroll the page normally; hold Ctrl or ⌘ to zoom the map.";
+  setTimeout(function(){layout();fit();},30);
+};
+window.addEventListener("keydown",function(e){ if(e.key==="Escape" && panel.classList.contains("full")) bFull.click(); });
+var rt; window.addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(function(){layout();fit();},120); });
+
+setAll(true,1);
+layout(); fit();
+})();
+</script>
+<script>
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&]notes=on(&|$)/.test(q)) localStorage.setItem('lyceum-notes', 'on');
+    if (/[?&]notes=off(&|$)/.test(q)) localStorage.removeItem('lyceum-notes');
+    if (localStorage.getItem('lyceum-notes') !== 'on') return;
+  } catch (e) { return; }
+  var c = document.createElement('script');
+  c.type = 'application/json'; c.className = 'js-hypothesis-config';
+  c.textContent = JSON.stringify({ openSidebar: false, showHighlights: 'always' });
+  document.head.appendChild(c);
+  var s = document.createElement('script');
+  s.src = 'https://hypothes.is/embed.js'; s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

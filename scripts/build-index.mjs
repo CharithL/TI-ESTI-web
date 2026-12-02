@@ -15,6 +15,7 @@ import { readdirSync, statSync, mkdirSync, copyFileSync, cpSync, readFileSync, w
 import { join, basename, extname, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tidyQuestions } from './tidy-questions.mjs';
+import { guideItem } from './reading-guide.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -298,6 +299,14 @@ const TAG = n => {
   return ['REVIEW','PAPER','MASTER','NOTE','SWEEP','ANTHOLOGY','START-HERE','PATH','CANON','MAP','MINDMAP','FLOWCHART','COMPARE','DEBATE','DISPUTE','DEVELOPMENT','METHOD','ARGUMENT','FINE','SINHALA'].includes(t) ? t : null;
 };
 
+/* The reading guide to the whole corpus: a page written for the site, not taken
+ * from the library, so ALLOW does not apply to it. Its content is scripts/
+ * reading-guides/<GUIDE>.mjs; scripts/reading-guide.mjs renders it and counts the
+ * words of the documents being published, so its reading times follow them. It
+ * heads the index in a group of its own ("Start here"), is not counted among the
+ * documents, and gets no redirect stub, since it never lived at the root. */
+const GUIDE = 'plato';
+
 /* ------------------------------------------------------------------ */
 
 const dec = s => s
@@ -398,7 +407,7 @@ function collect() {
  * a group not listed anywhere joins the last scene. Files: scripts/assets/scene/. */
 const SCENES = [
   { img: 'alcibiades', caption: 'François-André Vincent, Alcibiades Being Taught by Socrates, 1776',
-    groups: ['review', 'paper', 'master', 'note', 'sweep', 'guide', 'map', 'other'] },
+    groups: ['start', 'review', 'paper', 'master', 'note', 'sweep', 'guide', 'map', 'other'] },
 ];
 
 /* Depth by parallax: the painting is shown as three layers cut from the same file
@@ -598,13 +607,22 @@ transition:background-color .2s,color .2s}
 `;
 
 function render(items) {
+  /* a page that names its own group (the reading guide) comes first, in that
+   * group; every other document falls into GROUPS as before */
+  const lead = [];
   const groups = GROUPS.map(g => ({ ...g, items: [] }));
   for (const it of items) {
+    if (it.group) {
+      let g = lead.find(x => x.key === it.group.key);
+      if (!g) lead.push(g = { ...it.group, items: [] });
+      g.items.push(it);
+      continue;
+    }
     const g = groups.find(g => g.test(it.name));
     g.items.push(it);
   }
-  const live = groups.filter(g => g.items.length);
-  const total = items.length;
+  const live = [...lead, ...groups].filter(g => g.items.length);
+  const total = items.filter(it => !it.guide).length;   // the documents; the guide is not one of them
   const credits = items.map(it => artFor(it.slug)).filter(Boolean);
 
   const card = (it, i, g) => `
@@ -719,8 +737,9 @@ ${sceneHtml}
 console.log(`source : ${SOURCE}`);
 console.log(`output : ${OUT}${DRY ? '  (dry run — nothing written)' : ''}\n`);
 
-const items = collect();
-if (!items.length) { console.error('No documents matched the allowlist. Check --source.'); process.exit(1); }
+const docs = collect();
+if (!docs.length) { console.error('No documents matched the allowlist. Check --source.'); process.exit(1); }
+const items = [await guideItem(GUIDE, docs, it => it.xform ? it.xform.html : readFileSync(it.src, 'utf8')), ...docs];
 
 for (const it of items) {
   console.log(`  ${it.tag ? it.tag.padEnd(11) : '           '} ${it.out.padEnd(46)} ${String(Math.round(it.bytes / 1024)).padStart(4)} KB${it.pdf ? '  +pdf' : ''}`);
@@ -741,7 +760,7 @@ if (!DRY) {
   }
   for (const it of items) {
     const dest = join(OUT, it.out);
-    let html = it.xform ? it.xform.html : null;
+    let html = it.html ?? (it.xform ? it.xform.html : null);
     if (it.xform) console.log(`  stripped ${it.xform.removed} portrait block(s) from ${it.out}`);
 
     const art = NO_BANNER.has(it.slug) ? null : artFor(it.slug);
@@ -765,8 +784,8 @@ if (!DRY) {
   writeFileSync(join(OUT, 'index.html'), render(items), 'utf8');
   writeFileSync(join(SITE, '.nojekyll'), '', 'utf8');  // GitHub Pages: serve files starting with _
 
-  for (const it of items) writeFileSync(join(SITE, it.out), STUB(it.slug), 'utf8');
-  console.log(`  ${items.length} redirect stubs written at the old root addresses`);
+  for (const it of docs) writeFileSync(join(SITE, it.out), STUB(it.slug), 'utf8');
+  console.log(`  ${docs.length} redirect stubs written at the old root addresses`);
 
   /* Design assets for the index (the hero image and the card artworks) live in
    * scripts/assets/. They are part of the site, not the library, so ALLOW does

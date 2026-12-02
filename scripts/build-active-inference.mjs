@@ -17,7 +17,7 @@
 import { readdirSync, statSync, mkdirSync, copyFileSync, cpSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join, basename, extname, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { stripEditNotes } from './strip-edit-notes.mjs';
+import { tidyQuestions } from './tidy-questions.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -834,7 +834,7 @@ if (!DRY) {
       else console.warn(`     ! ${it.out}: no <body> or </style> to anchor a banner — published without one`);
     }
 
-    html = stripEditNotes(html ?? readFileSync(it.src, 'utf8'));   // no spelling or grammar edit notes on the site (the author's request)
+    html = tidyQuestions(html ?? readFileSync(it.src, 'utf8'));   // Charith's questions without edit notes or answer limits (the author's request)
     html = addNotes(html);
     if (html !== null) writeFileSync(dest, html, 'utf8');
     else copyFileSync(it.src, dest);                 // verbatim

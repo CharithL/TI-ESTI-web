@@ -549,8 +549,8 @@ linear-gradient(0deg,rgba(221,153,51,.1),rgba(221,153,51,.1))}
 .hero h1{margin:0;font:700 clamp(4.4rem,15vw,13rem)/.92 var(--serif);letter-spacing:-.005em;
 color:#fbf2e3;text-shadow:0 4px 44px rgba(0,0,0,.6);white-space:nowrap}
 .hero h1 .q{font-weight:400;color:#e8b27a}
-.gloss{display:flex;align-items:center;justify-content:center;gap:16px;margin:22px 0 0;
-font:700 12.5px/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:#e8b27a;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.gloss{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0 0;
+font:700 19px/1.15 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#e8b27a;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .gloss::before,.gloss::after{content:"";width:44px;height:1px;background:#e8b27a}
 .gloss i{font:italic 400 1.45rem/1 var(--serif);letter-spacing:0;text-transform:none;color:#ecdcc3}
 .credit{position:absolute;right:18px;bottom:12px;margin:0;font:400 10.5px/1.3 var(--sans);
@@ -645,7 +645,8 @@ transition:background-color .2s,color .2s}
 .hero{min-height:clamp(600px,94vh,860px)}
 .hero-in{padding:0 20px 46px}
 .hero h1{font-size:min(26vw,11rem)}
-.gloss{gap:12px;letter-spacing:.26em}.gloss::before,.gloss::after{width:28px}.gloss i{font-size:1.2rem}
+/* on a narrow screen the two halves stack, so "of an abstract theory" keeps one line */
+.gloss{flex-direction:column;gap:10px;font-size:15px;letter-spacing:.2em}.gloss::before,.gloss::after{width:28px}.gloss i{font-size:1.2rem}
 .credit{right:12px;bottom:8px}
 .wrap{padding:44px 18px 40px}
 .scene > .wrap{padding-top:4px;padding-bottom:80px}

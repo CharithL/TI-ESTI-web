@@ -70,7 +70,7 @@ export default {
         { slug: AF, sub: 'Study guide &middot; the book chapter by chapter', line: 'How can thought know a reality that does not depend on thought? Meillassoux&rsquo;s answer, chapter by chapter: start from claims about a world before life, and make contingency itself the absolute.' },
         { slug: IC, sub: 'Dialogue &middot; 27 exchanges, 27 September &ndash; 1 October 2026', line: 'A dialogue that finds Meillassoux&rsquo;s argument resting on two steps: turning &ldquo;for all we know it could be otherwise&rdquo; into &ldquo;it really can be otherwise&rdquo;, and generalising from my death to everything. It ends with the brain that sees itself.' },
         { slug: CM, hot: true, sub: 'Argument &middot; five premises, five arguments, four appendices', line: 'Grant the correlationist a moment of pure awareness and he still needs a carrier, which no moment gives and the evidence says is physical, to know anything about it afterwards. A standoff, not a refutation: his circle has a physical circle inside it.' },
-        { slug: HP, sub: 'Conversation &middot; questions 18&ndash;43, on Chalmers', line: 'Chalmers starts inside the epistemological horizon and leaves it by trusting memory and report, which makes him a test case for the carrier argument rather than an ally of the correlationist.' },
+        { slug: HP, sub: 'Conversation &middot; questions 18&ndash;60, on Chalmers and on how the brain carries experience', line: 'Chalmers starts inside the epistemological horizon and leaves it by trusting memory and report, which makes him a test case for the carrier argument rather than an ally of the correlationist. The December sections add how spikes carry a sense, the causal argument for physicalism, and how a warped map in V1 yields a round circle.' },
       ] },
     ],
   },
@@ -93,7 +93,7 @@ ${h.lanes([
     { n: 7, slug: AF, d: `<i>After Finitude</i> chapter by chapter, with its argument made explicit and its limits marked. Read it first: the next three argue with it.` },
     { n: 8, slug: IC, d: `A dialogue in eight parts. ${h.a(IC, 'Taking stock', 'part-4-t')} names the two steps the argument rests on; ${h.a(IC, 'the brain that sees itself', 'part-7-t')} turns the circle into neuroscience.` },
     { n: 9, slug: CM, hot: true, d: `The argument the dialogue led to: the premises at a glance (${L(h, CM, 3)}), five arguments, and where it stands (${L(h, CM, 17)}).` },
-    { n: 10, slug: HP, d: `Chalmers read against page 9: inside the horizon (${h.a(HP, 'C7', 'ch7')}), and what the page proposes (${h.a(HP, 'C10', 'ch10')}).` },
+    { n: 10, slug: HP, d: `Chalmers read against page 9: inside the horizon (${h.a(HP, 'C7', 'ch7')}), and what the page proposes (${h.a(HP, 'C10', 'ch10')}). Then, from December, how spikes carry a sense (${h.a(HP, 'C11', 'ch11')}), the causal argument for physicalism (${h.a(HP, 'C15', 'ch15')}) and the round circle seen through a warped map (${h.a(HP, 'C16', 'ch16')}).` },
   ] },
 ])}
 ${h.box('Where the two lines meet', `<p>The posit line ends on a question it cannot settle from inside the philosophy of science: why a pattern keeps holding in the next case, at every level (${L(h, PP, 3)}, ${L(h, PP, 4)}). Its link to Meillassoux, page 5 finds, &ldquo;runs through groundlessness, not multiplicity&rdquo;. That is the question of <i>After Finitude</i>&rsquo;s fourth chapter, Hume&rsquo;s problem, and the second line starts from the book.</p>`, 'gold')}
@@ -170,6 +170,7 @@ ${h.table([['Conclusion', '40%'], ['Where', '12%'], ['Status', '']], [
   [`What survives every level of the vat tower is a role, anchored by the eating itself`, `6, ${L(h, VT, 1)}`, `Stands; reversing the tower strengthens the case for the anchor (${L(h, VT, 4)}).`],
   { hot: true, cells: [`Knowledge of any moment of awareness needs a carrier that no moment gives, and the carrier is physical`, `9, ${L(h, CM, 17)}`, `A1, A2 and the structure of A3 follow from the premises; P5 is strongly supported by evidence; the &ldquo;for us&rdquo; standoff is open.`] },
   [`Chalmers is a test case for A1, not an ally of the correlationist`, `10, ${h.a(HP, 'C10', 'ch10')}`, `With changes proposed for the article&rsquo;s Parts One to Six.`],
+  [`Evidence that changing the brain changes experience secures dependence, not identity; the step to identity needs the causal argument or the best explanation of the correlations`, `10, ${h.a(HP, 'C15', 'ch15')}`, `Proposed for the article&rsquo;s &sect;14&ndash;15 (${h.a(HP, 'C17', 'ch17')}), not adopted.`],
 ])}`,
     },
     {
@@ -177,7 +178,7 @@ ${h.table([['Conclusion', '40%'], ['Where', '12%'], ['Status', '']], [
       html: h => `
 ${h.box('Names', `<p>The corpus takes its name from page 5, whose file is <i>anatomy-of-an-abstract-theory.html</i>; the page itself is titled <i>Posits, Prediction and What Keeps a Pattern Holding</i>. Page 4&rsquo;s full title is <i>The Demotion of Prediction and the Deflation of the Noumenon</i>.</p>`)}
 ${h.box('Proposals not yet in the argument', `<p>Page 9 ends with appendices: on retention and the span of the present (M), a test that blocks the parts of an experience and their joining (R), proposals from November for rewording its premises and arguments, with an assessment of 9 November (S), and neuroscience notes (N). The proposals in S are marked as proposals in the argument&rsquo;s own sections, as at ${L(h, CM, 17)}.</p>`)}
-${h.box('Numbering', `<p>Page 10 numbers its questions 18&ndash;43, continuing from the seventeen answered in the article; page 1 numbers its exchanges 1&ndash;23 after leaving out one exchange written in Sinhala.</p>`)}`,
+${h.box('Numbering', `<p>Page 10 numbers its questions 18&ndash;60, continuing from the seventeen answered in the article; page 1 numbers its exchanges 1&ndash;23 after leaving out one exchange written in Sinhala.</p>`)}`,
     },
   ],
 

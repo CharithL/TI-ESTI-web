@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Controller Is Me? — World Model, HCWM 3.2R to 3.32</title>
+<meta name="description" content="Part 4 of the World Model series: monitors of frozen recurrent controllers, transfer between them, and learning to identify the active controller by predicting ordinary actions.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* result labels */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+
+  /* charts and diagrams */
+  .ax a.src{margin-left:9px;font:600 12.4px/1.5 var(--sans);white-space:nowrap}
+  .fig .b1{fill:var(--br)} .fig .b0{fill:var(--ink-3);opacity:.5}
+  .fig .b2{fill:var(--br-bg);stroke:var(--br);stroke-width:1.4}
+  .fig .grid{stroke:var(--rule);stroke-width:1}
+  .fig .base{stroke:var(--ink-3);stroke-width:1}
+  .fig .ref{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4}
+  .fig .l{font-size:13px;fill:var(--ink-2)} .fig .l.on{font-weight:700;fill:var(--ink)}
+  .fig .v{font-size:13px;font-weight:600;fill:var(--ink)}
+  .fig .nd{fill:var(--panel);stroke:var(--ink-3);stroke-width:1.4}
+  .fig .nd.on{fill:var(--br-bg);stroke:var(--br);stroke-width:2}
+  .fig .nd.bad{fill:var(--neg-bg);stroke:var(--neg);stroke-width:2}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6} .fig .ar.d{stroke-dasharray:5 4}
+  .fig .ahp{fill:var(--ink-3)}
+  .fig .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;font:400 12.8px/1.4 var(--sans);color:var(--ink-2)}
+  .fig .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .fig .key .k-1{background:var(--br)} .fig .key .k-0{background:var(--ink-3);opacity:.5} .fig .key .k-2{background:var(--br-bg);box-shadow:inset 0 0 0 1.4px var(--br)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">World Model</span> <span class="ch">Part 4 &middot; HCWM 3.2R to 3.32</span> <span class="nm">Which Controller Is Me?</span></h1>
+  <p class="sub">Eighteen studies of a monitor watching two controllers: how it learned to say which one was acting, and why that proved to be worth so little.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">A network that only predicts what happens next learns, without being told, to track which of two controllers is acting. Payoff alone barely teaches it. And knowing the answer hardly improves its choices.</p>
+  <p>The question of <a href="03-self-or-world.html">the last page</a> is narrowed here to one that evidence can settle. Two controllers face the same world and only one drives the outcome. A learner sees the shared history and must favour the one that is active.</p>
+  <p>The controllers are small recurrent networks trained in HCWM 3.1 and then frozen, on two tasks called majority and parity. Every number in this part comes from the same 24 of them, grouped in pairs. The repository&rsquo;s stake in this is what it calls Level 9, an independently emerged, integrated model of oneself. Every study here reports it as unverified.</p>
+</div>
+
+<div class="cav"><b>How to read the results.</b> Everything here is a computer simulation. The label beside each question gives the outcome: <span class="ev s">Held</span> the main result came out as claimed, <span class="ev c">Mixed</span> some of the tests passed, <span class="ev o">Failed</span> the main test was missed, <span class="ev e">Exact calculation</span> the result is arithmetic rather than a trained learner. Fifty per cent is guessing throughout, unless the page says otherwise.</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The questions</div>
+  <ol>
+    <li><a href="#d1"><b>D1</b>A monitor for a frozen mind</a></li>
+    <li><a href="#d2"><b>D2</b>Finding out who is acting</a></li>
+    <li><a href="#d3"><b>D3</b>When the two would do opposite things</a></li>
+    <li><a href="#d4"><b>D4</b>Learning by predicting</a></li>
+    <li><a href="#d5"><b>D5</b>Why the series stopped</a></li>
+    <li><a href="#limits"><b>D6</b>What this leaves open</a></li>
+    <li><a href="#sources"><b>&middot;</b>Sources</a></li>
+  </ol>
+</nav>
+
+<h2 id="d1"><span class="n">D1</span>A monitor for a frozen mind</h2>
+<p class="lede">Can a second network read a first one well enough to know what it is about to do?</p>
+
+<div class="ax" id="e3x"><span class="lb">HCWM 3.15</span><span class="st">With every visible sign held equal, can a monitor tell which hidden state will answer differently?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314">code and results</a></div>
+<div class="ans">
+  <p>Small recurrent controllers were trained and then frozen. A separate monitor could read their hidden units. The reconstructed studies 3.2R to 3.14 kept finding that some simpler policy explained the monitor&rsquo;s success, so 3.15 built pairs in which every visible score was identical and only the hidden state differed.</p>
+  <p>A policy using the scores alone must get 50% there. The monitor got <b>61 to 62%</b>: it was using something hidden. But the target was 70%, and a direct policy with the same inputs reached 58.6 to 60.1%.</p>
+</div>
+<div class="ax" id="e316"><span class="lb">HCWM 3.16</span><span class="st">Does the monitor understand the next controller it meets?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study316">code and results</a></div>
+<div class="ans">
+  <p>Moved to a separately trained partner, it failed 22 of 24 criteria. On the decisive cases about answers it scored 35 to 39%, below chance, as it would if it were still predicting the controller it had grown up with.</p>
+</div>
+<div class="ax" id="e317"><span class="lb">HCWM 3.17</span><span class="st">Why did it fail?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study317">code and results</a></div>
+<div class="ans">
+  <p>Renumbering the units of a familiar controller, which changes nothing about its behaviour, cost the monitor 11.7 to 15.4 points. It had learned <i>which wire means what</i> in one particular brain. Lining up the two brains by simple regression was not enough to fix it.</p>
+</div>
+<div class="ax" id="e318"><span class="lb">HCWM 3.18</span><span class="st">Can a map for each controller repair it?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study318">code and results</a></div>
+<div class="ans">
+  <p>Yes, by design: a small map from each controller&rsquo;s own hidden units to its own ordinary scores. With it, accuracy on partners rose to between 93.0 and 98.8%. With the other controller&rsquo;s map it was 48 to 50%.</p>
+</div>
+<div class="ax" id="e319"><span class="lb">HCWM 3.19</span><span class="st">Can the repair do with less?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study319">code and results</a></div>
+<div class="ans">
+  <p>The maps could be fitted from the short warm-up each controller already had, with accuracy of 87 to 95% on fresh cases. All 28 criteria passed, twice. The repository calls this engineering and says so: the system was given the solution.</p>
+</div>
+
+<h2 id="d2"><span class="n">D2</span>Finding out who is acting</h2>
+<p class="lede">Take away the labels. Two controllers run side by side, and only one of them drives the outcome.</p>
+
+<div class="ax" id="e320"><span class="lb">HCWM 3.20</span><span class="st">Can a selector learn which controller is active and which map belongs to it?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study320">code and results</a></div>
+<div class="ans">
+  <p>After 16 steps with reliable movement feedback it got both right on <b>98.85%</b> of episodes, for controllers it had never trained on. With the past answers shuffled it fell to 50.23%.</p>
+</div>
+<div class="ax" id="e321"><span class="lb">HCWM 3.21</span><span class="st">And when the movement signal is missing or false?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study321">code and results</a></div>
+<div class="ans">
+  <p>Without any movement signal it managed 59.01% from past answers alone. With a single false signal at the end it was right only 2.58% of the time: it believed the last thing it was told. Controllers here switched often, so that trust was partly reasonable.</p>
+</div>
+<div class="ax" id="e322"><span class="lb">HCWM 3.22</span><span class="st">Can it learn to weigh a signal by how reliable it has been?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study322">code and results</a></div>
+<div class="ans">
+  <p>The first attempt learned to ignore movement altogether and stayed at 60.60%, while a plain count of recent matches scored 94.99%.</p>
+</div>
+<div class="ax" id="e323"><span class="lb">HCWM 3.23</span><span class="st">And with a richer way to combine evidence?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study323">code and results</a></div>
+<div class="ans">
+  <p>Accuracy rose to 90.31% even with the movement signal inverted throughout. The simple count still led, at 94.98%.</p>
+</div>
+
+<h2 id="d3"><span class="n">D3</span>When the two would do opposite things</h2>
+<p class="lede">The decisive cases: predicting &ldquo;a typical controller&rdquo; is useless if you do not know which one you are.</p>
+
+<div class="ax" id="e324"><span class="lb">HCWM 3.24</span><span class="st">Without supplied maps, whose response is being predicted?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study324">code and results</a></div>
+<div class="ans">
+  <p>The learner could predict how an intervention changes a typical controller. Where the two controllers would react in opposite directions it was at chance, 50.2 to 50.5%.</p>
+</div>
+<div class="ax" id="e325"><span class="lb">HCWM 3.25</span><span class="st">Is identity the missing piece?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study325">code and results</a></div>
+<div class="ans">
+  <p>When the evaluator supplied the identity, answers on those cases rose from about 53 and 51% to <b>76.94</b> and 72.31%. The knowledge was in the evidence, waiting for someone to say which stream to read.</p>
+</div>
+<div class="ax" id="e326"><span class="lb">HCWM 3.26</span><span class="st">Would a record of past action scores help?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study326">code and results</a></div>
+<div class="ans">
+  <p>With longer records, identification rose from 52.53 to 79.29%. A fixed eight-step counter got 84.52%.</p>
+</div>
+<div class="ax" id="e327"><span class="lb">HCWM 3.27</span><span class="st">Does stronger survival pressure discover it?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study327">code and results</a></div>
+<div class="ans">
+  <p>Penalising errors in just these cases nudged evolved selectors from 58.89 to 62.34%, short of the target. The counter got 84.61%.</p>
+</div>
+<div class="ax" id="e328"><span class="lb">HCWM 3.28</span><span class="st">Can a recurrent network learn it from reward alone?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study328">code and results</a></div>
+<div class="ans">
+  <p>The same network reached 53.49% when taught by payoff and 85.28% when told the identities in training. The information and the capacity were there. The lesson was too faint.</p>
+</div>
+
+<h2 id="d4"><span class="n">D4</span>Learning by predicting</h2>
+<p class="lede">A better teacher than reward turned out to be free.</p>
+
+<div class="ax" id="e329"><span class="lb">HCWM 3.29</span><span class="st">What if the network just predicts what happens next?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study329">code and results</a></div>
+<div class="ans">
+  <p>It was asked, at every step, to predict the ordinary next answer, before seeing it. No identities and no labels. Its hidden state came to track the active controller at <b>86.48%</b>, against 53.70% for the same network taught by final payoff.</p>
+  <p>And the state was doing the work. When the final state was replaced by one from a history in which the other controller had been active, with everything visible left alone, identification fell to 13.53%: it now named the other controller.</p>
+</div>
+<figure class="fig">
+  <div class="key"><span><i class="k-1"></i>The prediction-trained network</span><span><i class="k-0"></i>Comparisons</span><span><i class="k-2"></i>Ideal</span></div>
+  <div class="tw"><svg viewBox="0 0 900 248" role="img" aria-label="Naming the active controller: Filter that knows the simulator&amp;rsquo;s laws 92.25%; Predicting every ordinary response 86.48%; Fixed eight-step counter 84.54%; Predicting only the last response 84.18%; Learning from the final payoff 53.70%; State taken from an opposite history 13.53%">
+    <text class="h" x="314" y="18">Naming the active controller</text>
+    <line class="grid" x1="314.0" y1="30" x2="314.0" y2="220"/><text class="s" x="314.0" y="236" text-anchor="middle">0%</text>
+    <line class="grid" x1="830.0" y1="30" x2="830.0" y2="220"/><text class="s" x="830.0" y="236" text-anchor="middle">100%</text>
+    <g><title>Filter that knows the simulator&amp;rsquo;s laws: 92.25%</title><rect x="0" y="33" width="900" height="30" fill="transparent"/><text class="l" x="300" y="53" text-anchor="end">Filter that knows the simulator&rsquo;s laws</text><path class="b2" d="M314 39h472.0q4 0 4 4v10q0 4 -4 4h-472.0z"/><text class="v" x="798.0" y="53">92.25%</text></g>
+    <g><title>Predicting every ordinary response: 86.48%</title><rect x="0" y="63" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="83" text-anchor="end">Predicting every ordinary response</text><path class="b1" d="M314 69h442.2q4 0 4 4v10q0 4 -4 4h-442.2z"/><text class="v" x="768.2" y="83">86.48%</text></g>
+    <g><title>Fixed eight-step counter: 84.54%</title><rect x="0" y="93" width="900" height="30" fill="transparent"/><text class="l" x="300" y="113" text-anchor="end">Fixed eight-step counter</text><path class="b0" d="M314 99h432.2q4 0 4 4v10q0 4 -4 4h-432.2z"/><text class="v" x="758.2" y="113">84.54%</text></g>
+    <g><title>Predicting only the last response: 84.18%</title><rect x="0" y="123" width="900" height="30" fill="transparent"/><text class="l" x="300" y="143" text-anchor="end">Predicting only the last response</text><path class="b0" d="M314 129h430.4q4 0 4 4v10q0 4 -4 4h-430.4z"/><text class="v" x="756.4" y="143">84.18%</text></g>
+    <g><title>Learning from the final payoff: 53.70%</title><rect x="0" y="153" width="900" height="30" fill="transparent"/><text class="l" x="300" y="173" text-anchor="end">Learning from the final payoff</text><path class="b0" d="M314 159h273.1q4 0 4 4v10q0 4 -4 4h-273.1z"/><text class="v" x="599.1" y="173">53.70%</text></g>
+    <g><title>State taken from an opposite history: 13.53%</title><rect x="0" y="183" width="900" height="30" fill="transparent"/><text class="l" x="300" y="203" text-anchor="end">State taken from an opposite history</text><path class="b0" d="M314 189h65.8q4 0 4 4v10q0 4 -4 4h-65.8z"/><text class="v" x="391.8" y="203">13.53%</text></g>
+    <line class="ref" x1="572.0" y1="30" x2="572.0" y2="220"/><text class="s" x="572.0" y="236" text-anchor="middle">50%, guessing</text>
+    <line class="base" x1="314" y1="30" x2="314" y2="220"/>
+  </svg></div>
+  <figcaption>HCWM 3.29, fresh episodes; 50% is guessing.</figcaption>
+</figure>
+<div class="ax" id="e330"><span class="lb">HCWM 3.30</span><span class="st">Does it cope when the rules of the world change?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study330">code and results</a></div>
+<div class="ans">
+  <p>Frozen, it kept its 86.28% in familiar conditions and fell to 62.60% when the sensor began to flip more often than the controller. A rule that just kept the last match got 82.91% there.</p>
+</div>
+<div class="ax" id="e331"><span class="lb">HCWM 3.31</span><span class="st">Can one learner adapt to that change as it lives?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study331">code and results</a></div>
+<div class="ans">
+  <p>With its weights fixed and only its internal state free to move, a new learner went from 66.27% at the moment of a hidden change to <b>90.03%</b> after six informative observations. At the final test it led a simple adaptive rule by 85.38 to 80.40%.</p>
+</div>
+
+<h2 id="d5"><span class="n">D5</span>Why the series stopped</h2>
+<p class="lede">Knowing who is acting turned out not to be worth much.</p>
+
+<div class="ax" id="e332"><span class="lb">HCWM 3.32</span><span class="st">Does better tracking lead to better choices?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study332">code and results</a></div>
+<div class="ans">
+  <p>The learner identified the active controller 5 points more often than the simple rule. Its choices improved by <b>0.117%</b> of the available reward, against a target of 3%. Knowing which controller was active was not the bottleneck; knowing what each intervention would do was. The repository stopped the series here, and turned to agents that choose their own evidence.</p>
+</div>
+<p class="pull">It knew who was acting. It hardly mattered.</p>
+
+
+<h2 id="limits"><span class="n">D6</span>What this leaves open</h2>
+<p><b>Self-tracking by prediction is real, and modest.</b> 3.29 and 3.31 are the page&rsquo;s best results: a hidden state that follows the active controller, moves behaviour when transplanted, and adapts to an unannounced change. An eight-step counter does nearly as well in familiar conditions.</p>
+<p><b>The learner was still handed both sides.</b> It received the action scores of both controllers, neatly separated. It learned to say which stream was live. It did not discover that it had a stream of its own.</p>
+
+<div class="reads">
+  <a class="rc" href="03-self-or-world.html"><span class="rk">Before this &middot; HCWM 2.0 to 2.3</span><span class="rt">Self or World?</span><span class="rd">Can an agent tell a fault in itself from a change outside? First, whether the question can be asked.</span></a>
+  <a class="rc nx" href="05-choosing-what-to-check.html"><span class="rk">Next &middot; HCWM 3.33 to 3.44</span><span class="rt">Choosing What to Check</span><span class="rd">Paid checks, false memories that agree with each other, and faults that look identical.</span></a>
+  <a class="rc bk" href="reading-order.html"><span class="rk">The guide</span><span class="rt">The reading order</span><span class="rd">The order, three routes, the terms, and where every question stands.</span></a>
+</div>
+
+<div class="foot" id="sources">
+  <h4>Sources</h4>
+  <ul>
+    <li><a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314">HCWM 3.2R to 3.15</a> and the archive of 2.6 to 3.1; HCWM <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study316">3.16</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study317">3.17</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study318">3.18</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study319">3.19</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study320">3.20</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study321">3.21</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study322">3.22</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study323">3.23</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study324">3.24</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study325">3.25</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study326">3.26</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study327">3.27</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study328">3.28</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study329">3.29</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study330">3.30</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study331">3.31</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study332">3.32</a>.</li>
+    <li>All links go to <a href="https://github.com/CharithL/World-model">CharithL/World-model</a> as it stood on 17 December 2026 (commit <a href="https://github.com/CharithL/World-model/commit/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd"><code>821ddcb</code></a>), so the numbers here and the files behind them stay together. The experiments are Charith&rsquo;s; this page is a summary written from their published results on 27 December 2026. No simulation was rerun for it.</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,34 +1,35 @@
 {
  "01-the-shape-of-a-world": {
-  "caption": "Johannes Vermeer, Young Woman with a Water Pitcher, about 1662",
-  "source": "https://www.metmuseum.org/art/collection/search/437881"
+  "caption": "Philip James de Loutherbourg, Coalbrookdale by Night, 1801",
+  "source": "https://commons.wikimedia.org/wiki/File:Philipp_Jakob_Loutherbourg_d._J._002.jpg"
  },
  "02-when-learning-pays": {
-  "caption": "Pieter Bruegel the Elder, The Harvesters, 1565",
-  "source": "https://www.metmuseum.org/art/collection/search/435809"
+  "caption": "Fernand Cormon, A Forge, 1893",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Forge_1894_Fernand_Cormon.jpg"
  },
  "03-self-or-world": {
-  "caption": "Petrus Christus, A Goldsmith in his Shop, 1449",
-  "source": "https://www.metmuseum.org/art/collection/search/459052"
+  "caption": "Giovanni Battista Bracelli, two figures from Bizzarie di varie figure, 1624",
+  "source": "https://commons.wikimedia.org/wiki/File:Composite_figures_in_cubist_and_surrealistic_style_composed_of_materials_such_as_chain_links,_tubes,_sieves_and_tennis_racquets_LCCN2005679990.jpg"
  },
  "04-which-controller-is-me": {
-  "caption": "Paul Cézanne, The Card Players, 1890–92",
-  "source": "https://www.metmuseum.org/art/collection/search/435868"
+  "caption": "David Yakerson, Suprematist composition (walking robot), 1920. Photo: Zythème, CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:David_Iakerson_-_Composition_supr%C3%A9matiste_(robot_marchant),_1920.jpg",
+  "license": "CC BY-SA 4.0"
  },
  "05-choosing-what-to-check": {
-  "caption": "Georges de La Tour, The Fortune-Teller, probably 1630s",
-  "source": "https://www.metmuseum.org/art/collection/search/436838"
+  "caption": "Carl Grossberg, Composition with Turbine, 1929",
+  "source": "https://commons.wikimedia.org/wiki/File:Carl_Grossberg_Komposition_mit_Turbine_1929.jpg"
  },
  "06-repairing-a-belief": {
-  "caption": "Albrecht Dürer, Melencolia I, 1514",
-  "source": "https://www.metmuseum.org/art/collection/search/336228"
+  "caption": "Carl Grossberg, Dream Picture: Steam Boiler with Bat, 1928",
+  "source": "https://commons.wikimedia.org/wiki/File:Carl_Grossberg_Traumbild_Dampfkessel_mit_Fledermaus_1928.jpg"
  },
  "07-a-copy-or-a-model": {
-  "caption": "Rembrandt, Aristotle with a Bust of Homer, 1653",
-  "source": "https://www.metmuseum.org/art/collection/search/437394"
+  "caption": "Paul Klee, Twittering Machine, 1922",
+  "source": "https://commons.wikimedia.org/wiki/File:Die_Zwitscher-Maschine_(Twittering_Machine),_1922_-_Paul_Klee.jpg"
  },
  "reading-order": {
-  "caption": "Thomas Cole, The Oxbow (View from Mount Holyoke), 1836",
-  "source": "https://www.metmuseum.org/art/collection/search/10497"
+  "caption": "J. M. W. Turner, Rain, Steam and Speed, 1844",
+  "source": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg"
  }
 }

@@ -63,7 +63,7 @@ const ART = existsSync(ART_FILE) ? JSON.parse(readFileSync(ART_FILE, 'utf8')) : 
 const artFor = slug => (ART[slug] && existsSync(join(ASSETS, 'art', slug + '.jpg')) ? ART[slug] : null);
 
 /* The banner added to the top of each published document: the document's own
- * artwork shown whole, over a band of Chardin's Soap Bubbles, darkened and blurred,
+ * artwork shown whole, over a band of Menzel's Iron Rolling Mill, darkened and blurred,
  * the same backdrop on every page. The library copies are never touched. */
 const BANNER_CSS = `<style>
 .wm-banner{position:relative;display:block;width:100%;height:clamp(190px,27vw,320px);
@@ -207,7 +207,7 @@ function collect() {
 }
 
 /* The index, in the catalogue style of the other corpora: parchment, copper
- * serif heads and bookplate cards. The hero shows Chardin's painting whole, over a
+ * serif heads and bookplate cards. The hero shows Menzel's painting whole, over a
  * darkened copy of itself. */
 const CSS = `
 :root{
@@ -243,7 +243,7 @@ min-height:clamp(560px,86vh,800px);background:var(--umber);color:#f7ecda}
 .hero-bg{position:absolute;inset:-24px;z-index:-3;background:#2a1c10 url("assets/hero-bg.jpg") 50% 50%/cover no-repeat;
 filter:blur(5px) saturate(1.15) brightness(.5)}
 .hero-fig{position:absolute;z-index:-2;top:50%;right:clamp(18px,5vw,90px);transform:translateY(-50%);
-height:min(84%,660px);width:auto;max-width:46%;object-fit:contain;box-shadow:0 0 70px rgba(0,0,0,.6)}
+width:min(50%,780px);height:auto;filter:brightness(1.3);box-shadow:0 0 70px rgba(0,0,0,.6)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
 linear-gradient(90deg,rgba(20,11,4,.92) 0%,rgba(20,11,4,.6) 42%,rgba(20,11,4,.08) 72%),
 linear-gradient(0deg,rgba(18,10,4,.9) 0%,rgba(18,10,4,0) 46%)}
@@ -321,7 +321,7 @@ transition:background-color .2s,color .2s}
 
 @media (max-width:820px){
 .hero{min-height:clamp(600px,94vh,860px);align-items:flex-end}
-.hero-fig{top:28px;right:50%;transform:translateX(50%);height:58%;max-width:86%;opacity:.9}
+.hero-fig{top:28px;right:50%;transform:translateX(50%);width:88%;opacity:.9}
 .hero::before{background:linear-gradient(0deg,rgba(18,10,4,.96) 0%,rgba(18,10,4,.7) 34%,rgba(18,10,4,.1) 62%)}
 .hero-in{padding:0 20px 46px}
 .gloss{gap:12px;letter-spacing:.26em}.gloss i{font-size:1.2rem}
@@ -348,7 +348,7 @@ function render(items) {
   const total = items.length;
   const parts = items.filter(it => !it.guide).length;
   const credits = items.map(it => artFor(it.slug)).filter(Boolean);
-  const HERO = 'Jean Siméon Chardin, Soap Bubbles, about 1733–34';
+  const HERO = 'Adolph Menzel, The Iron Rolling Mill (Modern Cyclopes), 1872–75';
 
   const card = it => `
       <article class="card">
@@ -382,7 +382,7 @@ function render(items) {
 
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <img class="hero-fig" src="assets/hero-fig.jpg" alt="${esc(HERO)}" width="1100" height="1064">
+  <img class="hero-fig" src="assets/hero-fig.jpg" alt="${esc(HERO)}" width="1400" height="869">
   <div class="hero-in">
     <h1>World <span>Model</span></h1>
     <p class="gloss">Experimentum <i>what a small mind can know</i></p>
@@ -413,11 +413,11 @@ ${live.map(groupHtml).join('\n\n')}
 <footer class="site-foot"><div class="in">
   <p><b>World Model</b> &middot; the HCWM experiments, from <a href="https://github.com/CharithL/World-model">CharithL/World-model</a>. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} page${total === 1 ? '' : 's'}. Every result is a computer simulation, linked to its code and data.</p>
   <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a>, <a href="../descartes/">Cogito?</a>, <a href="../anatomy/">Anatomy</a>, <a href="../la-masson-2002/">La Masson 2002</a>, <a href="../active-inference/">Active Inference</a>, <a href="../digital-baby/">Digital Baby</a>, and <a href="../">the Lyceum</a>.</p>
-  <p>Banner: ${esc(HERO)}, The Metropolitan Museum of Art &mdash; public domain, via <a href="https://www.metmuseum.org/art/collection/search/435888">The Met Open Access</a>. Behind the banner on every page: a band of the same painting, darkened and blurred.</p>
+  <p>Banner: ${esc(HERO)} &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg">Wikimedia Commons</a>. Behind the banner on every page: a band of the same painting, darkened and blurred.</p>
   ${credits.length ? `<details>
     <summary>Card artwork &mdash; ${credits.length} public-domain work${credits.length === 1 ? '' : 's'}</summary>
     <ul>${credits.map(c => `
-      <li>${esc(c.caption)} &mdash; <a href="${esc(c.source)}">The Met</a></li>`).join('')}
+      <li>${esc(c.caption)} &mdash; <a href="${esc(c.source)}">Commons</a>${c.license ? ` (<a href="https://creativecommons.org/licenses/by-sa/4.0/">${esc(c.license)}</a>)` : ''}</li>`).join('')}
     </ul>
   </details>` : ''}
 </div></footer>

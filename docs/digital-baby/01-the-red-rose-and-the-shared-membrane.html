@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Red Rose and the Shared Membrane — Hebbian learning and synaptic convergence</title>
-<meta name="description" content="Charith’s 28 questions on Hebbian learning, from the Digital Baby project: why ‘red’ and ‘rose’ must meet on a shared neuron, how sensory maps are built, how hubs form, and what it means for CHARITH.">
+<meta name="description" content="Charith’s 33 questions on Hebbian learning, from the Digital Baby project: why ‘red’ and ‘rose’ must meet on a shared neuron, how sensory maps are built, how hubs form, and what it means for CHARITH.">
 <style>
   :root{
     --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
@@ -267,14 +267,15 @@ font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacin
 <div class="aim">
   <div class="lbl">What this page shows</div>
   <p class="big">An association can only be learned where the signals that carry it meet. In a language model every word already meets every other word. In the brain they meet only on a shared neuron, usually a third neuron in a hub that both inputs reach, and evolution builds the hubs. That difference is a design constraint the digital baby inherits.</p>
-  <p>The page records Charith’s 28 questions from the conversation “Hebbian learning and synaptic convergence”, held in the Digital Baby project in November 2026, just after the project turned from the ARC game to language. It began with the red rose: whether “red” and “rose” can be associated only if the nerves carrying them end on the same postsynaptic membrane. It went on to how new spines grow, how the brain tells light from sound, how sensory maps are built, what a memory is when the blood stops, how hubs form, how a new combination is understood, and which machine-learning rules are closest to Hebb’s.</p>
-  <p><b>Citations.</b> Book pages are the printed page numbers of the books in Charith’s neuro folder; the chat quoted them from text extracted from those PDFs, and they were not re-checked for this page. Papers were retrieved through PubMed during the chat, and every DOI listed under Sources was looked up on PubMed again on 29 November 2026 and found. Quotations are kept short and the rest is paraphrased. The evidence labels are the chat’s own: <span class="ev e">Established</span> <span class="ev s">Supported</span> <span class="ev p">Speculative</span> <span class="ev o">Overclaimed</span> <span class="ev c">Contested</span>. Charith’s questions are his, and long questions are shortened where marked.</p>
+  <p>The page records Charith’s 33 questions from the conversation “Hebbian learning and synaptic convergence”, held in the Digital Baby project from November to 6 December 2026, beginning just after the project turned from the ARC game to language. It began with the red rose: whether “red” and “rose” can be associated only if the nerves carrying them end on the same postsynaptic membrane. It went on to how new spines grow, how the brain tells light from sound, how sensory maps are built, what a memory is when the blood stops, how hubs form, how a new combination is understood, and which machine-learning rules are closest to Hebb’s. The last five questions, from December, are in H11.</p>
+  <p><b>Citations.</b> Book pages are the printed page numbers of the books in Charith’s neuro folder; the chat quoted them from text extracted from those PDFs, and they were not re-checked for this page. Papers were retrieved through PubMed during the chat, and every DOI listed under Sources was looked up on PubMed again on 29 November 2026 and found; the papers of H11 were looked up on OpenAlex on 27 December 2026. Quotations are kept short and the rest is paraphrased. The evidence labels are the chat’s own: <span class="ev e">Established</span> <span class="ev s">Supported</span> <span class="ev p">Speculative</span> <span class="ev o">Overclaimed</span> <span class="ev c">Contested</span>. Charith’s questions are his, and long questions are shortened where marked.</p>
 </div>
 
 <div class="cav"><b>What the page does not claim.</b> It is a record of one conversation, not a review of the field. The answers are condensed, and where the chat corrected an earlier answer the correction is shown next to it. The chat often stopped to note what a finding meant for DESCARTES, Charith’s surrogate project; those notes are gathered in H10. The table headed “proposed” in H10 was drawn up for this page and has not been adopted.</div>
 
 <div class="reads">
-  <a class="rc" href="02-from-game-agent-to-digital-baby.html"><span class="rk">The other chat</span><span class="rt">From Game Agent to Digital Baby</span><span class="rd">How the ARC game agent became CHARITH, the digital baby, and how its womb stage was built and tested.</span></a>
+  <a class="rc" href="03-near-enough-to-excite.html"><span class="rk">The sequel</span><span class="rt">Near Enough to Excite</span><span class="rd">The argument of H1 turned into equations, and tested on a network built from a piece of human cortex.</span></a>
+  <a class="rc" href="02-from-game-agent-to-digital-baby.html"><span class="rk">The next chat</span><span class="rt">From Game Agent to Digital Baby</span><span class="rd">How the ARC game agent became CHARITH, the digital baby, and how its womb stage was built and tested.</span></a>
   <a class="rc nx" href="../anatomy/the-hard-problem-from-inside-the-horizon.html"><span class="rk">Elsewhere on the Lyceum</span><span class="rt">The Hard Problem from Inside the Horizon</span><span class="rd">Charith’s questions on Chalmers, including whether people say they are conscious because they learned to.</span></a>
 </div>
 
@@ -291,11 +292,12 @@ font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacin
     <li><a href="#h8"><b>H8</b>The shared third neuron</a></li>
     <li><a href="#h9"><b>H9</b>Understanding something new</a></li>
     <li><a href="#h10"><b>H10</b>Hebb in machines, and what the chat gives CHARITH</a></li>
+    <li><a href="#h11"><b>H11</b>What December added</a></li>
   </ol>
   <div class="pl">Back matter</div>
   <ol>
-    <li><a href="#reading"><b>H11</b>Further reading</a></li>
-    <li><a href="#todo"><b>H12</b>What remains to do</a></li>
+    <li><a href="#reading"><b>H12</b>Further reading</a></li>
+    <li><a href="#todo"><b>H13</b>What remains to do</a></li>
     <li><a href="#sources"><b>·</b>Sources</a></li>
   </ol>
 </nav>
@@ -724,7 +726,7 @@ font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacin
 
 <!-- ============================================================ H10 -->
 <h2 id="h10"><span class="n">H10</span>Hebb in machines, and what the chat gives CHARITH</h2>
-<p class="lede">The last question, the chat’s notes for the digital baby gathered with this page’s proposals, and its side notes for DESCARTES.</p>
+<p class="lede">The last question of November, the chat’s notes for the digital baby gathered with this page’s proposals, and its side notes for DESCARTES.</p>
 
 <div class="ax"><span class="lb">CHARITH’S QUESTION — 28</span><span class="st">“So what is the artificial learning paradigm that is closest to Hebbian learning?”</span></div>
 <div class="ans">
@@ -768,8 +770,76 @@ font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacin
   </tbody>
 </table></div>
 
+<!-- ============================================================ H11 -->
+<h2 id="h11"><span class="n">H11</span>What December added</h2>
+<p class="lede">The conversation went on from 1 to 6 December 2026. Five more questions: new books, a new paper, a talk on consciousness, and what the brain does about the errors that trouble machine learning.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 29</span><span class="st">“What do these new books add for us?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Of fourteen works, about half are useful, and two bear directly on the red rose.</b></p>
+  <ol>
+    <li><b>A language system built only from Hebbian memories already exists.</b> Palm’s <i>Neural Assemblies</i> (2022, ch. 6) describes one made entirely of Hebbian associative modules and run on a robot <span class="pg">146–47</span>, and shows why such memories need sparse activity to store much <span class="pg">64</span>.</li>
+    <li><b>There are four routes to meaning, and CHARITH has two.</b> Pulvermüller (2013) lists the referential route (a word heard with its thing), the combinatorial (a word learned from other words), the emotional and the abstract. CHARITH’s design has the first two. It has no channel for feeling, so <i>want</i>, <i>no</i> and <i>uh-oh</i> have nothing to be grounded in <span class="ev p">Speculative</span>.</li>
+    <li><b>Concrete words gather shared neurons; abstract ones gather fewer.</b> In a brain-constrained network, Henningsen-Schomers and Pulvermüller found that the examples of a concrete concept share neurons in the hubs, while those of an abstract concept share few. That fits children learning abstract words later.</li>
+    <li><b>Hubs are a bargain between cost and reach.</b> Fornito and colleagues (2016) describe network hubs as a trade-off between wiring cost and efficiency <span class="pg">287–91</span> <span class="ev s">Supported</span>, which supports the shared third neuron of H8.</li>
+    <li><b>Hebbian and error-driven learning work better together.</b> O’Reilly and Munakata (2000) make the case for combining them <span class="pg">173–75</span>.</li>
+  </ol>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 30</span><span class="st">On “Platonic Reasoning”, a preprint by Balestriero and LeCun: what does it show, and what does it mean for CHARITH?</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A model trained on text alone can be lined up with a model trained on something else by a single rotation, learned from about ten matched pairs.</b> The text model is small, 109 million parameters, and learns by predicting representations rather than words. Its match with a vision model scored .188, against .169 for the best of thirty language models. On physics questions it reached 66.2 against 51.3, and on sleep recordings it matched a specialist, 64.0 to 63.9.</p>
+  <p><b>Three cautions.</b> The authors say the gain “comes mostly from recognizing the system”, not from reasoning about it. Hundreds of validation pairs were used besides the ten. And where many matched pairs exist, ordinary vision–language models win easily: 81.5 against 44.1 on questions about pictures. The chat read the main text, not the appendices.</p>
+  <p><b>For CHARITH:</b> words can only be tied to distinctions its perception already makes, so the quality of what it perceives sets a ceiling on what it can name. The paper’s trick of having a language model imagine extra views would break the project’s first rule, that the language model is the parent and never the brain. CHARITH’s own simulator could supply the views instead.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 31</span><span class="st">“What does this speaker say about consciousness?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Mark Solms, on the podcast <i>Theories of Everything</i>, says consciousness begins as feeling, in the brainstem, not as thinking in the cortex.</b> Feelings tell a body how well it is meeting its needs. His evidence is children born almost without cortex who still show emotion, and the brainstem’s part in dreaming. He is also building an artificial agent that acts to reduce felt uncertainty <span class="ev c">Contested</span>.</p>
+  <p><b>The other side:</b> most theories place consciousness in the cortex, and reading feeling from behaviour is an inference. This answer was drawn from an automatic summary of the episode, not from the recording itself.</p>
+  <p><b>For CHARITH:</b> a small core of needs, such as rest, contact and novelty, would give <i>want</i>, <i>no</i> and <i>more</i> something to mean. That is the missing emotional route of question 29.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 32</span><span class="st">“So how does the brain avoid overfitting and other machine-learning errors?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>With five habits, and not always successfully.</b></p>
+  <ol>
+    <li><b>It forgets.</b> Losing detail keeps memories general enough to use again (Richards &amp; Frankland 2017).</li>
+    <li><b>It sleeps.</b> Sleep turns synapses down across the board (Tononi &amp; Cirelli 2014), and replay lets the slow cortex learn from the fast hippocampus without overwriting what it knows (McClelland, McNaughton &amp; O’Reilly 1995).</li>
+    <li><b>It is noisy and sparse,</b> which works something like dropout. This one is an analogy, not a finding.</li>
+    <li><b>It starts with good assumptions.</b> The genome is far too small to list the wiring, so evolution can pass on only general rules (Zador 2019).</li>
+    <li><b>It chooses its own data</b> by moving, looking and asking.</li>
+  </ol>
+  <p><b>It still overfits.</b> Superstitions, phobias and stereotypes are rules learned from too few cases.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 33</span><span class="st">“Why can’t we apply these to modern machine learning?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Mostly we already have, one at a time.</b></p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>In the brain</th><th>In machine learning</th></tr></thead>
+  <tbody>
+    <tr><td>Forgetting</td><td>Weight decay and early stopping</td></tr>
+    <tr><td>Sleep and replay</td><td>Experience replay (Mnih et al. 2015)</td></tr>
+    <tr><td>Noise</td><td>Dropout (Srivastava et al. 2014)</td></tr>
+    <tr><td>Built-in assumptions</td><td>Architecture, and pretraining</td></tr>
+    <tr><td>Choosing data</td><td>Data augmentation and self-supervision</td></tr>
+  </tbody>
+</table></div>
+<div class="ans">
+  <span class="who">The answer, continued</span>
+  <p><b>Machines do not go further because they rarely need to.</b> A large model is trained once, on shuffled data, and more data stands in for better assumptions; nobody knows evolution’s assumptions well enough to copy them; and most models have no body to choose data with. The first of these is the chat’s own reading.</p>
+  <p><b>Learning without stopping is where the brain’s habits count.</b> Ordinary networks slowly lose the ability to learn when trained on one task after another (Dohare et al. 2024). Sleep-like replay reduces forgetting (Tadros et al. 2022; van de Ven et al. 2020), and squeezing a network through a genome-sized bottleneck keeps most of its skill (Shuvaev et al. 2024). CHARITH learns continuously from one life, so it needs these from the start: replay in sleep, some forgetting and renewal, core priors, and active exploration.</p>
+</div>
+
 <!-- ============================================================ back matter -->
-<h2 id="reading"><span class="n">H11</span>Further reading</h2>
+<h2 id="reading"><span class="n">H12</span>Further reading</h2>
 <p class="lede">The books the chat drew on, all in Charith’s neuro folder, and the books it recommended that are not.</p>
 
 <h3 class="br">In the neuro folder, as cited</h3>
@@ -801,12 +871,13 @@ font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacin
   <div class="rc nx"><span class="rk">Multisensory</span><span class="rt">Sathian &amp; Ramachandran (eds) (2019)</span><span class="rd"><i>Multisensory Perception</i>. Development of integration, blindness, deafness, synaesthesia.</span></div>
 </div>
 
-<h2 id="todo"><span class="n">H12</span>What remains to do</h2>
+<h2 id="todo"><span class="n">H13</span>What remains to do</h2>
 <p class="lede">Decisions for Charith, and checks before anything here is built on.</p>
 
 <div class="gstrip"><div class="n">1</div><div class="t"><b>Decide on a hub layer for CHARITH.</b><span>Whether the lexicon and the core systems should meet in a shared layer that co-activity recruits (H8), and whether Stage B’s gate should be written as a three-factor rule (H10).</span></div><div class="v mid">Charith’s call</div></div>
 <div class="gstrip"><div class="n">2</div><div class="t"><b>Finish the research report.</b><span>Make the ChatGPT report the main document and add what it missed: Li 2008, Zhang 2012, Hagihara 2015, Chapman &amp; Stryker 1993 and Bedny 2011 (H4).</span></div><div class="v mid">Charith’s call</div></div>
-<div class="gstrip"><div class="n">3</div><div class="t"><b>Check the book pages.</b><span>The page numbers and quotations were checked in the chat against text extracted from the PDFs, not re-checked here; the titles of the Kemmerer 2026 and Herzog et al. 2026 books should be added to the sources.</span></div><div class="v ok">To check</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Give CHARITH something to want.</b><span>Whether to add a small core of needs, so that <i>want</i>, <i>no</i> and <i>more</i> have something to mean (H11, questions 29 and 31).</span></div><div class="v mid">Charith’s call</div></div>
+<div class="gstrip"><div class="n">4</div><div class="t"><b>Check the book pages.</b><span>The page numbers and quotations were checked in the chat against text extracted from the PDFs, not re-checked here; the titles of the Kemmerer 2026 and Herzog et al. 2026 books should be added to the sources.</span></div><div class="v ok">To check</div></div>
 
 <div class="foot" id="sources">
   <h4>Books in the neuro folder</h4>
@@ -822,6 +893,28 @@ font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacin
     <li>Dayan, P. and Abbott, L. F. <i>Theoretical Neuroscience</i>. Chs 2, 7, 8.</li>
     <li>Also cited: <i>Engrams</i> pp. 242, 294; Rolls 2022; Kemmerer 2019, <i>Concepts in the Brain</i>, p. 237, and Kemmerer 2026, pp. 87, 109; Herzog et al. 2026, pp. 189–90; Blackmore, S. and Troscianko, E. T., <i>Consciousness: An Introduction</i>, ch. 3 and p. 310; Shepherd p. 125; Byrne (ed.), <i>Learning and Memory: A Comprehensive Reference</i>, ch. 1.11, pp. 192–93; Sossin et al. (eds) 2008, <i>Essence of Memory</i>, p. 13; Lau, H. 2022, <i>In Consciousness We Trust</i>, ch. 9.</li>
   </ul>
+  <h4 style="margin-top:22px">Books added in December</h4>
+  <ul>
+    <li>Palm, G. 2022. <i>Neural Assemblies</i>. pp. 64, 146–47.</li>
+    <li>O’Reilly, R. C. and Munakata, Y. 2000. <i>Computational Explorations in Cognitive Neuroscience</i>. pp. 173–75.</li>
+    <li>Fornito, A., Zalesky, A. and Bullmore, E. 2016. <i>Fundamentals of Brain Network Analysis</i>. pp. 287–91.</li>
+    <li>Also looked at: Trappenberg 2023, <i>Fundamentals of Computational Neuroscience</i>; Griffiths, Chater and Tenenbaum (eds) 2024, <i>Bayesian Models of Cognition</i>, chs 14–16, 18–19; Obermayer and Sejnowski (eds) 2001, <i>Self-Organizing Map Formation</i>.</li>
+  </ul>
+  <h4 style="margin-top:22px">Papers added in December, looked up on OpenAlex on 27 December 2026</h4>
+  <ul class="doi">
+    <li>Dohare et al. 2024. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07711-7">doi:10.1038/s41586-024-07711-7</a></li>
+    <li>Henningsen-Schomers &amp; Pulvermüller 2021. <i>Psychological Research</i>. <a href="https://doi.org/10.1007/s00426-021-01591-6">doi:10.1007/s00426-021-01591-6</a></li>
+    <li>McClelland, McNaughton &amp; O’Reilly 1995. <i>Psychological Review</i>. <a href="https://doi.org/10.1037/0033-295X.102.3.419">doi:10.1037/0033-295X.102.3.419</a></li>
+    <li>Mnih et al. 2015. <i>Nature</i>. <a href="https://doi.org/10.1038/nature14236">doi:10.1038/nature14236</a></li>
+    <li>Pulvermüller 2013. <i>Trends in Cognitive Sciences</i>. <a href="https://doi.org/10.1016/j.tics.2013.06.004">doi:10.1016/j.tics.2013.06.004</a></li>
+    <li>Richards &amp; Frankland 2017. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2017.04.037">doi:10.1016/j.neuron.2017.04.037</a></li>
+    <li>Shuvaev et al. 2024. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.2409160121">doi:10.1073/pnas.2409160121</a></li>
+    <li>Tadros et al. 2022. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-022-34938-7">doi:10.1038/s41467-022-34938-7</a></li>
+    <li>Tononi &amp; Cirelli 2014. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2013.12.025">doi:10.1016/j.neuron.2013.12.025</a></li>
+    <li>van de Ven, Siegelmann &amp; Tolias 2020. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-020-17866-2">doi:10.1038/s41467-020-17866-2</a></li>
+    <li>Zador 2019. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-019-11786-6">doi:10.1038/s41467-019-11786-6</a></li>
+  </ul>
+  <p style="margin:10px 0 0">Not looked up again: Balestriero and LeCun’s preprint (<a href="https://arxiv.org/abs/2611.41696">arXiv:2611.41696</a>); Srivastava et al. 2014, <i>Journal of Machine Learning Research</i> 15; and Solms on <i>Theories of Everything</i>, 2 November 2026.</p>
   <h4 style="margin-top:22px">Papers, retrieved through PubMed in the chat and re-checked on PubMed on 29 November 2026</h4>
   <ul class="doi">
     <li>Ackman, Burbridge &amp; Crair 2012. <i>Nature</i>. <a href="https://doi.org/10.1038/nature11529">doi:10.1038/nature11529</a></li>
@@ -957,14 +1050,14 @@ font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacin
     <li>Magee, J. 2026, and the debate on behavioural-timescale plasticity, as reported in <i>Quanta Magazine</i>, April 2026 (<a href="https://quantamagazine.org/a-new-type-of-neuroplasticity-rewires-the-brain-after-a-single-experience-20260424">quantamagazine.org</a>).</li>
     <li>Schlag, I. et al. 2021, “Linear Transformers Are Secretly Fast Weight Programmers” (<a href="https://arxiv.org/abs/2102.11174">arXiv:2102.11174</a>); Ramsauer, H. et al. 2020, “Hopfield Networks is All You Need” (<a href="https://arxiv.org/abs/2008.02217">arXiv:2008.02217</a>).</li>
     <li>Chalmers, D. J. 1995, “Absent Qualia, Fading Qualia, Dancing Qualia” (<a href="https://consc.net/papers/qualia.html">consc.net</a>); Clark, A. and Chalmers, D. J. 1998, “The Extended Mind”, <i>Analysis</i> 58 (<a href="https://doi.org/10.1093/analys/58.1.7">doi:10.1093/analys/58.1.7</a>).</li>
-    <li>The textbooks in H11, from their publishers’ pages.</li>
+    <li>The textbooks in H12, from their publishers’ pages.</li>
   </ul>
   <h4 style="margin-top:22px">Reported, not checked</h4>
   <ul>
     <li><span class="rep">reported</span> From the conversation or general knowledge: Hebb 1949, <i>The Organization of Behavior</i>; Garcia and Koelling’s taste-aversion study, as described in the reference work; Fodor &amp; Pylyshyn 1988, <i>Cognition</i> 28; Parfit 1984, <i>Reasons and Persons</i>; De Falco 2016, as cited in <i>Engrams</i>; Govindarajan, Kelleher &amp; Tonegawa 2006; Kleindienst 2011; Chapman &amp; Stryker 1993; Bedny 2011; Bishop 2000; Fukuchi-Shimogori 2001; Charith’s manuscript <i>From Clones to Quanta</i>; and the citation counts the chat took from OpenAlex.</li>
   </ul>
   <h4 style="margin-top:22px">Attribution</h4>
-  <p>Charith’s 28 questions are his, including the red-rose argument that association needs convergence on a shared membrane (H1), the near-miss categories (H2), the problem of the unlabelled spike (H3), the finite retina (H5) and the hippocampus run in a model and a brain at once (H7). The answers were worked out with Claude in November 2026, from the books in the neuro folder and papers retrieved through PubMed. Two research reports, one written from the chat’s prompt and one by ChatGPT, were reviewed in the chat and are summarised here, not reproduced. This page condenses the conversation; its organisation and the proposals marked as such are Claude’s, from 29 November 2026.</p>
+  <p>Charith’s 33 questions are his, including the red-rose argument that association needs convergence on a shared membrane (H1), the near-miss categories (H2), the problem of the unlabelled spike (H3), the finite retina (H5) and the hippocampus run in a model and a brain at once (H7). The answers were worked out with Claude in November and December 2026, from the books in the neuro folder and papers retrieved through PubMed. Two research reports, one written from the chat’s prompt and one by ChatGPT, were reviewed in the chat and are summarised here, not reproduced. This page condenses the conversation; its organisation and the proposals marked as such are Claude’s, from 29 November 2026, extended on 27 December 2026.</p>
 </div>
 
 </div>

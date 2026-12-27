@@ -77,6 +77,14 @@ const SITES = [
     img: 'card-digital-baby.jpg',
     credit: 'Mary Cassatt, The Child’s Bath, 1893',
   },
+  {
+    href: 'virtual-mouse-embryo/', key: 'virtual-mouse-embryo',
+    name: 'Virtual Mouse Embryo', lang: 'en', roman: 'The whisker map',
+    line: 'A brain grown from rules',
+    blurb: 'Growing a small piece of a mouse’s brain wiring from one rule, and testing the rule on mice it was never tuned on: why the lip takes over the whiskers’ space if they are lost before birth and not at birth, three rival explanations, and predictions frozen before the score.',
+    img: 'card-virtual-mouse-embryo.jpg',
+    credit: 'Johannes Vermeer, The Geographer, 1669',
+  },
 ];
 
 const CSS = `
@@ -181,7 +189,7 @@ function render() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ΛΥΚΕΙΟΝ · The Lyceum</title>
-<meta name="description" content="The Lyceum — long-form research in six corpora: τί ἐστι; on Plato and the Socratic question, Cogito? on Descartes, Anatomy on the posits of an abstract theory, La Masson 2002 on what a model of a thalamic circuit learns, Active Inference on Karl Friston’s framework for COGITO, and Digital Baby on CHARITH, an agent that learns language as an infant does.">
+<meta name="description" content="The Lyceum — long-form research in seven corpora: τί ἐστι; on Plato and the Socratic question, Cogito? on Descartes, Anatomy on the posits of an abstract theory, La Masson 2002 on what a model of a thalamic circuit learns, Active Inference on Karl Friston’s framework for COGITO, Digital Baby on CHARITH, an agent that learns language as an infant does, and Virtual Mouse Embryo on growing a mouse’s whisker map from one rule.">
 <meta name="theme-color" content="#1f130a">
 <link rel="preload" as="image" href="assets-lyceum/lyceum-bg.webp">
 <style>${CSS}</style>
@@ -199,7 +207,7 @@ function render() {
 <div class="meander" aria-hidden="true"></div>
 
 <main class="wrap">
-  <p class="lede">Six corpora, each written up in full: the Socratic question in Plato, the first certainty in Descartes, what the posits of an abstract theory are made of, what a model of a thalamic circuit learns about its insides, what makes a self in Friston&rsquo;s active inference, and how a digital baby might learn its first words.</p>
+  <p class="lede">Seven corpora, each written up in full: the Socratic question in Plato, the first certainty in Descartes, what the posits of an abstract theory are made of, what a model of a thalamic circuit learns about its insides, what makes a self in Friston&rsquo;s active inference, how a digital baby might learn its first words, and what fixes a border in the brain of a mouse.</p>
   <div class="sites">${cards}
   </div>
 </main>
@@ -209,7 +217,7 @@ function render() {
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
   <p><b lang="grc">ΛΥΚΕΙΟΝ</b> &middot; The Lyceum. Generated ${new Date().toISOString().slice(0, 10)}. Quotations throughout are made for scholarly comment and criticism, and each is attributed with its page.</p>
-  <p>Card images: Raphael, <i>The School of Athens</i> (1509&ndash;1511); Frans Hals, <i>Portrait of Ren&eacute; Descartes</i>; Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766); Antonio Muzzi, <i>Galvani&rsquo;s experiments with the electrostatic machine</i> (1862), detail; Michelangelo, <i>The Creation of Adam</i> (about 1512), detail; and Mary Cassatt, <i>The Child&rsquo;s Bath</i> (1893), detail &mdash; all public domain, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.</p>
+  <p>Card images: Raphael, <i>The School of Athens</i> (1509&ndash;1511); Frans Hals, <i>Portrait of Ren&eacute; Descartes</i>; Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766); Antonio Muzzi, <i>Galvani&rsquo;s experiments with the electrostatic machine</i> (1862), detail; Michelangelo, <i>The Creation of Adam</i> (about 1512), detail; Mary Cassatt, <i>The Child&rsquo;s Bath</i> (1893), detail; and Johannes Vermeer, <i>The Geographer</i> (1669), detail &mdash; all public domain, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>.</p>
 </div></footer>
 
 </body>

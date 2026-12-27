@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Score Once — five tests, written down before the run</title>
+<meta name="description" content="How the whisker model will be judged: five tests with pass marks fixed in advance, predictions frozen before scoring, one scoring, and the weaknesses the project lists against itself.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* evidence labels, as the chat used them */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  /* layered figures */
+  .fig .lay{stroke-width:1.4}
+  .fig .lay.w{fill:var(--vl-bg);stroke:var(--vl)}
+  .fig .lay.b{fill:var(--rule-2);stroke:var(--ink-3)}
+  .fig .lay.r{fill:var(--kh-bg);stroke:var(--kh)}
+  .fig .lay.e{fill:var(--panel);stroke:var(--ink-3);stroke-dasharray:6 5}
+  .fig .it{font-size:12.5px;font-weight:700;fill:var(--ink)}
+  .fig .i{font-size:12px;fill:var(--ink-2)}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+  .fig .ar.d{stroke-dasharray:4 4}
+  .fig .al{font-size:11px;font-weight:600;fill:var(--ink-3)}
+  .fig .ahp{fill:var(--ink-3)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">Virtual Mouse Embryo</span> <span class="ch">Whisker map · 3</span> <span class="nm">Score Once</span></h1>
+  <p class="sub">How the rule will be judged: five tests with pass marks set in advance, predictions frozen before anyone compares them with real mice, and a single scoring. The predictions are in. The score is not.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">On 22 December 2026 the model’s predictions for every injured mouse were frozen and made public. They are to be compared with the real mice once. Until that score is published, the project has no result.</p>
+  <p>The page gives the order of the work, the five tests, what would count as success or failure, and the weaknesses that the project lists against itself. The <a href="01-the-whisker-and-the-lip.html">first page</a> has the real mice, and the <a href="02-only-where-it-has-a-branch.html">second</a> has the rule and its rivals.</p>
+  <p><b>Citations.</b> The tests, the pass marks and the weaknesses are from the project’s protocol, which was written before any run. The state of the work is that of the <a href="https://github.com/CharithL/Virtual-Mouse-embryo">public repository</a> at commit aaa6aa7, read on 27 December 2026.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> It reports no result. The file of predictions is public, and anyone could set it beside the table below, but doing that is the scoring. So this page does not say what the file holds.</div>
+
+<div class="reads">
+  <a class="rc" href="02-only-where-it-has-a-branch.html"><span class="rk">Read first</span><span class="rt">Only Where It Has a Branch</span><span class="rd">The rule, the three rivals, and how all four were tuned.</span></a>
+  <a class="rc nx" href="../digital-baby/05-the-womb-the-nursery-and-the-gap.html#n2"><span class="rk">In Digital Baby</span><span class="rt">What the womb taught</span><span class="rd">Another test with its pass mark set in advance, missed by one seed and recorded as a failure.</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The test</div>
+  <ol>
+    <li><a href="#s1"><b>S1</b>The order of the work</a></li>
+    <li><a href="#s2"><b>S2</b>Five tests</a></li>
+    <li><a href="#s3"><b>S3</b>What would count</a></li>
+    <li><a href="#s4"><b>S4</b>The weaknesses, in the project’s own list</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol>
+    <li><a href="#todo"><b>S5</b>What remains to do</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ S1 -->
+<h2 id="s1"><span class="n">S1</span>The order of the work</h2>
+<p class="lede">Six steps, each finished before the next begins.</p>
+
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Write the rules down.</b><span>The tests, the pass marks and the weaknesses, before anything is run.</span></div><div class="v ok">Done, 22 December</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Tune on a normal mouse.</b><span>Four settings for each model, the best of 200 random draws. The tuning never sees an injured mouse.</span></div><div class="v ok">Done, 22 December</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Pass the gate.</b><span>If the project’s own model misses any normal measurement by more than twice its tolerance, stop. Its largest miss was one tolerance.</span></div><div class="v ok">Passed</div></div>
+<div class="gstrip"><div class="n">4</div><div class="t"><b>Predict.</b><span>Fourteen mice, the normal one among them, each grown ten times from slightly different starts by each of the four models: 560 runs. As many again, with one fixed setting changed at a time.</span></div><div class="v ok">Done, 22 December</div></div>
+<div class="gstrip"><div class="n">5</div><div class="t"><b>Freeze.</b><span>All 1,120 predictions put in the public repository before scoring, so that they cannot be adjusted afterwards.</span></div><div class="v ok">Done, 22 December</div></div>
+<div class="gstrip"><div class="n">6</div><div class="t"><b>Score, once.</b><span>One program opens the file of real results, compares, and writes the scores. Any later change to the model makes it version 2.</span></div><div class="v mid">No score published</div></div>
+<p>The repository’s two README files still say “designed, not run”. They were written before the tuning, and the later commit is the one to go by.</p>
+
+<!-- ============================================================ S2 -->
+<h2 id="s2"><span class="n">S2</span>Five tests</h2>
+<p class="lede">Each asks the model for something that has been seen in real mice.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Test</th><th>In real mice</th><th>Pass mark</th></tr></thead>
+  <tbody>
+    <tr><td>T1 · Whiskers destroyed at E14</td><td>The lip’s area grows by 34%</td><td>It grows by 17% to 51%</td></tr>
+    <tr><td>T2 · Whiskers destroyed at birth</td><td>No significant change in either area</td><td>Both areas within 10% of normal</td></tr>
+    <tr><td>T3 · Destroyed at E14, waves blocked</td><td>The same shift, and no barrels</td><td>The lip’s area within 10 points of T1 and up by at least 10%; barrels no more than half as sharp as normal</td></tr>
+    <tr><td>T4 · Waves blocked, whiskers left alone</td><td>Areas nearly unchanged, and no barrels</td><td>Both areas within 10% of normal; barrels no more than half as sharp</td></tr>
+    <tr><td>T5 · Row C destroyed on P0, P1, P2, P3, P4 or P6</td><td>Row C at 17, 16, 38, 52, 79 and 100% of normal</td><td>An average miss of 15 points or less over the six days</td></tr>
+  </tbody>
+</table></div>
+<p>T1 to T4 are taken from Aníbal-Martínez et al. (2025), and T5 from Woolsey and Wann (1976). The average miss in T5 is a root mean square, which counts a large miss for more than several small ones.</p>
+<p><b>T5 carries the most weight.</b> The idea of overlap came from the 2025 paper, so it is no surprise if the model suits T1 to T4. The 1976 study is independent, and it is about a different border.</p>
+
+<!-- ============================================================ S3 -->
+<h2 id="s3"><span class="n">S3</span>What would count</h2>
+<p class="lede">Three endings, agreed before the run.</p>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 262" role="img" aria-label="How the score decides. If the project’s model fails any of tests T1, T2 and T5, the idea fails in this form. If it passes all three and a rival does too, the test cannot tell them apart. If it passes all three and no rival does, the idea is supported.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <rect class="hub" x="14" y="34" width="206" height="72" rx="10"/><text class="it" x="117" y="65" text-anchor="middle">Does relay pass</text><text class="it" x="117" y="84" text-anchor="middle">T1, T2 and T5?</text>
+  <path class="ar" d="M226 70 H294" marker-end="url(#ah)"/><text class="al" x="258" y="60" text-anchor="middle">yes</text>
+  <rect class="hub" x="304" y="34" width="190" height="72" rx="10"/><text class="it" x="399" y="65" text-anchor="middle">Does any rival</text><text class="it" x="399" y="84" text-anchor="middle">pass all three?</text>
+  <path class="ar" d="M500 70 H568" marker-end="url(#ah)"/><text class="al" x="532" y="60" text-anchor="middle">no</text>
+  <rect class="lay" x="578" y="34" width="168" height="72" rx="10" style="fill:var(--br-bg);stroke:var(--br)"/><text class="it" x="662" y="65" text-anchor="middle">The idea is</text><text class="it" x="662" y="84" text-anchor="middle">supported</text>
+  <path class="ar" d="M117 112 V166" marker-end="url(#ah)"/><text class="al" x="128" y="142">no</text>
+  <rect class="lay" x="14" y="176" width="206" height="72" rx="10" style="fill:var(--neg-bg);stroke:var(--neg)"/><text class="it" x="117" y="207" text-anchor="middle">The idea fails</text><text class="it" x="117" y="226" text-anchor="middle">in this form</text>
+  <path class="ar" d="M399 112 V166" marker-end="url(#ah)"/><text class="al" x="410" y="142">yes</text>
+  <rect class="lay b" x="304" y="176" width="190" height="72" rx="10"/><text class="it" x="399" y="207" text-anchor="middle">This test cannot</text><text class="it" x="399" y="226" text-anchor="middle">tell them apart</text>
+</svg></div><figcaption>How the score decides. T3 and T4, on the waves, have pass marks of their own but do not decide the outcome.</figcaption></figure>
+
+<p><b>The rival to watch is <code>calendar_P5</code>.</b> It fits a normal mouse as well as the project’s model does. If it also passes the three tests that decide, the experiment will not have told a rule from a date.</p>
+<p><b><code>calendar_P0</code> is the weak one.</b> Nothing in it can move after birth, whereas in real mice row C shrinks to a sixth when it is destroyed at birth. It also fits a normal mouse worst. Beating it would mean little.</p>
+<p>The extra runs, in which one fixed setting is changed at a time, are there to show how much a judgement mattered. By the protocol they cannot rescue a failed result.</p>
+
+<!-- ============================================================ S4 -->
+<h2 id="s4"><span class="n">S4</span>The weaknesses, in the project’s own list</h2>
+<p class="lede">Written into the protocol before the run, and shortened here.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Weakness</th><th>Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td>The test is not blind</td><td>Every real result was known before the model was designed, and the idea of overlap came from the paper behind four of the five tests</td></tr>
+    <tr><td>T2 could sink the idea</td><td>At E18 the cortex’s responses to the pad and the lip still overlap by about 30%. If the fibres overlap as much at birth, the rule predicts a shift that real mice do not show</td></tr>
+    <tr><td>Rough inputs</td><td>Overlaps were read off bar charts, and the normal areas were traced on one example picture each</td></tr>
+    <tr><td>A stand-in measure</td><td>In the cortex, overlap was measured from activity and not from the fibres</td></tr>
+    <tr><td>Settings made by judgement</td><td>The handicap of an input that has lost its whiskers, the quarter of the pad’s fibres left after E14, and the strengths of the waves and of the cost of space. Only the first two are varied</td></tr>
+    <tr><td>Simple anatomy</td><td>Flat sheets, 30 inputs for the pad and 40 for the lip, no brainstem of its own, and gradients that were tuned and not measured</td></tr>
+    <tr><td>Not covered</td><td>Mice without the guidance molecule ephrin-A5, fibres that arrive in a scrambled order, and anything human</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============================================================ back matter -->
+<h2 id="todo"><span class="n">S5</span>What remains to do</h2>
+<p class="lede">Where the work stood on 27 December 2026.</p>
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Score the frozen predictions, once.</b><span>The program is written and the predictions are waiting. By the protocol a failure is final for this version, and only a new version may change the model.</span></div><div class="v mid">Next step</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Test the days without data.</b><span>The model also predicts what happens when the whiskers are destroyed at E16, E17 and E18. The project has no real data for those days, so these are its only predictions made without knowing the answer.</span></div><div class="v ok">Needs mice</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Then decide on version 2.</b><span>Better inputs, a brainstem and the cases not covered would all change the model, so they belong to a new version with a protocol of its own.</span></div><div class="v mid">After the score</div></div>
+
+<div class="foot" id="sources">
+  <h4>The project’s records, in the public repository</h4>
+  <ul>
+    <li>The tests, the pass marks and the weaknesses: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/PROTOCOL.md">PROTOCOL</a>. The real mice’s numbers: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/data/altered.json">altered.json</a>. The scoring program: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/score.py">score.py</a>.</li>
+    <li>The commit that froze the predictions: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/commit/aaa6aa7c3f533822c8d19f425eb451e359f128db">aaa6aa7</a>, 22 December 2026.</li>
+  </ul>
+  <h4 style="margin-top:22px">Papers, looked up on OpenAlex on 27 December 2026</h4>
+  <ul class="doi">
+    <li>Aníbal-Martínez et al. 2025. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-025-57052-w">doi:10.1038/s41467-025-57052-w</a></li>
+    <li>Woolsey &amp; Wann 1976, abstract. <i>Journal of Comparative Neurology</i>. <a href="https://doi.org/10.1002/cne.901700105">doi:10.1002/cne.901700105</a></li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>The project is Charith’s. The protocol and the scoring program were written with Claude on 22 December 2026, and Charith ran the tuning and froze the predictions the same day. This page was written by Claude from the repository on 27 December 2026.</p>
+</div>
+
+</div>
+</body>
+</html>

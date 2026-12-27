@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Only Where It Has a Branch — the rule of growth, its rivals, and what tuning on a normal mouse shows</title>
+<meta name="description" content="A small model of the whisker pathway built on one rule: a nerve fibre can win ground only where it already has a branch. The rule, the three rivals it must beat, and how all four were tuned on a normal mouse.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* evidence labels, as the chat used them */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  /* layered figures */
+  .fig .lay{stroke-width:1.4}
+  .fig .lay.w{fill:var(--vl-bg);stroke:var(--vl)}
+  .fig .lay.b{fill:var(--rule-2);stroke:var(--ink-3)}
+  .fig .lay.r{fill:var(--kh-bg);stroke:var(--kh)}
+  .fig .lay.e{fill:var(--panel);stroke:var(--ink-3);stroke-dasharray:6 5}
+  .fig .it{font-size:12.5px;font-weight:700;fill:var(--ink)}
+  .fig .i{font-size:12px;fill:var(--ink-2)}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+  .fig .ar.d{stroke-dasharray:4 4}
+  .fig .al{font-size:11px;font-weight:600;fill:var(--ink-3)}
+  .fig .ahp{fill:var(--ink-3)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">Virtual Mouse Embryo</span> <span class="ch">Whisker map · 2</span> <span class="nm">Only Where It Has a Branch</span></h1>
+  <p class="sub">A small model of the whisker pathway, built on one rule of growth. The rule, the three rivals it has to beat, and what tuning them on a normal mouse shows and does not show.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">A nerve fibre can win ground only where it already has a branch, and a branch that grows too thin is gone for good. So once two inputs have pulled apart, the border between them stays where it is. Nothing in the program says when to stop.</p>
+  <p>The model was written on 22 December 2026 to answer the question that ends the <a href="01-the-whisker-and-the-lip.html#w6">page before</a>. It has three rivals, and all four were tuned the same day on a normal, untouched mouse. Three of the four came out level. They can only be told apart by mice whose whiskers have been destroyed, and that is the business of the <a href="03-score-once.html">next page</a>.</p>
+  <p><b>Citations.</b> The numbers are from the project’s public repository, <a href="https://github.com/CharithL/Virtual-Mouse-embryo">Virtual-Mouse-embryo</a>, as it stood at commit aaa6aa7 of 22 December 2026. For this page the program’s own nine checks were run again and passed, and the normal mouse was grown once more to draw the second figure. No altered mouse was run.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> This is a sketch of a brain and not a brain: flat sheets, seventy inputs and a handful of forces. That it fits a normal mouse proves little, because it was tuned to. Whether the rule is right depends on the tests, and they had not been scored when this was written.</div>
+
+<div class="reads">
+  <a class="rc" href="01-the-whisker-and-the-lip.html"><span class="rk">Read first</span><span class="rt">The Whisker and the Lip</span><span class="rd">What real mice show, and why one closing date does not fit two borders.</span></a>
+  <a class="rc nx" href="03-score-once.html"><span class="rk">Next page</span><span class="rt">Score Once</span><span class="rd">The five tests, their pass marks, and where the work stands.</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The model</div>
+  <ol>
+    <li><a href="#r1"><b>R1</b>The rule</a></li>
+    <li><a href="#r2"><b>R2</b>Two stages, one rule</a></li>
+    <li><a href="#r3"><b>R3</b>Three rivals</a></li>
+    <li><a href="#r4"><b>R4</b>Tuned on a normal mouse</a></li>
+    <li><a href="#r5"><b>R5</b>What the tuning cannot show</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol>
+    <li><a href="#todo"><b>R6</b>What remains to do</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ R1 -->
+<h2 id="r1"><span class="n">R1</span>The rule</h2>
+<p class="lede">Four steps, with no date in any of them.</p>
+
+<div class="chain">
+  <div class="lk"><div class="t">Fibres arrive and overlap</div><div class="d">Each input spreads its branches around its own place on the map. Near the border, the pad’s branches and the lip’s share the same ground.</div></div>
+  <div class="lk"><div class="t">They compete</div><div class="d">Wherever two inputs share a spot, the stronger one grows there and the weaker one shrinks.</div></div>
+  <div class="lk"><div class="t">Thin branches vanish</div><div class="d">A branch that falls below a hundredth of full density is taken away. It cannot grow back.</div></div>
+  <div class="lk"><div class="t">So ground changes hands only where both are present</div><div class="d">While two inputs still overlap, the loss of one lets the other in. Once they have pulled apart, there is nothing there to let in.</div></div>
+</div>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 286" role="img" aria-label="The rule in two cases. If the pad’s and the lip’s branches still overlap when the whiskers are destroyed, the lip takes the shared ground and the border moves. If they have already pulled apart, the border stays.">
+  <text class="h" x="260" y="24" text-anchor="middle">Still overlapping</text><text class="h" x="596" y="24" text-anchor="middle">Already apart</text>
+  <text class="it" x="14" y="86">Before</text><text class="it" x="14" y="188">After the</text><text class="it" x="14" y="206">whiskers go</text>
+  <rect x="236" y="46" width="60" height="68" fill="var(--pl-bg)"/><text class="k1" x="266" y="42" text-anchor="middle">shared</text>
+  <rect class="lay w" x="116" y="54" width="180" height="24" rx="4"/><text class="i" x="126" y="71">pad</text>
+  <rect class="lay r" x="236" y="84" width="168" height="24" rx="4"/><text class="i" x="394" y="101" text-anchor="end">lip</text>
+  <line x1="266" y1="50" x2="266" y2="116" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect class="lay w" x="116" y="158" width="120" height="24" rx="4"/><text class="i" x="126" y="175">pad</text>
+  <rect class="lay r" x="236" y="188" width="168" height="24" rx="4"/><text class="i" x="394" y="205" text-anchor="end">lip</text>
+  <line x1="236" y1="152" x2="236" y2="220" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text class="k3" x="260" y="248" text-anchor="middle">The border moves</text>
+  <rect class="lay w" x="452" y="54" width="144" height="24" rx="4"/><text class="i" x="462" y="71">pad</text>
+  <rect class="lay r" x="596" y="84" width="144" height="24" rx="4"/><text class="i" x="730" y="101" text-anchor="end">lip</text>
+  <line x1="596" y1="50" x2="596" y2="116" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect class="lay w" x="452" y="158" width="144" height="24" rx="4"/><text class="i" x="462" y="175">pad</text>
+  <rect class="lay r" x="596" y="188" width="144" height="24" rx="4"/><text class="i" x="730" y="205" text-anchor="end">lip</text>
+  <line x1="596" y1="152" x2="596" y2="220" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text class="k3" x="596" y="248" text-anchor="middle">The border stays</text>
+  <text class="s" x="14" y="276">Bars show where each input has branches. The dashed line is the border between the two areas.</text>
+</svg></div><figcaption>The rule in its two cases. Both are among the program’s own checks, on a toy strip of ground and not on a mouse.</figcaption></figure>
+
+<!-- ============================================================ R2 -->
+<h2 id="r2"><span class="n">R2</span>Two stages, one rule</h2>
+<p class="lede">First the thalamus, then the cortex.</p>
+
+<p>The model follows the real pathway in two stages and uses the same rule in both. In the first, 30 inputs from the pad and 40 from the lip compete for the thalamus, starting on E16. In the second, the fibres of the thalamus compete for the cortex, starting on E18. The cortex reads each patch of thalamus by who holds it on P3. Both stages run to P8, the age at which the real maps were measured in the 2025 study.</p>
+<p>Four forces act on every branch:</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Force</th><th>What it does</th><th>How it was set</th></tr></thead>
+  <tbody>
+    <tr><td>Chemical gradients</td><td>Hold each fibre near its own place on the map</td><td>Tuned on the normal mouse</td></tr>
+    <tr><td>Waves of early activity</td><td>Let neighbours that fire together support each other</td><td>By judgement, before any run</td></tr>
+    <tr><td>Loss of whiskers</td><td>Gives an input a handicap from the day its whiskers go</td><td>By judgement; later varied, to see how much it matters</td></tr>
+    <tr><td>The cost of space</td><td>Holds back an input that has more than a fair share</td><td>By judgement, before any run</td></tr>
+  </tbody>
+</table></div>
+<p>One more setting was a judgement. When the whiskers are destroyed at E14, the model leaves the pad a quarter of its fibres. This one was varied afterwards too.</p>
+
+<!-- ============================================================ R3 -->
+<h2 id="r3"><span class="n">R3</span>Three rivals</h2>
+<p class="lede">A rule is worth something only if simpler ideas fail where it succeeds.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Model</th><th>Its idea</th><th>The question it puts</th></tr></thead>
+  <tbody>
+    <tr><td><code>relay</code></td><td>The rule works in the thalamus, and the cortex follows</td><td>The project’s own idea, and the one on trial</td></tr>
+    <tr><td><code>cortex_only</code></td><td>The same rule, but the thalamus takes no notice of the loss</td><td>Does the thalamus matter?</td></tr>
+    <tr><td><code>calendar_P0</code></td><td>No rule about overlap. Everything freezes at birth</td><td>Would a date do as well?</td></tr>
+    <tr><td><code>calendar_P5</code></td><td>The same, but everything freezes on P5</td><td>Would a later date do as well?</td></tr>
+  </tbody>
+</table></div>
+<p>A rival that is given a poor chance proves nothing. So all four models had the same tuning: the same 200 random settings to choose from, and the same normal mouse to fit.</p>
+
+<!-- ============================================================ R4 -->
+<h2 id="r4"><span class="n">R4</span>Tuned on a normal mouse</h2>
+<p class="lede">The tuning may open one file, and there is no injured mouse in it.</p>
+
+<p>Four settings were free: how far the lip’s fibres spread at first, how fast fibres compete, how tightly the gradients hold them, and how far the thalamus’s fibres spread in the cortex. They were chosen to match five measurements of a normal mouse, all taken from the 2025 study.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Measurement</th><th>Real mouse</th><th>Model, <code>relay</code></th><th>Miss, in tolerances</th></tr></thead>
+  <tbody>
+    <tr><td>Pad and lip overlap in the thalamus, E16</td><td>34% ± 3</td><td>32.0%</td><td>0.7</td></tr>
+    <tr><td>Overlap in the cortex, E18</td><td>30% ± 5</td><td>35.0%</td><td>1.0</td></tr>
+    <tr><td>Overlap in the cortex, P4</td><td>5% ± 3</td><td>7.5%</td><td>0.8</td></tr>
+    <tr><td>The pad’s share of the thalamus</td><td>51% ± 5</td><td>48.6%</td><td>0.5</td></tr>
+    <tr><td>The pad’s share of the cortex</td><td>43% ± 5</td><td>42.9%</td><td>0.0</td></tr>
+  </tbody>
+</table></div>
+<p>The ± is the tolerance the project allowed itself, not the error of the measurement. The rule was to stop if <code>relay</code> missed any of the five by more than twice its tolerance. Its largest miss was one tolerance, so the work went on.</p>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 274" role="img" aria-label="The normal mouse as the model grows it. In the thalamus the pad’s share falls gradually across the map at E16 and in one sharp step at P3. In the cortex it falls gradually at E18 and much more steeply at P4.">
+  <text class="s" x="50" y="66" text-anchor="end">100</text><text class="s" x="50" y="141" text-anchor="end">50</text><text class="s" x="50" y="216" text-anchor="end">0</text>
+  <text class="h" x="210" y="24" text-anchor="middle">Thalamus</text><g stroke="var(--rule)"><line x1="60" y1="137" x2="360" y2="137"/><line x1="60" y1="62" x2="360" y2="62"/></g><line x1="60" y1="212" x2="360" y2="212" stroke="var(--ink-3)" stroke-width="1.4"/><path d="M64.7 62.1 L74.1 62.1 L83.4 62.3 L92.8 62.5 L102.2 63.0 L111.6 63.8 L120.9 65.3 L130.3 67.7 L139.7 71.4 L149.1 76.7 L158.4 83.9 L167.8 93.6 L177.2 104.9 L186.6 118.0 L195.9 131.6 L205.3 146.6 L214.7 160.6 L224.1 173.1 L233.4 184.1 L242.8 192.9 L252.2 199.6 L261.6 204.3 L270.9 207.5 L280.3 209.4 L289.7 210.7 L299.1 211.3 L308.4 211.7 L317.8 211.8 L327.2 211.9 L336.6 212.0 L345.9 212.0 L355.3 212.0" fill="none" stroke="var(--ink-3)" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M64.7 62.0 L74.1 62.0 L83.4 62.0 L92.8 62.0 L102.2 62.0 L111.6 62.0 L120.9 62.0 L130.3 62.0 L139.7 62.0 L149.1 62.0 L158.4 62.0 L167.8 62.0 L177.2 62.0 L186.6 62.0 L195.9 62.0 L205.3 129.5 L214.7 212.0 L224.1 212.0 L233.4 212.0 L242.8 212.0 L252.2 212.0 L261.6 212.0 L270.9 212.0 L280.3 212.0 L289.7 212.0 L299.1 212.0 L308.4 212.0 L317.8 212.0 L327.2 212.0 L336.6 212.0 L345.9 212.0 L355.3 212.0" fill="none" stroke="var(--vl)" stroke-width="2.8"/><text class="k2" x="262" y="152">E16</text><text x="192" y="98" text-anchor="end" style="font-size:12.5px;font-weight:700;fill:var(--vl)">P3</text><text class="s" x="60" y="232">pad side</text><text class="s" x="360" y="232" text-anchor="end">lip side</text>
+  <text class="h" x="580" y="24" text-anchor="middle">Cortex</text><g stroke="var(--rule)"><line x1="430" y1="137" x2="730" y2="137"/><line x1="430" y1="62" x2="730" y2="62"/></g><line x1="430" y1="212" x2="730" y2="212" stroke="var(--ink-3)" stroke-width="1.4"/><path d="M433.8 62.3 L441.2 62.5 L448.8 62.8 L456.2 63.2 L463.8 63.9 L471.2 64.8 L478.8 66.2 L486.2 68.1 L493.8 70.6 L501.2 74.1 L508.8 78.3 L516.2 83.9 L523.8 90.7 L531.2 98.4 L538.8 107.5 L546.2 117.2 L553.8 127.9 L561.2 139.0 L568.8 150.2 L576.2 160.7 L583.8 171.0 L591.2 179.9 L598.8 187.8 L606.2 194.3 L613.8 199.6 L621.2 203.5 L628.8 206.4 L636.2 208.4 L643.8 209.8 L651.2 210.7 L658.8 211.2 L666.2 211.6 L673.8 211.8 L681.2 211.9 L688.8 211.9 L696.2 212.0 L703.8 212.0 L711.2 212.0 L718.8 212.0 L726.2 212.0" fill="none" stroke="var(--ink-3)" stroke-width="2.2" stroke-dasharray="6 5"/><path d="M433.8 62.0 L441.2 62.0 L448.8 62.0 L456.2 62.0 L463.8 62.0 L471.2 62.0 L478.8 62.0 L486.2 62.0 L493.8 62.0 L501.2 62.0 L508.8 62.0 L516.2 62.0 L523.8 62.0 L531.2 62.2 L538.8 66.9 L546.2 86.7 L553.8 98.2 L561.2 155.2 L568.8 208.5 L576.2 212.0 L583.8 212.0 L591.2 212.0 L598.8 212.0 L606.2 212.0 L613.8 212.0 L621.2 212.0 L628.8 212.0 L636.2 212.0 L643.8 212.0 L651.2 212.0 L658.8 212.0 L666.2 212.0 L673.8 212.0 L681.2 212.0 L688.8 212.0 L696.2 212.0 L703.8 212.0 L711.2 212.0 L718.8 212.0 L726.2 212.0" fill="none" stroke="var(--vl)" stroke-width="2.8"/><text class="k2" x="640" y="152">E18</text><text x="542" y="98" text-anchor="end" style="font-size:12.5px;font-weight:700;fill:var(--vl)">P4</text><text class="s" x="430" y="232">pad side</text><text class="s" x="730" y="232" text-anchor="end">lip side</text>
+  <text class="s" x="60" y="262">Height: the pad’s share of the branches at each place, in %. The slope between the two sides is the ground they share.</text>
+</svg></div><figcaption>A normal mouse, as the model grows it. The border begins as a slope and becomes a step. Drawn for this page by running the repository’s own program, <code>relay</code>, with its frozen settings; the run gave the same numbers as the ones stored there.</figcaption></figure>
+
+<!-- ============================================================ R5 -->
+<h2 id="r5"><span class="n">R5</span>What the tuning cannot show</h2>
+<p class="lede">Three models in a dead heat, and one left behind.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>Model</th><th>Total misfit</th><th>What it means</th></tr></thead>
+  <tbody>
+    <tr><td><code>calendar_P5</code></td><td>2.33</td><td rowspan="3">Level. On a normal mouse these three grow almost the same map</td></tr>
+    <tr><td><code>relay</code></td><td>2.36</td></tr>
+    <tr><td><code>cortex_only</code></td><td>2.36</td></tr>
+    <tr><td><code>calendar_P0</code></td><td>13.26</td><td>Frozen at birth, it cannot finish separating the pad from the lip. At P4 they still overlap by 15%, where the real mouse shows 5%</td></tr>
+  </tbody>
+</table></div>
+<p>Total misfit is the sum of the five misses, each squared, so smaller is better. All four models settled on the very same settings, one draw out of the 200.</p>
+
+<div class="box gold"><h4>Why this is not a result</h4>
+  <p><b>A normal mouse cannot tell a rule from a date.</b> If no whiskers are lost, <code>relay</code> and <code>cortex_only</code> do exactly the same thing, and a brain that freezes on P5 has all but finished its map. The four models part company only when something is taken away.</p>
+</div>
+
+<!-- ============================================================ back matter -->
+<h2 id="todo"><span class="n">R6</span>What remains to do</h2>
+<p class="lede">The weak points of the model itself. Those of the tests are on the <a href="03-score-once.html#s4">next page</a>.</p>
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Replace the values read by eye.</b><span>The three overlaps were read off bar charts, and the two shares were traced by hand on one example picture each. The study publishes its source data, which would replace both.</span></div><div class="v mid">To do</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Give the brainstem a place.</b><span>In real mice the brainstem’s map shifts too. The model has no brainstem of its own.</span></div><div class="v mid">Left out</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Measure the gradients.</b><span>How steep they are was tuned, not taken from an experiment.</span></div><div class="v ok">To find</div></div>
+
+<div class="foot" id="sources">
+  <h4>The project’s records, in the public repository</h4>
+  <ul>
+    <li>The model: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/model.py">model.py</a>. The tuning: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/run.py">run.py</a>, with its targets in <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/data/normal.json">normal.json</a> and the settings it chose in <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/results/params.json">params.json</a>.</li>
+    <li>The rule and the rivals in words: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/README.md">README</a>. The settings made by judgement: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/PROTOCOL.md">PROTOCOL</a>. The program’s own checks: <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/test_model.py">test_model.py</a>.</li>
+  </ul>
+  <h4 style="margin-top:22px">Paper, looked up on OpenAlex on 27 December 2026</h4>
+  <ul class="doi">
+    <li>Aníbal-Martínez et al. 2025. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-025-57052-w">doi:10.1038/s41467-025-57052-w</a></li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>The project is Charith’s. The model, its rivals and its checks were written with Claude on 22 December 2026, and Charith ran the tuning the same day. This page was written by Claude from the repository on 27 December 2026.</p>
+</div>
+
+</div>
+</body>
+</html>

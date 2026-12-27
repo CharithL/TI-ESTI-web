@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Whisker and the Lip — what becomes of a mouse’s brain map when its whiskers are taken away</title>
+<meta name="description" content="What two studies of real mice show about the map of the face in the brain: the lip takes over the whiskers’ space if they are lost before birth, and not if they are lost at birth.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* evidence labels, as the chat used them */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  /* layered figures */
+  .fig .lay{stroke-width:1.4}
+  .fig .lay.w{fill:var(--vl-bg);stroke:var(--vl)}
+  .fig .lay.b{fill:var(--rule-2);stroke:var(--ink-3)}
+  .fig .lay.r{fill:var(--kh-bg);stroke:var(--kh)}
+  .fig .lay.e{fill:var(--panel);stroke:var(--ink-3);stroke-dasharray:6 5}
+  .fig .it{font-size:12.5px;font-weight:700;fill:var(--ink)}
+  .fig .i{font-size:12px;fill:var(--ink-2)}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+  .fig .ar.d{stroke-dasharray:4 4}
+  .fig .al{font-size:11px;font-weight:600;fill:var(--ink-3)}
+  .fig .ahp{fill:var(--ink-3)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">Virtual Mouse Embryo</span> <span class="ch">Whisker map · 1</span> <span class="nm">The Whisker and the Lip</span></h1>
+  <p class="sub">Every whisker on a mouse’s face has its own patch of brain. What becomes of the patches when the whiskers are taken away before birth, on the day of birth, and in the week after.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">Take away a mouse’s main whiskers five days before birth, and the upper lip takes over their space in the brain. Take them away on the day of birth, and it does not. Yet between one row of whiskers and the next, the borders can still move for several days. The project asks whether one simple rule of growth can explain all of this.</p>
+  <p>The page is about real mice only. It draws on two studies made nearly fifty years apart, and the project’s tests are taken from them. The <a href="02-only-where-it-has-a-branch.html">next page</a> gives the rule, and the <a href="03-score-once.html">last one</a> says how it will be judged.</p>
+  <p><b>Citations.</b> The figures were checked on 27 December 2026 against the full text of Aníbal-Martínez and colleagues (2025) and the abstract of Woolsey and Wann (1976), whose full paper was not read. Papers with a DOI under Sources were looked up on OpenAlex the same day.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> Nothing here is a result of the project. These findings were known before its model was designed. The 2025 study also has an explanation of its own, in which genes switched on in the thalamus play a part. The project’s rule is a different idea, and it is not proved by the facts it was built on.</div>
+
+<div class="reads">
+  <a class="rc" href="02-only-where-it-has-a-branch.html"><span class="rk">Next page</span><span class="rt">Only Where It Has a Branch</span><span class="rd">The rule of growth, the three rivals it must beat, and how all four were tuned.</span></a>
+  <a class="rc nx" href="../digital-baby/04-growing-a-brain.html#g5"><span class="rk">In Digital Baby</span><span class="rt">Growing a Brain</span><span class="rd">Charith’s question behind this work: if a brain is too big to copy, can we find the rules that grow it?</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The mice</div>
+  <ol>
+    <li><a href="#w1"><b>W1</b>A face drawn on the brain</a></li>
+    <li><a href="#w2"><b>W2</b>Taken away before birth</a></li>
+    <li><a href="#w3"><b>W3</b>Taken away at birth</a></li>
+    <li><a href="#w4"><b>W4</b>One row at a time</a></li>
+    <li><a href="#w5"><b>W5</b>The waves that make the barrels</a></li>
+    <li><a href="#w6"><b>W6</b>A date, or a rule?</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol>
+    <li><a href="#todo"><b>W7</b>What the mice leave open</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ W1 -->
+<h2 id="w1"><span class="n">W1</span>A face drawn on the brain</h2>
+<p class="lede">Each whisker has an address.</p>
+
+<p>A mouse feels its way with its face. What a whisker touches is passed on in three steps: to the brainstem, from there to a relay called the thalamus, and from there to the cortex. At each step the whiskers keep their places, so the face is laid out on the brain like a map. In the cortex every whisker ends in a clump of its own, called a <i>barrel</i>. Woolsey and Van der Loos described the barrels in 1970.</p>
+<p>Two neighbours matter here. The long whiskers of the <b>pad</b>, beside the nose, have large barrels with sharp edges. The short whiskers of the <b>upper lip</b> are more numerous, and their barrels are small and blurred. In the cortex the two areas lie side by side, with one border between them.</p>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 262" role="img" aria-label="The whisker pathway in three steps. Inputs from the whisker pad and the upper lip are apart in the brainstem, overlap when they first reach the thalamus, and end in two areas of the cortex with one border between them.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <text class="h" x="76" y="26" text-anchor="middle">The face</text><text class="h" x="272" y="26" text-anchor="middle">Brainstem</text><text class="h" x="468" y="26" text-anchor="middle">Thalamus</text><text class="h" x="676" y="26" text-anchor="middle">Cortex</text>
+  <rect class="lay w" x="14" y="48" width="124" height="62" rx="9"/><text class="it" x="76" y="75" text-anchor="middle">Whisker pad</text><text class="i" x="76" y="94" text-anchor="middle">long whiskers</text>
+  <rect class="lay r" x="14" y="126" width="124" height="74" rx="9"/><text class="it" x="76" y="159" text-anchor="middle">Upper lip</text><text class="i" x="76" y="178" text-anchor="middle">short whiskers</text>
+  <path class="ar" d="M144 79 H198" marker-end="url(#ah)"/><path class="ar" d="M144 163 H198" marker-end="url(#ah)"/>
+  <rect class="lay w" x="208" y="48" width="128" height="62" rx="9"/><text class="i" x="272" y="84" text-anchor="middle">pad</text>
+  <rect class="lay r" x="208" y="126" width="128" height="74" rx="9"/><text class="i" x="272" y="168" text-anchor="middle">lip</text>
+  <path class="ar" d="M342 79 H394" marker-end="url(#ah)"/><path class="ar" d="M342 163 H394" marker-end="url(#ah)"/>
+  <rect class="lay w" x="404" y="48" width="128" height="78" rx="9"/><text class="i" x="468" y="68" text-anchor="middle">pad</text>
+  <rect x="404" y="78" width="128" height="122" rx="9" style="fill:var(--kh);fill-opacity:.14;stroke:var(--kh);stroke-width:1.4;stroke-dasharray:6 4"/><text class="i" x="468" y="168" text-anchor="middle">lip</text><text class="it" x="468" y="107" text-anchor="middle">shared</text>
+  <path class="ar" d="M538 79 H596" marker-end="url(#ah)"/><path class="ar" d="M538 163 H596" marker-end="url(#ah)"/>
+  <rect class="lay w" x="606" y="48" width="140" height="65" rx="9"/><text class="it" x="676" y="77" text-anchor="middle">Pad area</text><text class="i" x="676" y="96" text-anchor="middle">large, sharp barrels</text>
+  <rect class="lay r" x="606" y="115" width="140" height="85" rx="9"/><text class="it" x="676" y="154" text-anchor="middle">Lip area</text><text class="i" x="676" y="173" text-anchor="middle">small, blurred barrels</text>
+  <text class="s" x="272" y="224" text-anchor="middle">apart from the start</text><text class="s" x="468" y="224" text-anchor="middle">overlapping at E16</text><text class="s" x="676" y="224" text-anchor="middle">one border</text>
+  <text class="s" x="14" y="252">E16 is embryonic day 16. A mouse is born at about E19. Not to scale.</text>
+</svg></div><figcaption>The path from the face to the cortex. The place to watch is the thalamus, where the lip’s fibres first spread over most of the ground that will belong to the whiskers.</figcaption></figure>
+
+<!-- ============================================================ W2 -->
+<h2 id="w2"><span class="n">W2</span>Taken away before birth</h2>
+<p class="lede">Embryonic day 14, five days before birth.</p>
+
+<p>Mar Aníbal-Martínez, Guillermina López-Bendito and their colleagues destroyed the whiskers of one pad in mouse embryos at E14. At that age the nerves of the face have only just reached the brainstem, and nothing from the brainstem has reached the thalamus. Eight days after birth they looked at the map.</p>
+<p><b>It had been redrawn.</b> In the cortex the whiskers’ area had lost 54% of its ground, and the lip’s had grown by 34%. The same shift showed in the brainstem and in the thalamus. On the lip itself nothing had changed: it had the same number of whiskers, of the same size.</p>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 256" role="img" aria-label="Cortical areas after the main whiskers are destroyed, as a percentage of normal. Destroyed at embryonic day 14: pad area 46, lip area 134. Destroyed on the day of birth: no significant change in either.">
+  <text class="h" x="14" y="24">Whiskers destroyed</text><text class="h" x="250" y="24">Area in the cortex, % of normal</text>
+  <g stroke="var(--rule)"><line x1="250" y1="38" x2="250" y2="204"/><line x1="395" y1="38" x2="395" y2="204"/><line x1="685" y1="38" x2="685" y2="204"/></g>
+  <text class="it" x="14" y="72">Before birth, at E14</text>
+  <text class="i" x="240" y="62" text-anchor="end">pad</text><rect x="250" y="48" width="133.4" height="20" rx="3" fill="var(--vl)"/><text class="it" x="392" y="63">46</text>
+  <text class="i" x="240" y="90" text-anchor="end">lip</text><rect x="250" y="76" width="388.6" height="20" rx="3" fill="var(--kh)"/><text class="it" x="647" y="91">134</text>
+  <text class="it" x="14" y="160">On the day of birth</text>
+  <text class="i" x="240" y="150" text-anchor="end">pad</text><rect x="250" y="136" width="290" height="20" rx="3" style="fill:var(--vl-bg);stroke:var(--vl);stroke-width:1.4;stroke-dasharray:5 4"/><text class="i" x="552" y="151">no significant change</text>
+  <text class="i" x="240" y="178" text-anchor="end">lip</text><rect x="250" y="164" width="290" height="20" rx="3" style="fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.4;stroke-dasharray:5 4"/><text class="i" x="552" y="179">no significant change</text>
+  <line x1="540" y1="38" x2="540" y2="204" stroke="var(--ink-3)" stroke-width="1.6"/>
+  <text class="s" x="250" y="224" text-anchor="middle">0</text><text class="s" x="395" y="224" text-anchor="middle">50</text><text class="s" x="540" y="224" text-anchor="middle">100, normal</text><text class="s" x="685" y="224" text-anchor="middle">150</text>
+</svg></div><figcaption>The same injury, five days apart. Measured eight days after birth (Aníbal-Martínez et al. 2025). For the later group the paper reports no significant difference, so its bars are drawn at 100 and dashed.</figcaption></figure>
+
+<p>The lip gained more than room. Its barrels grew larger and sharper, like those of the whiskers that were gone. As adults, mice that had lost their main whiskers at E14 on both sides told textures apart as well as normal mice did. Mice whose whiskers had only just been trimmed could not.</p>
+
+<!-- ============================================================ W3 -->
+<h2 id="w3"><span class="n">W3</span>Taken away at birth</h2>
+<p class="lede">The same operation, on the day the mouse is born.</p>
+
+<p>Done on the day of birth, written P0, the operation moved no border. The whiskers’ barrels lost their sharp edges, but their area kept its ground, and the lip gained nothing. The same held in the brainstem and the thalamus.</p>
+<p><b>So between E14 and birth something closes.</b> The study compared those two days only, so it does not say when.</p>
+
+<!-- ============================================================ W4 -->
+<h2 id="w4"><span class="n">W4</span>One row at a time</h2>
+<p class="lede">An older experiment, on a finer border.</p>
+
+<p>The whiskers of the pad stand in five rows, A to E. In 1976 Thomas Woolsey and Janice Wann destroyed only the middle one, row C, in mice of different ages, and measured the barrels once the mice were sixty days old. Lost in the first two days of life, the row kept about a sixth of its normal size. Lost later, it kept more.</p>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 318" role="img" aria-label="Size of the row C barrels in the adult, as a percentage of normal, by the day on which row C was destroyed: 17 at P0, 16 at P1, 38 at P2, 52 at P3, 79 at P4 and 100 at P6.">
+  <text class="h" x="14" y="24">Size of row C in the adult brain, % of normal</text>
+  <g stroke="var(--rule)"><line x1="70" y1="50" x2="730" y2="50"/><line x1="70" y1="100" x2="730" y2="100"/><line x1="70" y1="150" x2="730" y2="150"/><line x1="70" y1="200" x2="730" y2="200"/></g>
+  <line x1="70" y1="250" x2="730" y2="250" stroke="var(--ink-3)" stroke-width="1.4"/>
+  <text class="s" x="60" y="54" text-anchor="end">100</text><text class="s" x="60" y="104" text-anchor="end">75</text><text class="s" x="60" y="154" text-anchor="end">50</text><text class="s" x="60" y="204" text-anchor="end">25</text><text class="s" x="60" y="254" text-anchor="end">0</text>
+  <polyline points="100,216 200,218 300,174 400,146 500,92 700,50" fill="none" stroke="var(--vl)" stroke-width="2.6"/>
+  <g fill="var(--vl)"><circle cx="100" cy="216" r="6"/><circle cx="200" cy="218" r="6"/><circle cx="300" cy="174" r="6"/><circle cx="400" cy="146" r="6"/><circle cx="500" cy="92" r="6"/><circle cx="700" cy="50" r="6"/></g>
+  <text class="it" x="100" y="204" text-anchor="middle">17</text><text class="it" x="200" y="206" text-anchor="middle">16</text><text class="it" x="292" y="162" text-anchor="middle">38</text><text class="it" x="392" y="134" text-anchor="middle">52</text><text class="it" x="490" y="80" text-anchor="middle">79</text><text class="it" x="690" y="38" text-anchor="middle">normal</text>
+  <text class="s" x="100" y="272" text-anchor="middle">P0, birth</text><text class="s" x="200" y="272" text-anchor="middle">P1</text><text class="s" x="300" y="272" text-anchor="middle">P2</text><text class="s" x="400" y="272" text-anchor="middle">P3</text><text class="s" x="500" y="272" text-anchor="middle">P4</text><text class="s" x="700" y="272" text-anchor="middle">P6</text>
+  <text class="s" x="400" y="302" text-anchor="middle">Day on which row C was destroyed</text>
+</svg></div><figcaption>Row C by the day it was destroyed (Woolsey &amp; Wann 1976, from the abstract). The paper calls the day of birth day 1; here it is P0, as in the project. No mice were operated on at P5.</figcaption></figure>
+
+<p>Rows B and D, on either side, grew by just what row C had lost, and the pad’s area as a whole stayed the same size. No ground was lost. It changed hands.</p>
+
+<div class="box gold"><h4>Two borders, two closing times</h4>
+  <p>The border between the whiskers and the lip is fixed by the day of birth. The borders between the rows are not. They close little by little, and by P6 they no longer move.</p>
+</div>
+
+<!-- ============================================================ W5 -->
+<h2 id="w5"><span class="n">W5</span>The waves that make the barrels</h2>
+<p class="lede">Before it feels anything, the thalamus is already active.</p>
+
+<p>In the embryo, waves of activity pass through the thalamus although no whisker has moved. Without them no barrels form (Antón-Bolaños et al. 2019). The 2025 study used this to ask what the waves do for the border. In some embryos it kept the thalamus quiet, by giving its cells an extra potassium channel, and destroyed the whiskers as well.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>What was done</th><th>The border</th><th>The barrels</th></tr></thead>
+  <tbody>
+    <tr><td>Whiskers destroyed at E14</td><td>Moves; the lip gains</td><td>Formed; the lip’s are larger and sharper</td></tr>
+    <tr><td>Whiskers destroyed at E14, waves blocked</td><td>Moves in the same way</td><td>None</td></tr>
+    <tr><td>Waves blocked, whiskers left alone</td><td>Hardly moves</td><td>None</td></tr>
+    <tr><td>Whiskers destroyed at birth</td><td>Stays</td><td>The whiskers’ own are blurred</td></tr>
+  </tbody>
+</table></div>
+<p><b>The waves make the barrels. They do not set the border.</b> A model of the border has to get both halves of that right.</p>
+
+<!-- ============================================================ W6 -->
+<h2 id="w6"><span class="n">W6</span>A date, or a rule?</h2>
+<p class="lede">Two ways to explain why a border stops moving.</p>
+
+<p>One is a <b>date</b>. The brain can be reshaped until a certain day, and then it sets. That is simple, but one date sits badly with two borders. Set it at birth, and the rows of whiskers should not move afterwards, though they do. Set it five days later, and the lip should still be able to spread at birth, though it does not.</p>
+<p>The other is a <b>rule</b> with no date in it. Fibres compete for ground, but only where they overlap. The pad and the lip overlap when they first reach the thalamus. If they have pulled apart by birth, their border sets early. If neighbouring rows take longer to pull apart, theirs sets later. One rule would then give two closing times. This is the project’s idea.</p>
+
+<div class="ax"><span class="lb">THE PROJECT’S QUESTION</span><span class="st">“If the main whiskers are destroyed at E14, the lip area takes over their space. If they are destroyed at birth, it does not. Can one simple growth rule, tuned only on a normal mouse, reproduce both?”</span></div>
+
+<p><b>The authors’ own account is different.</b> After the operation at E14, the lip’s cells in the thalamus came to resemble the whiskers’ cells in the genes they use. The authors think that this change, along with remapping that begins in the brainstem, guides the shift. They also saw the overlap in the thalamus, and that is where the project took its idea. If the project’s model passes its tests, the rule will have been shown to be enough. That would not show that the genes do nothing.</p>
+
+<!-- ============================================================ back matter -->
+<h2 id="todo"><span class="n">W7</span>What the mice leave open</h2>
+<p class="lede">Three gaps that bear on the project’s tests.</p>
+<div class="gstrip"><div class="n">1</div><div class="t"><b>The days between E14 and birth.</b><span>The project has no data for whiskers destroyed at E16, E17 or E18, the days on which the border should close. Its model predicts them all the same.</span></div><div class="v mid">No data</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>How much the fibres overlap in the cortex at birth.</b><span>What was measured is where the cortex responds to the pad and to the lip, at E18 and again at P4. That stands in for the fibres themselves.</span></div><div class="v mid">Stand-in measure</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Read Woolsey and Wann in full.</b><span>The percentages for row C are in the abstract. How much they varied from mouse to mouse was not checked.</span></div><div class="v ok">To read</div></div>
+
+<div class="foot" id="sources">
+  <h4>Papers, looked up on OpenAlex on 27 December 2026</h4>
+  <ul class="doi">
+    <li>Aníbal-Martínez et al. 2025. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-025-57052-w">doi:10.1038/s41467-025-57052-w</a></li>
+    <li>Antón-Bolaños et al. 2019, abstract. <i>Science</i>. <a href="https://doi.org/10.1126/science.aav7617">doi:10.1126/science.aav7617</a></li>
+    <li>Woolsey &amp; Van der Loos 1970, record only. <i>Brain Research</i>. <a href="https://doi.org/10.1016/0006-8993(70)90079-X">doi:10.1016/0006-8993(70)90079-X</a></li>
+    <li>Woolsey &amp; Wann 1976, abstract. <i>Journal of Comparative Neurology</i>. <a href="https://doi.org/10.1002/cne.901700105">doi:10.1002/cne.901700105</a></li>
+  </ul>
+  <h4 style="margin-top:22px">The project’s records, in the public repository</h4>
+  <ul>
+    <li>The question in W6 is from the <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/README.md">README of whisker_v1</a>; the measurements that the project uses are listed in <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/data/normal.json">normal.json</a> and <a href="https://github.com/CharithL/Virtual-Mouse-embryo/blob/aaa6aa7c3f533822c8d19f425eb451e359f128db/whisker_v1/data/altered.json">altered.json</a>.</li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>The experiments are their authors’. The project, and the question of whether one rule can account for them, is Charith’s. This page was written by Claude from the papers and the repository on 27 December 2026.</p>
+</div>
+
+</div>
+</body>
+</html>

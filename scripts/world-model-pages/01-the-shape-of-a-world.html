@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Shape of a World — World Model, HCWM 0.x to 1.7</title>
+<meta name="description" content="Part 1 of the World Model series: what local learning rules can recover of a hidden causal structure from raw senses, and why a copy of one’s own movement matters.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* result labels */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+
+  /* charts and diagrams */
+  .ax a.src{margin-left:9px;font:600 12.4px/1.5 var(--sans);white-space:nowrap}
+  .fig .b1{fill:var(--br)} .fig .b0{fill:var(--ink-3);opacity:.5}
+  .fig .b2{fill:var(--br-bg);stroke:var(--br);stroke-width:1.4}
+  .fig .grid{stroke:var(--rule);stroke-width:1}
+  .fig .base{stroke:var(--ink-3);stroke-width:1}
+  .fig .ref{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4}
+  .fig .l{font-size:13px;fill:var(--ink-2)} .fig .l.on{font-weight:700;fill:var(--ink)}
+  .fig .v{font-size:13px;font-weight:600;fill:var(--ink)}
+  .fig .nd{fill:var(--panel);stroke:var(--ink-3);stroke-width:1.4}
+  .fig .nd.on{fill:var(--br-bg);stroke:var(--br);stroke-width:2}
+  .fig .nd.bad{fill:var(--neg-bg);stroke:var(--neg);stroke-width:2}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6} .fig .ar.d{stroke-dasharray:5 4}
+  .fig .ahp{fill:var(--ink-3)}
+  .fig .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;font:400 12.8px/1.4 var(--sans);color:var(--ink-2)}
+  .fig .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .fig .key .k-1{background:var(--br)} .fig .key .k-0{background:var(--ink-3);opacity:.5} .fig .key .k-2{background:var(--br-bg);box-shadow:inset 0 0 0 1.4px var(--br)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">World Model</span> <span class="ch">Part 1 &middot; HCWM 0.x to 1.7</span> <span class="nm">The Shape of a World</span></h1>
+  <p class="sub">Local learning rules, unlabelled senses and a motor signal: what a simple learner can recover of the world&rsquo;s structure, and what no amount of watching can tell it.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">Give a simple learner the right structure and a copy of its own movements, and it recovers the shape of a small world almost perfectly. Ask that structure to emerge by itself, and mostly it does not.</p>
+  <p>The World-model repository begins with one question: how far can local synaptic learning, evolutionary selection and sensory experience take an agent toward a causal model of its environment and itself? These first studies take the environment half. HCWM is the repository&rsquo;s name for the series; the numbers are its version numbers.</p>
+  <p>They are grouped here by question and not by number. The studies that add evolution and survival are on the <a href="02-when-learning-pays.html">next page</a>.</p>
+</div>
+
+<div class="cav"><b>How to read the results.</b> Everything here is a computer simulation. The label beside each question gives the outcome: <span class="ev s">Held</span> the main result came out as claimed, <span class="ev c">Mixed</span> some of the tests passed, <span class="ev o">Failed</span> the main test was missed, <span class="ev e">Exact calculation</span> the result is arithmetic rather than a trained learner. The review in the repository rates each early study separately, and its caveats are kept.</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The questions</div>
+  <ol>
+    <li><a href="#a1"><b>A1</b>Finding out what causes what</a></li>
+    <li><a href="#a2"><b>A2</b>Senses without labels</a></li>
+    <li><a href="#a3"><b>A3</b>Keeping hold of a thing you cannot see</a></li>
+    <li><a href="#a4"><b>A4</b>What did experience actually teach?</a></li>
+    <li><a href="#limits"><b>A5</b>What this leaves open</a></li>
+    <li><a href="#sources"><b>&middot;</b>Sources</a></li>
+  </ol>
+</nav>
+
+<h2 id="a1"><span class="n">A1</span>Finding out what causes what</h2>
+<p class="lede">An observer sees which things go together. Only someone who can push on the world sees which thing moves the other.</p>
+
+<div class="ax" id="ehebb"><span class="lb">Hebbian study</span><span class="st">Can motor signals separate a direct effect from an indirect one?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HebbianStudy">code and results</a></div>
+<div class="ans">
+  <p>Eight on/off variables are wired into a hidden causal graph. On each trial one of them is chosen at random and forced to a value. The learner sees the outcome and a copy of its own command, and applies one local rule: strengthen a connection by whatever the command explains that the connections already in place do not. There is no graph search and no backpropagation.</p>
+  <p>At 4,096 episodes the rule recovered <b>100 of 100 graphs</b> exactly, with a mean prediction error of .0092 against .0555 for a learner that treats every total effect as a direct one. At 256 episodes it recovered none. When causes combined as an exclusive-or, single units recovered 0 of 100 graphs and units that respond to pairs recovered 100 of 100.</p>
+  <p><b>The limit:</b> the variables, the motor signal and the perfect interventions were all supplied, and the worlds had no hidden causes.</p>
+</div>
+<div class="ax" id="eint"><span class="lb">Integrated test</span><span class="st">What if the same two things cause each other in opposite directions in different contexts?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/IntegratedTest">code and results</a></div>
+<div class="ans">
+  <p>Six-variable chains were paired with their exact reversals, so the two worlds look identical to a passive observer. The learner had to pool its experience by a sensory cue, hold the cue in a short memory, and learn a separate graph for each context. It worked, but the review that followed calls this a demonstration of engineering, not discovery: most of the parts were put in by hand.</p>
+</div>
+<div class="ax" id="e05"><span class="lb">HCWM 0.5</span><span class="st">If the learning rule itself is left to evolve, what comes out?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_05">code and results</a></div>
+<div class="ans">
+  <p>Every synapse carried a small heritable network that could compute any mixture of the signals before it and after it. The product of the two, which is Hebb&rsquo;s rule, was not supplied. Selection for recalling paired patterns reached about 97% accuracy, and deleting the product term from the evolved rule dropped recall to chance. The task rewards association by design, so this shows that selection finds Hebb&rsquo;s rule when association is what pays.</p>
+</div>
+
+<h2 id="a2"><span class="n">A2</span>Senses without labels</h2>
+<p class="lede">What if nobody tells the learner how many things there are, or which receptor belongs to which?</p>
+
+<div class="ax" id="e03"><span class="lb">HCWM 0.3</span><span class="st">Can a learner build its own categories and use them to choose a route?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_03">code and results</a></div>
+<div class="ans">
+  <p>From noisy sight and smell on a small grid, a competitive learner formed its own sensory categories and learned what each movement does. Choosing two-step routes it had never practised, it earned 1.52 of a possible 1.54 reward per route. With the sense of smell or of sight removed, or with the movement map scrambled, it earned almost nothing. When the smells were swapped it chose badly, then recovered as old evidence was allowed to fade.</p>
+</div>
+<div class="ax" id="e07"><span class="lb">HCWM 0.7</span><span class="st">Can exploring with movement reveal the hidden factors behind 36 raw sensors?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_07">code and results</a></div>
+<div class="ans">
+  <p>The agent had 36 receptors that each mixed everything together, and 16 motor channels, some duplicated, some dead, some reversed. It was not told how many factors the world contained. By asking which sensory pattern each command could be read back from, it found the right number of factors and the exact graph in every ordinary world. When commands were shuffled by one trial it found nothing.</p>
+  <p><b>Where it broke:</b> when each factor was hidden in combinations only, it recovered nothing; and when no command could reach one factor, that factor stayed invisible.</p>
+</div>
+<div class="ax" id="e08"><span class="lb">HCWM 0.8</span><span class="st">What about causes that no movement can reach?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_08">code and results</a></div>
+<div class="ans">
+  <p>Some external sources can still be found from their rhythm over time. With one hidden source recovery was complete; with four it fell to 7%. Sources that share the same rhythm cannot be told apart at all: any rotation of them fits the data equally well. The method here was global linear algebra and not local learning.</p>
+</div>
+<div class="ax" id="e16"><span class="lb">HCWM 1.6</span><span class="st">Does a purely local rule find the right number of hidden processes?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_16">code and results</a></div>
+<div class="ans">
+  <p>A network watching 100 noisy sensors, driven by three unlabelled processes, settled into a three-dimensional pattern of weights in all 32 worlds, overlapping the true one by about 99.8%. It could even connect two groups of sensors that had never been seen together, through a third they shared: 84.67% against 49.73% when the bridge was broken.</p>
+  <p>It also proved a limit. The three-dimensional <i>space</i> is recoverable; the three <i>causes</i> are not, because rotating them changes nothing that the sensors can see.</p>
+</div>
+<div class="ax" id="e17"><span class="lb">HCWM 1.7</span><span class="st">Can a movement of one&rsquo;s own settle what the senses leave ambiguous?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_17">code and results</a></div>
+<div class="ans">
+  <p>Two hidden processes had identical rhythms, so timing could not separate them. The agent&rsquo;s own command drove one of the two. Giving the network a copy of the command raised the match between its units and the true sources from .9118 to <b>.9962</b>, and the share of a disturbance landing in the right unit from 84.24% to 99.68%. Shuffled commands gave 84.50%.</p>
+</div>
+<div class="box gold"><h4>The same lesson twice</h4><p>1.6 shows that watching cannot name the causes. 1.7 shows that acting can. The question of what a learner <i>could in principle</i> tell apart, before asking what it does, returns on every later page.</p>
+</div>
+
+<h2 id="a3"><span class="n">A3</span>Keeping hold of a thing you cannot see</h2>
+<p class="lede">Objects disappear behind other objects. Does learning to predict teach a network that they are still there?</p>
+
+<div class="ax" id="e09"><span class="lb">HCWM 0.9</span><span class="st">Can an agent keep track of which object is which through a blackout?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_09">code and results</a></div>
+<div class="ans">
+  <p>It can, when it is given slots to hold objects, a rule for matching them and a memory of its own movement. That says how tracking might work. It says little about how it could be learned, since the slots, the matching and the idea that things persist were all supplied.</p>
+</div>
+<div class="ax" id="e10"><span class="lb">HCWM 1.0</span><span class="st">Does learning to predict the next moment preserve moving identities?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_10">code and results</a></div>
+<div class="ans">
+  <p>A network of 128 units learned by local rules to predict its next sensory frame, then had to keep two objects distinct through a gap. An honest negative: a network whose internal wiring was random and never trained kept more of the past than the one that learned. After two unseen steps it told the objects apart 92.9% of the time against 78.0%; after twelve, both were guessing.</p>
+</div>
+<div class="ax" id="e11"><span class="lb">HCWM 1.1</span><span class="st">Which ingredient would help: a fading trace, plastic recurrence, or a hierarchy?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_11">code and results</a></div>
+<div class="ans">
+  <p>Eight combinations were compared. A short trace on the input side helped a very little. Letting the recurrent connections learn by a simple Hebbian rule wiped out even immediate recall: naming which object was where fell from about 96% to 50%, which is guessing. The architectures differ in size, so this is a map of the territory more than a verdict.</p>
+</div>
+
+<h2 id="a4"><span class="n">A4</span>What did experience actually teach?</h2>
+<p class="lede">The clearest of the early results: the same episodes, with and without knowledge of one&rsquo;s own movement.</p>
+
+<div class="ax" id="e12"><span class="lb">HCWM 1.2</span><span class="st">When the image shifts, was it the object or was it me?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_12">code and results</a></div>
+<div class="ans">
+  <p>A spot moves on a ring while the observer moves too. After two frames everything goes dark, and the learner must say where the spot will be eight steps later. Seeing only the images, a structured learner got 33.94% right. Given a copy of its own motor command, the same learner got <b>83.53%</b>.</p>
+</div>
+<figure class="fig">
+  <div class="tw"><svg viewBox="0 0 900 278" role="img" aria-label="Correct position after eight unseen steps: Structured learner with its motor signal 83.53%; Same learner, motor signal shuffled 33.94%; Same learner, images only 33.94%; Motor correction switched off at test 28.63%; Random network, trained readout 22.85%; Last position seen 19%; Network with local recurrent learning 15.95%">
+    <text class="h" x="314" y="18">Correct position after eight unseen steps</text>
+    <line class="grid" x1="314.0" y1="30" x2="314.0" y2="250"/><text class="s" x="314.0" y="266" text-anchor="middle">0%</text>
+    <line class="grid" x1="443.0" y1="30" x2="443.0" y2="250"/><text class="s" x="443.0" y="266" text-anchor="middle">25%</text>
+    <line class="grid" x1="572.0" y1="30" x2="572.0" y2="250"/><text class="s" x="572.0" y="266" text-anchor="middle">50%</text>
+    <line class="grid" x1="701.0" y1="30" x2="701.0" y2="250"/><text class="s" x="701.0" y="266" text-anchor="middle">75%</text>
+    <line class="grid" x1="830.0" y1="30" x2="830.0" y2="250"/><text class="s" x="830.0" y="266" text-anchor="middle">100%</text>
+    <g><title>Structured learner with its motor signal: 83.53%</title><rect x="0" y="33" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="53" text-anchor="end">Structured learner with its motor signal</text><path class="b1" d="M314 39h427.0q4 0 4 4v10q0 4 -4 4h-427.0z"/><text class="v" x="753.0" y="53">83.53%</text></g>
+    <g><title>Same learner, motor signal shuffled: 33.94%</title><rect x="0" y="63" width="900" height="30" fill="transparent"/><text class="l" x="300" y="83" text-anchor="end">Same learner, motor signal shuffled</text><path class="b0" d="M314 69h171.1q4 0 4 4v10q0 4 -4 4h-171.1z"/><text class="v" x="497.1" y="83">33.94%</text></g>
+    <g><title>Same learner, images only: 33.94%</title><rect x="0" y="93" width="900" height="30" fill="transparent"/><text class="l" x="300" y="113" text-anchor="end">Same learner, images only</text><path class="b0" d="M314 99h171.1q4 0 4 4v10q0 4 -4 4h-171.1z"/><text class="v" x="497.1" y="113">33.94%</text></g>
+    <g><title>Motor correction switched off at test: 28.63%</title><rect x="0" y="123" width="900" height="30" fill="transparent"/><text class="l" x="300" y="143" text-anchor="end">Motor correction switched off at test</text><path class="b0" d="M314 129h143.7q4 0 4 4v10q0 4 -4 4h-143.7z"/><text class="v" x="469.7" y="143">28.63%</text></g>
+    <g><title>Random network, trained readout: 22.85%</title><rect x="0" y="153" width="900" height="30" fill="transparent"/><text class="l" x="300" y="173" text-anchor="end">Random network, trained readout</text><path class="b0" d="M314 159h113.9q4 0 4 4v10q0 4 -4 4h-113.9z"/><text class="v" x="439.9" y="173">22.85%</text></g>
+    <g><title>Last position seen: 19%</title><rect x="0" y="183" width="900" height="30" fill="transparent"/><text class="l" x="300" y="203" text-anchor="end">Last position seen</text><path class="b0" d="M314 189h94.0q4 0 4 4v10q0 4 -4 4h-94.0z"/><text class="v" x="420.0" y="203">19%</text></g>
+    <g><title>Network with local recurrent learning: 15.95%</title><rect x="0" y="213" width="900" height="30" fill="transparent"/><text class="l" x="300" y="233" text-anchor="end">Network with local recurrent learning</text><path class="b0" d="M314 219h78.3q4 0 4 4v10q0 4 -4 4h-78.3z"/><text class="v" x="404.3" y="233">15.95%</text></g>
+    <line class="base" x1="314" y1="30" x2="314" y2="250"/>
+  </svg></div>
+  <figcaption>HCWM 1.2, means over 100 seeds. Hover or tap a bar for its value; the same numbers are in the repository.</figcaption>
+</figure>
+<div class="ans">
+  <p>The bottom bar matters as much as the top one. Letting the recurrent network learn by its local rule made the forecast <b>6.91 points worse</b> than leaving it random. The gain came from the structure and the motor signal that the experimenter supplied.</p>
+</div>
+
+
+<h2 id="limits"><span class="n">A5</span>What this leaves open</h2>
+<p><b>Learning from passive observation has hard limits, and some are mathematical.</b> Two worlds that are mirror images, two sources with the same rhythm, or three processes under rotation give identical evidence. In each case what broke the tie was an action whose effect the learner could attribute to itself.</p>
+<p><b>The structure was mostly given.</b> Slots, matching rules, candidate shifts, the number of dimensions, the motor copy: the more of these a study supplied, the better its learner did. The repository&rsquo;s own review puts it in one sentence: &ldquo;Wherever structure was supplied, it worked.&rdquo; Whether selection can supply that structure instead is the next question.</p>
+
+<div class="reads">
+  <a class="rc nx" href="02-when-learning-pays.html"><span class="rk">Next &middot; HCWM 0.4 to 1.9</span><span class="rt">When Learning Pays</span><span class="rd">Survival as the only teacher: when evolution keeps learning, and when it does without.</span></a>
+  <a class="rc bk" href="reading-order.html"><span class="rk">The guide</span><span class="rt">The reading order</span><span class="rd">The order, three routes, the terms, and where every question stands.</span></a>
+</div>
+
+<div class="foot" id="sources">
+  <h4>Sources</h4>
+  <ul>
+    <li><a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HebbianStudy">Hebbian study</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/IntegratedTest">Integrated test</a>, HCWM <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_03">0.3</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_05">0.5</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_07">0.7</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_08">0.8</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_09">0.9</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_10">1.0</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_11">1.1</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_12">1.2</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_16">1.6</a> and <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_17">1.7</a>.</li>
+    <li><a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/REVIEW.md">REVIEW.md</a>, the review of versions 0.x to 2.1.</li>
+    <li>All links go to <a href="https://github.com/CharithL/World-model">CharithL/World-model</a> as it stood on 17 December 2026 (commit <a href="https://github.com/CharithL/World-model/commit/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd"><code>821ddcb</code></a>), so the numbers here and the files behind them stay together. The experiments are Charith&rsquo;s; this page is a summary written from their published results on 27 December 2026. No simulation was rerun for it.</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>

@@ -410,7 +410,7 @@ ${live.map(groupHtml).join('\n\n')}
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
   <p><b>Virtual Mouse Embryo</b> &middot; research notes from the project&rsquo;s <a href="https://github.com/CharithL/Virtual-Mouse-embryo">public repository</a>. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} page${total === 1 ? '' : 's'}. Findings from the literature are reported for scholarly comment, and each is attributed to its paper.</p>
-  <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a>, <a href="../descartes/">Cogito?</a>, <a href="../anatomy/">Anatomy</a>, <a href="../la-masson-2002/">La Masson 2002</a>, <a href="../active-inference/">Active Inference</a>, <a href="../digital-baby/">Digital Baby</a>, and <a href="../">the Lyceum</a>.</p>
+  <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a>, <a href="../descartes/">Cogito?</a>, <a href="../anatomy/">Anatomy</a>, <a href="../la-masson-2002/">La Masson 2002</a>, <a href="../active-inference/">Active Inference</a>, <a href="../digital-baby/">Digital Baby</a>, <a href="../world-model/">World Model</a>, and <a href="../">the Lyceum</a>.</p>
   <p>Banner: ${esc(HERO)}, St&auml;del Museum, Frankfurt &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg">Wikimedia Commons</a>. Behind the banner on every page: a band of the same painting, darkened and blurred.</p>
   ${credits.length ? `<details>
     <summary>Card artwork &mdash; ${credits.length} public-domain work${credits.length === 1 ? '' : 's'}</summary>

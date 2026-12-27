@@ -133,7 +133,7 @@ const addNotes = html => {
  * test on the file number when the corpus grows into stages. */
 const GROUPS = [
   { key: 'chats', test: () => true, label: 'The research chats',
-    blurb: 'Each page records one conversation in full: the questions, the answers, and where the evidence stands.' },
+    blurb: 'The questions, the answers, and where the evidence stands, in the order the work was done.' },
 ];
 
 const TAG = () => 'RESEARCH CHAT';
@@ -395,8 +395,9 @@ function render(items) {
 </div>
 
 <div class="intro">
-  <p>CHARITH is meant to acquire language the way a baby does: from a few built-in core systems, its own senses and actions, and a caregiver who talks about whatever it is attending to. A large language model plays the parent, never the brain. Each chat page records one research conversation from the project in full, with Charith&rsquo;s questions quoted, the answers condensed, and the evidence labelled.</p>
-  <p>The first conversation is on Hebbian learning: why an association can be learned only where its signals meet on one neuron, and how the brain builds its sensory maps. The second follows the project from a game-playing agent to the digital baby, through core knowledge and the design, building and testing of a simulated womb in which CHARITH first learns its own body. The reading guide gives an order that interleaves the two, and a short route through both.</p>
+  <p>CHARITH is meant to acquire language the way a baby does: from a few built-in core systems, its own senses and actions, and a caregiver who talks about whatever it is attending to. A large language model plays the parent, never the brain. The chat pages record the project&rsquo;s research conversations, with Charith&rsquo;s questions quoted, the answers condensed, and the evidence labelled.</p>
+  <p>The first conversation is on Hebbian learning: why an association can be learned only where its signals meet on one neuron, and how the brain builds its sensory maps. The second follows the project from a game-playing agent to the digital baby, through core knowledge and the design, building and testing of a simulated womb in which CHARITH first learns its own body. </p>
+  <p>Three more follow from December 2026. One puts physical closeness into Hebb&rsquo;s equations and tests them on a network wired like a piece of human cortex. One asks whether a brain is better copied or grown, from the virtual fly to the monkey. The last tells what happened when CHARITH was built: what the womb taught it, its first words in a nursery, and why Charith closed that path. The reading guide gives an order through all five, and a short route.</p>
   <p>Related, in Anatomy: <a href="../anatomy/the-hard-problem-from-inside-the-horizon.html"><i>The Hard Problem from Inside the Horizon</i></a>, Charith&rsquo;s questions on Chalmers, among them whether people say they are conscious because they learned to.</p>
 </div>
 

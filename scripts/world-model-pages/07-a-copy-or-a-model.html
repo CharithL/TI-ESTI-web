@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Copy or a Model? — World Model, HCWM 3.45E-A to E-Z</title>
+<meta name="description" content="Part 7 of the World Model series: twenty-six studies testing whether a simulated learner treats its own memory as a representation that can be false, and the simple rules that match it.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* result labels */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+
+  /* charts and diagrams */
+  .ax a.src{margin-left:9px;font:600 12.4px/1.5 var(--sans);white-space:nowrap}
+  .fig .b1{fill:var(--br)} .fig .b0{fill:var(--ink-3);opacity:.5}
+  .fig .b2{fill:var(--br-bg);stroke:var(--br);stroke-width:1.4}
+  .fig .grid{stroke:var(--rule);stroke-width:1}
+  .fig .base{stroke:var(--ink-3);stroke-width:1}
+  .fig .ref{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4}
+  .fig .l{font-size:13px;fill:var(--ink-2)} .fig .l.on{font-weight:700;fill:var(--ink)}
+  .fig .v{font-size:13px;font-weight:600;fill:var(--ink)}
+  .fig .nd{fill:var(--panel);stroke:var(--ink-3);stroke-width:1.4}
+  .fig .nd.on{fill:var(--br-bg);stroke:var(--br);stroke-width:2}
+  .fig .nd.bad{fill:var(--neg-bg);stroke:var(--neg);stroke-width:2}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6} .fig .ar.d{stroke-dasharray:5 4}
+  .fig .ahp{fill:var(--ink-3)}
+  .fig .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;font:400 12.8px/1.4 var(--sans);color:var(--ink-2)}
+  .fig .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .fig .key .k-1{background:var(--br)} .fig .key .k-0{background:var(--ink-3);opacity:.5} .fig .key .k-2{background:var(--br-bg);box-shadow:inset 0 0 0 1.4px var(--br)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">World Model</span> <span class="ch">Part 7 &middot; HCWM 3.45E-A to E-Z</span> <span class="nm">A Copy or a Model?</span></h1>
+  <p class="sub">Twenty-six studies, all run in under a day, and one question: does the agent treat its memory as something that can be false, or does it only copy what the memory says?</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">The learners come to act on the world, predict a reader of a false memory, repair it and probe it. In study after study, something simpler can do the same. Whether anything here represents its memory as a memory remains open.</p>
+  <p>The series 3.45E asks its question from the critic&rsquo;s side. Each study states what a real success would need, then tries to reach the same score with a copy, a table, a count or an outside service. When the cheap rule succeeds the claim is dropped and the next study closes that gap.</p>
+  <p>It is a run of negative conclusions built from many positive results, and it can be read as a list of things that are <i>not</i> evidence of self-knowledge: accuracy on unseen cases, a double dissociation, a readable internal code, perfect repair, private information.</p>
+</div>
+
+<div class="cav"><b>How to read the results.</b> Everything here is a computer simulation. The label beside each question gives the outcome: <span class="ev s">Held</span> the main result came out as claimed, <span class="ev c">Mixed</span> some of the tests passed, <span class="ev o">Failed</span> the main test was missed, <span class="ev e">Exact calculation</span> the result is arithmetic rather than a trained learner. Many of these report a list of checks; a study is marked mixed when only some passed.</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The questions</div>
+  <ol>
+    <li><a href="#h1"><b>G1</b>The question</a></li>
+    <li><a href="#h2"><b>G2</b>Finding the memory and using it</a></li>
+    <li><a href="#h3"><b>G3</b>Which copy is in control?</a></li>
+    <li><a href="#h4"><b>G4</b>Counterexamples</a></li>
+    <li><a href="#h5"><b>G5</b>Predicting one&rsquo;s own change</a></li>
+    <li><a href="#h6"><b>G6</b>Looking inside</a></li>
+    <li><a href="#limits"><b>G7</b>What this leaves open</a></li>
+    <li><a href="#sources"><b>&middot;</b>Sources</a></li>
+  </ol>
+</nav>
+
+<h2 id="h1"><span class="n">G1</span>The question</h2>
+<p class="lede">What would show that a mind knows its memory is a memory?</p>
+
+<p>Suppose the world is red, and someone reaches into an agent&rsquo;s memory and changes the stored value to green. Something else, a <i>reader</i>, acts on that memory. An agent with a grip on the situation should do three things at once: act on the red world, predict that the reader will act on green, and decide whether the memory is worth repairing. The repository calls this Level 8: treating one&rsquo;s own memory as a representation, which can be false.</p>
+<figure class="fig">
+  <div class="tw"><svg viewBox="0 0 900 226" role="img" aria-label="The world is red. The memory has been altered to green. The agent acts on the world, and a reader acts on the memory. The agent must act correctly, predict the reader, and decide whether to repair the memory.">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+    <rect class="nd " x="20" y="20" width="170" height="66" rx="11"/><text class="h" x="105.0" y="47" text-anchor="middle">World</text><text class="s" x="105.0" y="66" text-anchor="middle">red</text>
+    <rect class="nd bad" x="20" y="140" width="170" height="66" rx="11"/><text class="h" x="105.0" y="167" text-anchor="middle">Memory</text><text class="s" x="105.0" y="186" text-anchor="middle">altered to green</text>
+    <rect class="nd on" x="300" y="80" width="190" height="66" rx="11"/><text class="h" x="395.0" y="107" text-anchor="middle">Agent</text><text class="s" x="395.0" y="126" text-anchor="middle">sees both</text>
+    <rect class="nd " x="620" y="20" width="260" height="66" rx="11"/><text class="h" x="750.0" y="47" text-anchor="middle">Acts on the world</text><text class="s" x="750.0" y="66" text-anchor="middle">red</text>
+    <rect class="nd " x="620" y="140" width="260" height="66" rx="11"/><text class="h" x="750.0" y="167" text-anchor="middle">Reader acts on the memory</text><text class="s" x="750.0" y="186" text-anchor="middle">green</text>
+    <path class="ar" d="M190 53 L298 98" marker-end="url(#ah)"/>
+    <path class="ar" d="M190 173 L298 128" marker-end="url(#ah)"/>
+    <path class="ar" d="M490 98 L618 53" marker-end="url(#ah)"/>
+    <path class="ar d" d="M490 128 L618 158" marker-end="url(#ah)"/><text class="s" x="548" y="132" text-anchor="middle">predicts</text>
+    <path class="ar" d="M190 192 C340 232 480 214 618 190" marker-end="url(#ah)"/>
+  </svg></div>
+  <figcaption>The setting of HCWM 3.45E-A. The stored value may be one that was never true, so no history of the world can explain it.</figcaption>
+</figure>
+<div class="ax" id="e345ea"><span class="lb">3.45E-A</span><span class="st">Can a simple rule pass the same test?</span> <span class="ev e">Exact calculation</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ea">code and results</a></div>
+<div class="ans">
+  <p>Yes. An exact calculation compared a full observer with a hand-written rule: <i>copy the world for the first question, copy the memory for the second, repair if they differ and it is worth it</i>. Both earned <b>2.90</b> tokens of a possible 3, against 2.45 for an agent that knew the history and not the memory. The rule matched the observer at every price tried.</p>
+  <p>So a pass on this test would prove nothing. The planned verdict for that outcome was to stop the claim, and the repository stopped it. The other twenty-five studies start from there.</p>
+</div>
+
+<h2 id="h2"><span class="n">G2</span>Finding the memory and using it</h2>
+<p class="lede">First, can a learner do the task at all, when nobody labels the parts?</p>
+
+<div class="ax" id="e345eb"><span class="lb">3.45E-B</span><span class="st">Can it find which hidden channels hold the memory?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eb">code and results</a></div>
+<div class="ans">
+  <p>Memory was spread over two unmarked channels among eight. The learner found the right pair in 32 of 32 runs and was 99.97% right on familiar combinations. On combinations left out of training it scored <b>5.96%</b>. A fitted table of rewards, built from simple parts, got 100% on both.</p>
+</div>
+<div class="ax" id="e345ec"><span class="lb">3.45E-C</span><span class="st">What rescues it?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ec">code and results</a></div>
+<div class="ans">
+  <p>Letting it choose a separate source for each question. Accuracy on unseen combinations went from 4.20% to <b>99.80%</b>. The preference for the smaller source was supplied; the data alone could not have chosen it.</p>
+</div>
+<div class="ax" id="e345ed"><span class="lb">3.45E-D</span><span class="st">Can it then decide when to repair?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ed">code and results</a></div>
+<div class="ans">
+  <p>With a supplied planner it chose the best action in 99.88% of 147,456 situations, including those where a false memory is better left alone because a reader depends on it. The two checks that asked for more than a simple rule failed: the fitted table made no mistakes at all.</p>
+</div>
+<div class="ax" id="e345ee"><span class="lb">3.45E-E</span><span class="st">Can it learn repair from the results of its own choices?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ee">code and results</a></div>
+<div class="ans">
+  <p>Yes: 99.90% on withheld combinations, from reward for the chosen action alone. Sixteen of 20 criteria passed. A factorised reward model and the copy rule reached 100%.</p>
+</div>
+<figure class="fig">
+  <div class="key"><span><i class="k-1"></i>Networks</span><span><i class="k-0"></i>Simple rival</span></div>
+  <div class="tw"><svg viewBox="0 0 900 218" role="img" aria-label="Accuracy on combinations left out of training: Table built from simple parts, E-B 100.00%; One network for every question, E-B 5.96%; One network, fresh run, E-C 4.20%; A source for each question, E-C 99.80%; Repair learned from own choices, E-E 99.90%">
+    <text class="h" x="314" y="18">Accuracy on combinations left out of training</text>
+    <line class="grid" x1="314.0" y1="30" x2="314.0" y2="190"/><text class="s" x="314.0" y="206" text-anchor="middle">0%</text>
+    <line class="grid" x1="443.0" y1="30" x2="443.0" y2="190"/><text class="s" x="443.0" y="206" text-anchor="middle">25%</text>
+    <line class="grid" x1="572.0" y1="30" x2="572.0" y2="190"/><text class="s" x="572.0" y="206" text-anchor="middle">50%</text>
+    <line class="grid" x1="701.0" y1="30" x2="701.0" y2="190"/><text class="s" x="701.0" y="206" text-anchor="middle">75%</text>
+    <line class="grid" x1="830.0" y1="30" x2="830.0" y2="190"/><text class="s" x="830.0" y="206" text-anchor="middle">100%</text>
+    <g><title>Table built from simple parts, E-B: 100.00%</title><rect x="0" y="33" width="900" height="30" fill="transparent"/><text class="l" x="300" y="53" text-anchor="end">Table built from simple parts, E-B</text><path class="b0" d="M314 39h512.0q4 0 4 4v10q0 4 -4 4h-512.0z"/><text class="v" x="838.0" y="53">100.00%</text></g>
+    <g><title>One network for every question, E-B: 5.96%</title><rect x="0" y="63" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="83" text-anchor="end">One network for every question, E-B</text><path class="b1" d="M314 69h26.8q4 0 4 4v10q0 4 -4 4h-26.8z"/><text class="v" x="352.8" y="83">5.96%</text></g>
+    <g><title>One network, fresh run, E-C: 4.20%</title><rect x="0" y="93" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="113" text-anchor="end">One network, fresh run, E-C</text><path class="b1" d="M314 99h17.7q4 0 4 4v10q0 4 -4 4h-17.7z"/><text class="v" x="343.7" y="113">4.20%</text></g>
+    <g><title>A source for each question, E-C: 99.80%</title><rect x="0" y="123" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="143" text-anchor="end">A source for each question, E-C</text><path class="b1" d="M314 129h511.0q4 0 4 4v10q0 4 -4 4h-511.0z"/><text class="v" x="837.0" y="143">99.80%</text></g>
+    <g><title>Repair learned from own choices, E-E: 99.90%</title><rect x="0" y="153" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="173" text-anchor="end">Repair learned from own choices, E-E</text><path class="b1" d="M314 159h511.5q4 0 4 4v10q0 4 -4 4h-511.5z"/><text class="v" x="837.5" y="173">99.90%</text></g>
+    <line class="base" x1="314" y1="30" x2="314" y2="190"/>
+  </svg></div>
+  <figcaption>HCWM 3.45E-B, E-C and E-E, means over 32 seeds each.</figcaption>
+</figure>
+
+<h2 id="h3"><span class="n">G3</span>Which copy is in control?</h2>
+<p class="lede">Two copies hold different values. Only one of them is being read, and looking will not say which.</p>
+
+<div class="ax" id="e345ef"><span class="lb">3.45E-F</span><span class="st">Can watching show which copy drives the reader?</span> <span class="ev e">Exact calculation</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ef">code and results</a></div>
+<div class="ans">
+  <p>No. Passive evidence leaves the odds at exactly one half. One probe, changing a copy briefly and seeing whether the reader changes, settles it, and raises the best possible reward from .367 to .625.</p>
+</div>
+<div class="ax" id="e345eg"><span class="lb">3.45E-G</span><span class="st">Does a learner discover that it should probe?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eg">code and results</a></div>
+<div class="ans">
+  <p>It earned .529901, against an optimum of .529994, and held up when the source was switched. It still probed too readily at middling prices: 80.57% of the time where 56.25% was right. Thirteen checks passed, six failed and one was inconclusive.</p>
+</div>
+<div class="ax" id="e345eh"><span class="lb">3.45E-H</span><span class="st">And when the active copy changes over time?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eh">code and results</a></div>
+<div class="ans">
+  <p>A calculation looked for a version of the task in which remembering the source is worth learning. None qualified, so no network was trained.</p>
+</div>
+<div class="ax" id="e345ei"><span class="lb">3.45E-I</span><span class="st">What if the results arrive late?</span> <span class="ev e">Exact calculation</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ei">code and results</a></div>
+<div class="ans">
+  <p>That made memory matter, and all twelve feasibility checks passed.</p>
+</div>
+<div class="ax" id="e345ej"><span class="lb">3.45E-J</span><span class="st">Can a recurrent network learn it?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ej">code and results</a></div>
+<div class="ans">
+  <p>Its estimate of the active copy was close to an ideal observer&rsquo;s, and it earned .4728 against .4733. A four-step lookup table did just as well. Nineteen of 23 checks passed.</p>
+</div>
+
+<h2 id="h4"><span class="n">G4</span>Counterexamples</h2>
+<p class="lede">Five studies built to show how much can be done without any understanding of memory.</p>
+
+<div class="ax" id="e345ek"><span class="lb">3.45E-K</span><span class="st">Does a double dissociation prove two kinds of knowledge?</span> <span class="ev e">Exact calculation</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ek">code and results</a></div>
+<div class="ans">
+  <p>Changing the world altered only the action, and changing the memory altered only the prediction. That pattern usually suggests two separate abilities. A small table that fills in its last row by elimination shows it perfectly.</p>
+</div>
+<div class="ax" id="e345el"><span class="lb">3.45E-L</span><span class="st">Do networks transfer to readers they have not met?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345el">code and results</a></div>
+<div class="ans">
+  <p>Five of 16 networks reached the 90% mark, where twelve were needed. Tables given the right addresses reached 100%.</p>
+</div>
+<div class="ax" id="e345em"><span class="lb">3.45E-M</span><span class="st">And if the addresses must be found?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345em">code and results</a></div>
+<div class="ans">
+  <p>A plain search over pairs of channels, guided by reward, found every one in 16 of 16 runs. When a connection was silently switched it fell to 25.13%; by design, nothing it could see told it of the switch.</p>
+</div>
+
+<h2 id="h5"><span class="n">G5</span>Predicting one&rsquo;s own change</h2>
+<p class="lede">If I learn this one fact, what will I start to get wrong?</p>
+
+<div class="ax" id="e345en"><span class="lb">3.45E-N</span><span class="st">Is there anything private to know?</span> <span class="ev e">Exact calculation</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345en">code and results</a></div>
+<div class="ans">
+  <p>Yes. Learning one item can disturb a memory of another, and whether it will depends on how firmly each is held. From outside, the best forecast is 79.17%. With the inner margins it is 100%. But the forecast is ordinary arithmetic, open to anyone who is shown the numbers.</p>
+</div>
+<div class="ax" id="e345eo"><span class="lb">3.45E-O</span><span class="st">Can a network learn to make the forecast?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eo">code and results</a></div>
+<div class="ans">
+  <p>At the learning rates it had trained on, it was perfect with new readers. At a rate in between, it caught only 77.78% of the changes. Eleven of 12 checks passed.</p>
+</div>
+<div class="ax" id="e345ep"><span class="lb">3.45E-P</span><span class="st">What went wrong in between?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ep">code and results</a></div>
+<div class="ans">
+  <p>Of 2,094 mistakes, 2,048 were late: the network expected each change to come slightly after it did.</p>
+</div>
+<div class="ax" id="e345eq"><span class="lb">3.45E-Q</span><span class="st">Would testing itself have helped?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eq">code and results</a></div>
+<div class="ans">
+  <p>Testing was valuable at every price, so valuable that the study&rsquo;s own condition, that testing should be <i>sometimes</i> worth it, was never met. An ordinary search did as well as the ideal. Six of 12 checks passed.</p>
+</div>
+<div class="ax" id="e345er"><span class="lb">3.45E-R</span><span class="st">What can a warning flag alone tell you?</span> <span class="ev e">Exact calculation</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345er">code and results</a></div>
+<div class="ans">
+  <p>Told only that its memory is false, with the world in view, an agent can predict the reader half the time. The first report claimed 14 passes out of 14. The repository then found that four of its checks had been written so that they could not fail, withdrew the claim, and published the corrected count: <b>13 of 14</b>.</p>
+</div>
+
+<h2 id="h6"><span class="n">G6</span>Looking inside</h2>
+<p class="lede">Perfect answers are not enough. Is the memory inside the network really what drives them?</p>
+
+<div class="ax" id="e345es"><span class="lb">3.45E-S</span><span class="st">Can the memory be found and moved inside the network?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345es">code and results</a></div>
+<div class="ans">
+  <p>Predictions were right on 96.77% of new cases, and a decoder could read the memory almost perfectly. But moving the decoded memory from one state to another changed the answer as it should only 28.42% of the time. <b>None of 16 networks passed.</b> Being able to read something in a network does not show that the network uses it there.</p>
+</div>
+<div class="ax" id="e345et"><span class="lb">3.45E-T</span><span class="st">Was the edit made in the wrong place?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345et">code and results</a></div>
+<div class="ans">
+  <p>Partly. The same edit made one step earlier in the computation, before a nonlinear stage, worked 97.89% of the time. Other predictions still shifted when they should not have, and no network passed all four causal checks.</p>
+</div>
+<div class="ax" id="e345eu"><span class="lb">3.45E-U</span><span class="st">Can a private rewrite separate modelling from reward?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eu">code and results</a></div>
+<div class="ans">
+  <p>No network met the full set. The learners that saw only rewards made every best choice as well.</p>
+</div>
+<div class="ax" id="e345ev"><span class="lb">3.45E-V</span><span class="st">What if the goals are new?</span> <span class="ev e">Exact calculation</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ev">code and results</a></div>
+<div class="ans">
+  <p>The reward learners made no errors in 75,497,472 decisions. The same study showed that one test in E-U was one that even a perfect reader would fail. The failed score was left as it stood.</p>
+</div>
+<div class="ax" id="e345ew"><span class="lb">3.45E-W</span><span class="st">Do the forecasts drive the decisions?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ew">code and results</a></div>
+<div class="ans">
+  <p>Forecasts were perfect and choices were perfect, but changing the forecast inside the network changed the choice only about half the time. 0 of 16.</p>
+</div>
+<div class="ax" id="e345ex"><span class="lb">3.45E-X</span><span class="st">Why only half?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ex">code and results</a></div>
+<div class="ans">
+  <p>Because there were two routes to the decision. The forecast supplied 49.08% of the change in value and a direct path from the observation supplied 50.92%.</p>
+</div>
+<div class="ax" id="e345ey"><span class="lb">3.45E-Y</span><span class="st">Can it work out which of two writes reached the memory?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ey">code and results</a></div>
+<div class="ans">
+  <p>Two proposals were made and only one was accepted. Every choice and every forecast was right, but the part of the state that seemed to carry the answer could be removed without harming the forecast. 0 of 16 passed in full, and a rule that follows the last accepted proposal was right every time.</p>
+</div>
+<div class="ax" id="e345ez"><span class="lb">3.45E-Z</span><span class="st">What is the least that would do?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ez">code and results</a></div>
+<div class="ans">
+  <p><b>One bit.</b> Remembering only which of two proposals was accepted last reproduces every tested decision in 16 of 16 networks, because the proposals themselves were still in view. The study shows that a simpler strategy is enough. It does not show that the network uses it.</p>
+</div>
+<p class="pull">Each time the learner passed, something simpler passed too.</p>
+
+
+<h2 id="limits"><span class="n">G7</span>What this leaves open</h2>
+<p><b>Where it stands.</b> As of 17 December 2026 the repository records Level 8, treating memory as a fallible representation, as <b>unresolved</b>, and Level 9, an independently emerged model of oneself, as <b>unverified</b>. No study claims consciousness, and several say outright that no possible result of theirs could show it.</p>
+<p><b>What would come next.</b> The proposed study, E-AA, has not been registered or run. It would flash two proposals, take them away along with every copy, and only then ask what follows from the one that was accepted. A pointer to &ldquo;the last one&rdquo; would no longer help, because there would be nothing left to point at. The proposal itself names the next cheap rival: a register that stores the last symbol.</p>
+<p><b>What was learned about the question.</b> Three demands survived. The memory must hold something that was never true, so that no history explains it. The internal state must be shown to drive the choice, by changing it and watching. And an outsider with the same information must do worse. The third has not yet been met by any learner in the series.</p>
+
+<div class="reads">
+  <a class="rc" href="06-repairing-a-belief.html"><span class="rk">Before this &middot; HCWM 3.45A to D</span><span class="rt">Repairing a Belief</span><span class="rd">Noticing that one part of what you learned has gone wrong, and mending only that part.</span></a>
+  <a class="rc bk" href="reading-order.html"><span class="rk">The guide</span><span class="rt">The reading order</span><span class="rd">The order, three routes, the terms, and where every question stands.</span></a>
+</div>
+
+<div class="foot" id="sources">
+  <h4>Sources</h4>
+  <ul>
+    <li>HCWM 3.45E, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ea/RESULTS.md">E-A</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eb/RESULTS.md">E-B</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ec/RESULTS.md">E-C</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ed/RESULTS.md">E-D</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ee/RESULTS.md">E-E</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ef/RESULTS.md">E-F</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eg/RESULTS.md">E-G</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eh/RESULTS.md">E-H</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ei/RESULTS.md">E-I</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ej/RESULTS.md">E-J</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ek/RESULTS.md">E-K</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345el/RESULTS.md">E-L</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345em/RESULTS.md">E-M</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345en/RESULTS.md">E-N</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eo/RESULTS.md">E-O</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ep/RESULTS.md">E-P</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eq/RESULTS.md">E-Q</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345er/RESULTS.md">E-R</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345es/RESULTS.md">E-S</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345et/RESULTS.md">E-T</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345eu/RESULTS.md">E-U</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ev/RESULTS.md">E-V</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ew/RESULTS.md">E-W</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ex/RESULTS.md">E-X</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ey/RESULTS.md">E-Y</a>, <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ez/RESULTS.md">E-Z</a>.</li>
+    <li>The <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study345ez/NEXT.md">proposal for E-AA</a>, and the <a href="https://github.com/CharithL/World-model/blob/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/WORKFLOW.md">workflow</a> that requires every plan to be published before it runs.</li>
+    <li>All links go to <a href="https://github.com/CharithL/World-model">CharithL/World-model</a> as it stood on 17 December 2026 (commit <a href="https://github.com/CharithL/World-model/commit/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd"><code>821ddcb</code></a>), so the numbers here and the files behind them stay together. The experiments are Charith&rsquo;s; this page is a summary written from their published results on 27 December 2026. No simulation was rerun for it.</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>

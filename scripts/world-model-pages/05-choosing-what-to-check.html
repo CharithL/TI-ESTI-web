@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing What to Check — World Model, HCWM 3.33 to 3.44</title>
+<meta name="description" content="Part 5 of the World Model series: simulated agents that buy checks on their own memory, sensors and calculations, and learn when a check can no longer be trusted.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* result labels */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+
+  /* charts and diagrams */
+  .ax a.src{margin-left:9px;font:600 12.4px/1.5 var(--sans);white-space:nowrap}
+  .fig .b1{fill:var(--br)} .fig .b0{fill:var(--ink-3);opacity:.5}
+  .fig .b2{fill:var(--br-bg);stroke:var(--br);stroke-width:1.4}
+  .fig .grid{stroke:var(--rule);stroke-width:1}
+  .fig .base{stroke:var(--ink-3);stroke-width:1}
+  .fig .ref{stroke:var(--ink-2);stroke-width:1.5;stroke-dasharray:6 4}
+  .fig .l{font-size:13px;fill:var(--ink-2)} .fig .l.on{font-weight:700;fill:var(--ink)}
+  .fig .v{font-size:13px;font-weight:600;fill:var(--ink)}
+  .fig .nd{fill:var(--panel);stroke:var(--ink-3);stroke-width:1.4}
+  .fig .nd.on{fill:var(--br-bg);stroke:var(--br);stroke-width:2}
+  .fig .nd.bad{fill:var(--neg-bg);stroke:var(--neg);stroke-width:2}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6} .fig .ar.d{stroke-dasharray:5 4}
+  .fig .ahp{fill:var(--ink-3)}
+  .fig .key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;font:400 12.8px/1.4 var(--sans);color:var(--ink-2)}
+  .fig .key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .fig .key .k-1{background:var(--br)} .fig .key .k-0{background:var(--ink-3);opacity:.5} .fig .key .k-2{background:var(--br-bg);box-shadow:inset 0 0 0 1.4px var(--br)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">World Model</span> <span class="ch">Part 5 &middot; HCWM 3.33 to 3.44</span> <span class="nm">Choosing What to Check</span></h1>
+  <p class="sub">Agents that pay for evidence: which check to buy, when agreement hides an error, and how to tell a bad memory from a bad sensor.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">Agents learned to aim their doubt: at the weaker part, with the right kind of test, for as long as that test deserved trust. What they could not learn is that the part was theirs.</p>
+  <p>The agents on this page learn for themselves, with nothing frozen in advance. On each trial they may pay for one check before acting. Rewards are in points, hundredths of the maximum, after costs are paid.</p>
+  <p>Each study fixes its target before it runs, usually at half of what an ideal agent could gain, and trains 40 agents. That makes some small numbers successes and some larger ones failures.</p>
+</div>
+
+<div class="cav"><b>How to read the results.</b> Everything here is a computer simulation. The label beside each question gives the outcome: <span class="ev s">Held</span> the main result came out as claimed, <span class="ev c">Mixed</span> some of the tests passed, <span class="ev o">Failed</span> the main test was missed, <span class="ev e">Exact calculation</span> the result is arithmetic rather than a trained learner. Direct payoff learning and matched outsiders are the usual rivals.</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The questions</div>
+  <ol>
+    <li><a href="#f1"><b>E1</b>Choosing one&rsquo;s own evidence</a></li>
+    <li><a href="#f2"><b>E2</b>Where the fault lies</a></li>
+    <li><a href="#f3"><b>E3</b>Learning when a test has stopped working</a></li>
+    <li><a href="#f4"><b>E4</b>Carrying a fault to a new task</a></li>
+    <li><a href="#f5"><b>E5</b>Do the sum again</a></li>
+    <li><a href="#limits"><b>E6</b>What this leaves open</a></li>
+    <li><a href="#sources"><b>&middot;</b>Sources</a></li>
+  </ol>
+</nav>
+
+<h2 id="f1"><span class="n">E1</span>Choosing one&rsquo;s own evidence</h2>
+<p class="lede">A new kind of agent: it can buy a single check before it acts.</p>
+
+<div class="ax" id="e333"><span class="lb">HCWM 3.33</span><span class="st">Is it worth choosing which check to make?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study333">code and results</a></div>
+<div class="ans">
+  <p>An agent steering toward a target could remeasure its reference, retry a movement, or do both, at a price. All 40 agents earned more by choosing for themselves than by receiving the same checks in a shuffled order: 2.63 points. The target was 5, and with hindsight an ideal agent could have gained only 2.70. A policy that learned the payoff of each check directly did equally well.</p>
+  <p>The finding to keep is a blind spot. When one of two memory copies was corrupted, the agent&rsquo;s forecast of error rose by 31.44 points, close to the true 33.44. When <b>both copies were corrupted together</b>, true error rose by 67.48 points and the forecast by 0.005. Two false memories that agree look exactly like the truth.</p>
+</div>
+<figure class="fig">
+  <div class="key"><span><i class="k-1"></i>What the agent expected</span><span><i class="k-0"></i>What happened</span></div>
+  <div class="tw"><svg viewBox="0 0 900 188" role="img" aria-label="Rise in error when memory copies are corrupted, in points: One copy: true rise 33.44; One copy: rise the agent expected 31.44; Both copies: true rise 67.48; Both copies: rise the agent expected 0.005">
+    <text class="h" x="314" y="18">Rise in error when memory copies are corrupted, in points</text>
+    <line class="grid" x1="314.0" y1="30" x2="314.0" y2="160"/><text class="s" x="314.0" y="176" text-anchor="middle">0</text>
+    <line class="grid" x1="443.0" y1="30" x2="443.0" y2="160"/><text class="s" x="443.0" y="176" text-anchor="middle">20</text>
+    <line class="grid" x1="572.0" y1="30" x2="572.0" y2="160"/><text class="s" x="572.0" y="176" text-anchor="middle">40</text>
+    <line class="grid" x1="701.0" y1="30" x2="701.0" y2="160"/><text class="s" x="701.0" y="176" text-anchor="middle">60</text>
+    <line class="grid" x1="830.0" y1="30" x2="830.0" y2="160"/><text class="s" x="830.0" y="176" text-anchor="middle">80</text>
+    <g><title>One copy: true rise: 33.44</title><rect x="0" y="33" width="900" height="30" fill="transparent"/><text class="l" x="300" y="53" text-anchor="end">One copy: true rise</text><path class="b0" d="M314 39h211.7q4 0 4 4v10q0 4 -4 4h-211.7z"/><text class="v" x="537.7" y="53">33.44</text></g>
+    <g><title>One copy: rise the agent expected: 31.44</title><rect x="0" y="63" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="83" text-anchor="end">One copy: rise the agent expected</text><path class="b1" d="M314 69h198.8q4 0 4 4v10q0 4 -4 4h-198.8z"/><text class="v" x="524.8" y="83">31.44</text></g>
+    <g><title>Both copies: true rise: 67.48</title><rect x="0" y="93" width="900" height="30" fill="transparent"/><text class="l" x="300" y="113" text-anchor="end">Both copies: true rise</text><path class="b0" d="M314 99h431.2q4 0 4 4v10q0 4 -4 4h-431.2z"/><text class="v" x="757.2" y="113">67.48</text></g>
+    <g><title>Both copies: rise the agent expected: 0.005</title><rect x="0" y="123" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="143" text-anchor="end">Both copies: rise the agent expected</text><path class="b1" d="M314 129h0.0q1 0 1 1v16q0 1 -1 1h-0.0z"/><text class="v" x="322.0" y="143">0.005</text></g>
+    <line class="base" x1="314" y1="30" x2="314" y2="160"/>
+  </svg></div>
+  <figcaption>HCWM 3.33. Relative to the same situation with undamaged memory.</figcaption>
+</figure>
+<div class="ax" id="e334"><span class="lb">HCWM 3.34</span><span class="st">Does a warning help it doubt memories that agree?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study334">code and results</a></div>
+<div class="ans">
+  <p>With a warning light that was usually right, agents rechecked agreeing memories 68.47 points more often and earned 2.58 points more, above the target of 1.26. Agents trained with a reversed light learned to do the opposite.</p>
+</div>
+<div class="ax" id="e335"><span class="lb">HCWM 3.35</span><span class="st">Can expectation do the work of the warning?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study335">code and results</a></div>
+<div class="ans">
+  <p>Knowing what is usual in a given context was worth 3.60 points; a sense of recent history, with no context label, 0.98. Expectation has a cost. Agents nearly always rechecked a memory that surprised them and hardly ever one that did not, 91.50% against 6.23%, so familiar errors became harder to catch.</p>
+</div>
+
+<h2 id="f2"><span class="n">E2</span>Where the fault lies</h2>
+<p class="lede">If I can check only one thing, what in my past tells me which?</p>
+
+<div class="ax" id="e336"><span class="lb">HCWM 3.36</span><span class="st">Can experience direct a check to the less reliable part?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study336">code and results</a></div>
+<div class="ans">
+  <p>Nothing on the present trial said whether the reference or the movement was at fault, but over 24 earlier trials one had failed more. Agents used that record to buy the right check about 96% of the time, a gain of <b>9.08 points</b> against a target of 4.56. Given the state from an opposite history they bought the wrong check and lost 28.97 points on those cases.</p>
+  <p>One pair of faults stayed out of reach. A signal flipped just before it was stored and one flipped in storage leave exactly the same trace.</p>
+</div>
+<div class="ax" id="e337"><span class="lb">HCWM 3.37</span><span class="st">Can a different kind of test separate them?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study337">code and results</a></div>
+<div class="ans">
+  <p>Agents could pay to write known bits straight into memory, bypassing the sensor. With that test they protected the right stage <b>90.57%</b> of the time; with ordinary evidence alone, 48.73%.</p>
+</div>
+<figure class="fig">
+  <div class="tw"><svg viewBox="0 0 900 232" role="img" aria-label="Ordinary signals pass through the sensor and then the memory, so either fault gives the same reading. A paid test writes known bits directly to memory, bypassing the sensor.">
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+    <rect class="nd " x="20" y="96" width="140" height="60" rx="11"/><text class="h" x="90.0" y="131.0" text-anchor="middle">Signal</text>
+    <rect class="nd bad" x="230" y="86" width="170" height="80" rx="11"/><text class="h" x="315.0" y="113" text-anchor="middle">Sensor</text><text class="s" x="315.0" y="132" text-anchor="middle">may flip bits</text>
+    <rect class="nd bad" x="480" y="86" width="170" height="80" rx="11"/><text class="h" x="565.0" y="113" text-anchor="middle">Memory</text><text class="s" x="565.0" y="132" text-anchor="middle">may flip bits</text>
+    <rect class="nd " x="730" y="96" width="150" height="60" rx="11"/><text class="h" x="805.0" y="131.0" text-anchor="middle">Reading</text>
+    <path class="ar" d="M160 126 L228 126" marker-end="url(#ah)"/>
+    <path class="ar" d="M400 126 L478 126" marker-end="url(#ah)"/>
+    <path class="ar" d="M650 126 L728 126" marker-end="url(#ah)"/>
+    <rect class="nd on" x="230" y="8" width="170" height="46" rx="11"/><text class="h" x="315.0" y="36.0" text-anchor="middle">Paid test: known bits</text>
+    <path class="ar" d="M400 31 C500 31 565 40 565 84" marker-end="url(#ah)"/>
+    <text class="s" x="450" y="202" text-anchor="middle">Ordinary evidence cannot say which stage failed. A test that skips the sensor can.</text>
+  </svg></div>
+  <figcaption>The route in HCWM 3.37. The test works only while it truly bypasses the sensor.</figcaption>
+</figure>
+<div class="ans">
+  <p>The agent did not know that. When the test was silently rerouted through the sensor, agents kept buying it and lost 1.87 points. They trusted a source without tracking whether it still deserved trust, and that became the next question.</p>
+</div>
+
+<h2 id="f3"><span class="n">E3</span>Learning when a test has stopped working</h2>
+<p class="lede">A check on one&rsquo;s memory is itself something that can fail.</p>
+
+<div class="ax" id="e338"><span class="lb">HCWM 3.38</span><span class="st">Can an agent learn from outcomes that its favourite test has failed?</span> <span class="ev o">Failed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study338">code and results</a></div>
+<div class="ans">
+  <p>Agents compared forecasts made with the test and without it, and let results decide. When neither test worked they cut their purchases from 67.01 to 16.94%, and they moved to a second test when that one worked. But the changes took hundreds of decisions, and the gain, 0.80 points, missed the target of 1.03.</p>
+</div>
+<div class="ax" id="e339"><span class="lb">HCWM 3.39</span><span class="st">Does it help to consider a third explanation?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study339">code and results</a></div>
+<div class="ans">
+  <p>The agent was given one more hypothesis: <i>this test is only repeating what I already know</i>. During a failure it now wasted a purchase on 6.64% of decisions, down from 46.42%, and gained 0.745 points against a target of 0.469. When the test came back, it hesitated longer than before.</p>
+</div>
+<div class="ax" id="e340a"><span class="lb">HCWM 3.40A</span><span class="st">Is it worth remembering which kind of failure it was?</span> <span class="ev e">Exact calculation</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study340a">code and results</a></div>
+<div class="ans">
+  <p>Before building the learner, the repository calculated the most that any agent could gain: 0.162 points, below the 0.50 set as worthwhile. The study was not run. Later work follows this pattern of calculating first.</p>
+</div>
+
+<h2 id="f4"><span class="n">E4</span>Carrying a fault to a new task</h2>
+<p class="lede">Which of my parts will the next job use, and is the broken one among them?</p>
+
+<div class="ax" id="e341"><span class="lb">HCWM 3.41</span><span class="st">Does knowing the faulty stage help on a task that reuses only some of the parts?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study341">code and results</a></div>
+<div class="ans">
+  <p>Agents earned almost the ideal reward, 87.389 of 87.399, and still failed two tests of targeting. The tests were at fault: on those cases the best possible policy itself scores 50%, because buying the check is not worth it. The misses were kept.</p>
+</div>
+<div class="ax" id="e341b"><span class="lb">HCWM 3.41B</span><span class="st">And if they learn the next task only after deciding to check?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study341b">code and results</a></div>
+<div class="ans">
+  <p>Then checking pays, and agents protected the right stage, or rightly left it alone, on 94.35% of cases. They paid 0.918 points for being told later.</p>
+</div>
+<div class="ax" id="e342"><span class="lb">HCWM 3.42</span><span class="st">Does the inferred fault really steer the choice?</span> <span class="ev c">Mixed</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study342">code and results</a></div>
+<div class="ans">
+  <p>On a combination of parts never practised, targeting was <b>93.03%</b>. Swapping in the inferred state from an opposite fault turned it into 6.97%. Seven of eight tests passed. The eighth asked the agent to beat a one-bit rule, which scored 93.00%.</p>
+</div>
+<div class="ax" id="e343"><span class="lb">HCWM 3.43</span><span class="st">Is there a task on which one bit cannot be enough?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study343">code and results</a></div>
+<div class="ans">
+  <p>By revealing the price and the available remedy only after the evidence had been stored, the task made a middle state, <i>probably that one, but not surely</i>, worth keeping. Agents earned 56.9609 points against a proven one-bit ceiling of 56.5337. Three states are enough, and an identical external system does exactly the same.</p>
+</div>
+
+<h2 id="f5"><span class="n">E5</span>Do the sum again</h2>
+<p class="lede">The nearest the series comes to checking a thought as well as a memory.</p>
+
+<div class="ax" id="e344"><span class="lb">HCWM 3.44</span><span class="st">Can repeating a calculation show that the calculation was at fault?</span> <span class="ev s">Held</span><a class="src" href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study344">code and results</a></div>
+<div class="ans">
+  <p>If a wrong answer came from a bad input, working it out again from the same stored input gives the same wrong answer. If the arithmetic was at fault, the second try may differ. Counting disagreements over eight repeats, agents found the faulty stage <b>78.21%</b> of the time.</p>
+</div>
+<figure class="fig">
+  <div class="tw"><svg viewBox="0 0 900 188" role="img" aria-label="Finding the faulty stage, by what the second try repeats: Same stored input, fresh calculation 78.21%; The same, done by an external service 78.21%; Both input and calculation fresh 50.00%; Fresh input, same calculation error 21.79%">
+    <text class="h" x="314" y="18">Finding the faulty stage, by what the second try repeats</text>
+    <line class="grid" x1="314.0" y1="30" x2="314.0" y2="160"/><text class="s" x="314.0" y="176" text-anchor="middle">0%</text>
+    <line class="grid" x1="830.0" y1="30" x2="830.0" y2="160"/><text class="s" x="830.0" y="176" text-anchor="middle">100%</text>
+    <g><title>Same stored input, fresh calculation: 78.21%</title><rect x="0" y="33" width="900" height="30" fill="transparent"/><text class="l on" x="300" y="53" text-anchor="end">Same stored input, fresh calculation</text><path class="b1" d="M314 39h399.6q4 0 4 4v10q0 4 -4 4h-399.6z"/><text class="v" x="725.6" y="53">78.21%</text></g>
+    <g><title>The same, done by an external service: 78.21%</title><rect x="0" y="63" width="900" height="30" fill="transparent"/><text class="l" x="300" y="83" text-anchor="end">The same, done by an external service</text><path class="b0" d="M314 69h399.6q4 0 4 4v10q0 4 -4 4h-399.6z"/><text class="v" x="725.6" y="83">78.21%</text></g>
+    <g><title>Both input and calculation fresh: 50.00%</title><rect x="0" y="93" width="900" height="30" fill="transparent"/><text class="l" x="300" y="113" text-anchor="end">Both input and calculation fresh</text><path class="b0" d="M314 99h254.0q4 0 4 4v10q0 4 -4 4h-254.0z"/><text class="v" x="580.0" y="113">50.00%</text></g>
+    <g><title>Fresh input, same calculation error: 21.79%</title><rect x="0" y="123" width="900" height="30" fill="transparent"/><text class="l" x="300" y="143" text-anchor="end">Fresh input, same calculation error</text><path class="b0" d="M314 129h108.4q4 0 4 4v10q0 4 -4 4h-108.4z"/><text class="v" x="434.4" y="143">21.79%</text></g>
+    <line class="ref" x1="572.0" y1="30" x2="572.0" y2="160"/><text class="s" x="572.0" y="176" text-anchor="middle">50%, guessing</text>
+    <line class="base" x1="314" y1="30" x2="314" y2="160"/>
+  </svg></div>
+  <figcaption>HCWM 3.44, balanced accuracy of the same frozen policy. In the last row the evidence points the other way, so the old habit misleads.</figcaption>
+</figure>
+<div class="ans">
+  <p>The second bar is the page&rsquo;s sober ending. If the arithmetic is done by an outside service with the same behaviour, nothing changes. The agent can tell <i>upstream</i> from <i>downstream</i>. That the downstream part is its own thinking is something the evidence never contained.</p>
+</div>
+
+
+<h2 id="limits"><span class="n">E6</span>What this leaves open</h2>
+<p><b>Agreement is not evidence of truth.</b> The blind spot in 3.33 is structural: a memory corrupted consistently carries no mark of its corruption. Only something outside it, a warning, an expectation, or a test by another route, can expose it. And that route needs watching too.</p>
+<p><b>Few states are enough.</b> Every success here can be matched by a controller with two, three or four internal states, or by an external copy of the same machinery. The next pages ask for something a handful of states cannot do: <a href="06-repairing-a-belief.html">rebuilding a belief about how evidence works</a>.</p>
+
+<div class="reads">
+  <a class="rc" href="04-which-controller-is-me.html"><span class="rk">Before this &middot; HCWM 3.2R to 3.32</span><span class="rt">Which Controller Is Me?</span><span class="rd">Two controllers share one body of evidence. The learner must work out which of them is acting.</span></a>
+  <a class="rc nx" href="06-repairing-a-belief.html"><span class="rk">Next &middot; HCWM 3.45A to D</span><span class="rt">Repairing a Belief</span><span class="rd">Noticing that one part of what you learned has gone wrong, and mending only that part.</span></a>
+  <a class="rc bk" href="reading-order.html"><span class="rk">The guide</span><span class="rt">The reading order</span><span class="rd">The order, three routes, the terms, and where every question stands.</span></a>
+</div>
+
+<div class="foot" id="sources">
+  <h4>Sources</h4>
+  <ul>
+    <li>HCWM <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study333">3.33</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study334">3.34</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study335">3.35</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study336">3.36</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study337">3.37</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study338">3.38</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study339">3.39</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study340a">3.40A</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study341">3.41</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study341b">3.41B</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study342">3.42</a>, <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study343">3.43</a> and <a href="https://github.com/CharithL/World-model/tree/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd/experiments/HCWM_32_314/study344">3.44</a>.</li>
+    <li>All links go to <a href="https://github.com/CharithL/World-model">CharithL/World-model</a> as it stood on 17 December 2026 (commit <a href="https://github.com/CharithL/World-model/commit/821ddcb2224bc80b9bf80e497ab6bffe1d2dedbd"><code>821ddcb</code></a>), so the numbers here and the files behind them stay together. The experiments are Charith&rsquo;s; this page is a summary written from their published results on 27 December 2026. No simulation was rerun for it.</li>
+  </ul>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Near Enough to Excite — proximity, Hebbian rules and a piece of human cortex</title>
+<meta name="description" content="Charith’s questions on whether the equations of Hebbian learning capture Hebb’s idea, how to put physical closeness into them, and an experiment on a network wired from the H01 sample of human cortex.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* evidence labels, as the chat used them */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  /* layered figures */
+  .fig .lay{stroke-width:1.4}
+  .fig .lay.w{fill:var(--vl-bg);stroke:var(--vl)}
+  .fig .lay.b{fill:var(--rule-2);stroke:var(--ink-3)}
+  .fig .lay.r{fill:var(--kh-bg);stroke:var(--kh)}
+  .fig .lay.e{fill:var(--panel);stroke:var(--ink-3);stroke-dasharray:6 5}
+  .fig .it{font-size:12.5px;font-weight:700;fill:var(--ink)}
+  .fig .i{font-size:12px;fill:var(--ink-2)}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+  .fig .ar.d{stroke-dasharray:4 4}
+  .fig .al{font-size:11px;font-weight:600;fill:var(--ink-3)}
+  .fig .ahp{fill:var(--ink-3)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">CHARITH</span> <span class="ch">Research chat · 3</span> <span class="nm">Near Enough to Excite</span></h1>
+  <p class="sub">Charith’s questions on whether the equations of Hebbian learning capture what Hebb said, how to put closeness into them, and what happened when they were run on a network built from a piece of human cortex.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">Hebb wrote that a cell must be “near enough to excite” another before the two can be wired together. The textbook equations leave that out. Put it back and learning becomes local and definite, as it is in the cortex. But closeness alone makes a poor memory: that needs long-range wiring.</p>
+  <p>The page records the conversation “Hebbian learning and synaptic proximity” of 7 December 2026, which picks up the argument of <a href="01-the-red-rose-and-the-shared-membrane.html#h1">chat 1</a>. It starts from the books, writes closeness into the learning rule at three levels, asks for a real human wiring map to try it on, and reports the experiment that followed: a network with the cell positions and wiring of the H01 sample of human temporal cortex, trained with the textbook rules.</p>
+  <p><b>Citations.</b> Book pages are printed page numbers from the books in Charith’s neuro folder, as quoted in the chat, and were not re-checked here. Papers with a DOI under Sources were looked up on OpenAlex on 27 December 2026. The experiment’s numbers are as the chat reported them; its code was not re-run for this page. Charith’s questions are his, with spelling corrected.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> The network is not a working copy of human cortex. H01 is a cubic millimetre from one patient with epilepsy, its axons are cut at the edges, and the wiring used here came from a third party’s extraction because the official files could not be reached. The model has firing rates but no spikes and no dendrites, and most of its settings were the chat’s own choices, so only comparisons made under the same settings carry weight.</div>
+
+<div class="reads">
+  <a class="rc" href="01-the-red-rose-and-the-shared-membrane.html"><span class="rk">Read first</span><span class="rt">The Red Rose and the Shared Membrane</span><span class="rd">Why an association needs a shared neuron. This page turns that argument into equations.</span></a>
+  <a class="rc" href="04-growing-a-brain.html"><span class="rk">The next chat</span><span class="rt">Growing a Brain</span><span class="rd">From mapping a finished brain to modelling the rules that grow one.</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The questions</div>
+  <ol>
+    <li><a href="#p1"><b>P1</b>Do the equations replicate Hebbian learning?</a></li>
+    <li><a href="#p2"><b>P2</b>Putting closeness into the model</a></li>
+    <li><a href="#p3"><b>P3</b>A real wiring map to learn on</a></li>
+    <li><a href="#p4"><b>P4</b>The experiment on human cortex</a></li>
+    <li><a href="#p5"><b>P5</b>Transformers, bodies and many babies</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol>
+    <li><a href="#todo"><b>P6</b>What remains to do</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ P1 -->
+<h2 id="p1"><span class="n">P1</span>Do the equations replicate Hebbian learning?</h2>
+<p class="lede">What the mathematics gets right, where it stops being Hebb’s, and the one condition every version leaves out.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 1</span><span class="st">“I think the books in the folder, like <i>Theoretical Neuroscience</i>, give a mathematical foundation to Hebbian learning. Does this mathematical model really replicate Hebbian learning, especially Oja’s rule? Please check this with the other books as well.”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly. The equations capture the logic of Hebb’s idea, that activity on both sides of a synapse strengthens it, but not how a synapse does it. And Hebb’s rule on its own does not work.</b></p>
+  <p>The product of the two activities has a real basis: the NMDA receptor passes current only when both sides are active at once, so it “acts as a coincidence detector” (Wang <span class="pg">118</span>). But the plain rule, <code>τ dw/dt = v·u</code>, can only make weights grow, and it “fails to induce competition” between synapses (Dayan &amp; Abbott <span class="pg">287</span>). Every version that works adds something Hebb never proposed.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>Rule</th><th>What it adds to Hebb</th><th>How the books judge it</th></tr></thead>
+  <tbody>
+    <tr><td>Oja</td><td>A decay term, <code>−α·v²·w</code>, that holds the total weight steady. The cell ends up finding the main pattern in its input, as principal component analysis does.</td><td>It uses only local information, but “its form is based more on theoretical arguments than on experimental data” (Dayan &amp; Abbott <span class="pg">291</span>).</td></tr>
+    <tr><td>BCM</td><td>A sliding threshold: weak activity weakens the synapse, strong activity strengthens it, and the dividing line moves with the cell’s history.</td><td>“Seems to have more biological realism” (Trappenberg <span class="pg">160</span>); its switch matches recordings from the hippocampus (Wang <span class="pg">119</span>).</td></tr>
+    <tr><td>Synaptic scaling</td><td>All of a cell’s synapses move up or down together, over hours to days, to bring its firing back to a target.</td><td>The normalisation actually measured in neurons (Wang <span class="pg">128</span>). Oja’s instant decay is a fast stand-in for it.</td></tr>
+  </tbody>
+</table></div>
+
+<p><b>The verdict on Oja’s rule:</b> its first half is biology and its second half is a mathematical convenience. It also gives the wrong picture of the cortex. If an image has the same statistics everywhere, a rule of this kind learns fields spread across the whole view, while real cortical cells look at a small patch (Cooper et al. <span class="pg">132</span> <span class="pg">136</span>).</p>
+
+<div class="pull">“When an axon of cell A is near enough to excite a cell B…” Hebb’s own sentence begins with closeness. The equations begin after it.</div>
+
+<p>In the equations each neuron is a point with no shape, and a weight exists only where a synapse is already in place. Yet the anatomy is full of closeness. Braitenberg and Schüz describe axon branches passing through dendritic trees and touching them almost at random <span class="pg">103–11</span>. Schmidt describes how a growing axon makes trial synapses, and how cells that fire together end up on the same targets <span class="pg">32</span>. At the scale of single synapses, strengthening adds second and third contacts between the same axon and dendrite (Toni et al. 1999), two contacts from one axon to one dendrite are almost the same size (Bartol et al. 2015), and strengthening one spine makes it easier to strengthen its neighbours within about 10 thousandths of a millimetre (Harvey &amp; Svoboda 2007).</p>
+
+<!-- ============================================================ P2 -->
+<h2 id="p2"><span class="n">P2</span>Putting closeness into the model</h2>
+<p class="lede">A constant covers half of the idea. The other half needs the wiring itself to move.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 2</span><span class="st">“How do we incorporate this proximity into the model? As a constant?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>A constant can say which synapses are possible. It cannot say that axons end up together because they fire together, which is your idea.</b> There are three levels.</p>
+</div>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 300" role="img" aria-label="Three levels of closeness: a fixed reach, a reach that moves towards strong synapses, and closeness between synapses on one dendrite.">
+  <text class="h" x="126" y="24" text-anchor="middle">1 · A fixed reach</text>
+  <text class="h" x="380" y="24" text-anchor="middle">2 · A reach that learns</text>
+  <text class="h" x="634" y="24" text-anchor="middle">3 · Places on the dendrite</text>
+  <line x1="253" y1="40" x2="253" y2="250" stroke="var(--rule)"/><line x1="507" y1="40" x2="507" y2="250" stroke="var(--rule)"/>
+  <circle class="relay" cx="126" cy="64" r="14"/>
+  <path d="M126 78 L62 196 L190 196 Z" fill="var(--kh-bg)" stroke="var(--kh)" stroke-width="1.4"/>
+  <circle class="area" cx="30" cy="212" r="12"/><circle class="hub" cx="78" cy="212" r="12"/><circle class="hub" cx="126" cy="212" r="12"/><circle class="hub" cx="174" cy="212" r="12"/><circle class="area" cx="222" cy="212" r="12"/>
+  <circle class="relay" cx="336" cy="64" r="14"/><circle class="relay" cx="424" cy="64" r="14"/>
+  <path class="r2" d="M336 78 L300 198"/><path class="r2" d="M424 78 L460 198"/>
+  <path class="r1" d="M336 78 C340 140 366 160 374 198"/><path class="r1" d="M424 78 C420 140 394 160 386 198"/>
+  <circle class="area" cx="300" cy="212" r="12"/><circle class="area" cx="340" cy="212" r="12"/><circle class="hub" cx="380" cy="212" r="12"/><circle class="area" cx="420" cy="212" r="12"/><circle class="area" cx="460" cy="212" r="12"/>
+  <line x1="540" y1="150" x2="728" y2="150" stroke="var(--ink-3)" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="var(--pl)" stroke-width="2.4"><line x1="584" y1="147" x2="584" y2="122"/><line x1="602" y1="147" x2="602" y2="122"/><line x1="620" y1="147" x2="620" y2="122"/></g>
+  <line x1="704" y1="147" x2="704" y2="122" stroke="var(--ink-3)" stroke-width="2"/>
+  <circle class="hub" cx="584" cy="114" r="8"/><circle class="hub" cx="602" cy="114" r="8"/><circle class="hub" cx="620" cy="114" r="8"/><circle class="area" cx="704" cy="114" r="8"/>
+  <text class="k1" x="602" y="92" text-anchor="middle">helped by neighbours</text>
+  <text class="k2" x="704" y="178" text-anchor="middle">alone</text>
+  <path d="M584 170 H620" stroke="var(--pl)" stroke-width="1.6"/><text class="s" x="602" y="188" text-anchor="middle">about 10 µm</text>
+  <text class="i" x="126" y="254" text-anchor="middle">Strengths change.</text><text class="i" x="126" y="272" text-anchor="middle">The reach never does.</text>
+  <text class="i" x="380" y="254" text-anchor="middle">Cells that fire together</text><text class="i" x="380" y="272" text-anchor="middle">move onto shared targets.</text>
+  <text class="i" x="634" y="254" text-anchor="middle">Inputs that sit together</text><text class="i" x="634" y="272" text-anchor="middle">boost each other.</text>
+</svg></div><figcaption>Three ways to write closeness into a Hebbian rule. Level 2 is the one that says what Charith’s argument says: fire together, end up together.</figcaption></figure>
+
+<div class="chain">
+  <div class="lk"><div class="t">A fixed reach <i>· the textbooks’ “arbor function”</i></div><div class="d">For each pair of cells a number between 0 and 1 says how far the axon of one overlaps the dendrites of the other. It multiplies the learning and caps the weight: <code>τ dw/dt = A·u·φ(v)</code>, with <code>0 ≤ w ≤ w_max·A</code>. Dayan and Abbott keep it fixed <span class="pg">300</span>. Cooper and colleagues call it “essential”, because without it the rule gives fields that are not local <span class="pg">145</span>.</div></div>
+  <div class="lk"><div class="t">A reach that learns <i>· slower than the weights</i></div><div class="d">New branches grow beside an axon’s strong synapses, and each axon has a fixed amount of branch to spend: <code>τ_A dA/dt = Σ G(distance)·w − λA</code>. Two axons that fire together strengthen on the same targets, so both grow there. Schmidt describes this in the wiring from eye to brain <span class="pg">316–17</span> <span class="pg">357–58</span>. Fish raised under a strobe light, which makes everything fire at once, keep oversized branches.</div></div>
+  <div class="lk"><div class="t">Places on the dendrite <i>· closeness between synapses</i></div><div class="d">Each synapse learns from the activity near it on the branch rather than from the whole cell, with a reach of about 10 µm. Inputs that belong together form clusters, and the cell can store much more (Mel 1992; Poirazi &amp; Mel 2001).</div></div>
+</div>
+
+<!-- ============================================================ P3 -->
+<h2 id="p3"><span class="n">P3</span>A real wiring map to learn on</h2>
+<p class="lede">From the fly’s whole brain to a crumb of ours.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 3</span><span class="st">“We have cell connectomes of at least some regions of the brain. Can we use one as the architecture, and the Hebbian model above as the learning paradigm?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, partly, and the fruit fly is where it works today.</b> Models built on its complete map already predict behaviour (Shiu et al. 2024) and activity in its visual system (Lappalainen et al. 2024). There are three catches. A map gives the wiring, not the learning rules. It is a snapshot of an adult that has already learned, so the wiring should be kept and the strengths reset. And maps of mammal brains cover about a cubic millimetre, with most axons cut off.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 4</span><span class="st">“What about humans? Does any human map exist, at least of a small region?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Only crumbs, synapse by synapse.</b> The largest is H01, from Google and Harvard (Shapson-Coe et al. 2024): a cubic millimetre of temporal cortex, removed during surgery on a patient with epilepsy, with about 57,000 cells and 150 million synapses. A smaller study compared human, macaque and mouse, and found that the network linking inhibitory cells to each other is about ten times larger in people than in mice (Loomba et al. 2022). Whole human brains are mapped only by MRI, region to region.</p>
+  <p><b>One H01 finding fits the argument directly.</b> Almost every connection is a single synapse, but a few pairs of cells are joined by many, in one case more than fifty.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTIONS — 5 AND 6</span><span class="st">“Can we create a neural network based on this, use the Hebbian modelling above as the learning paradigm, and test it?” And, of the H01 release page: “What are these data?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes.</b> The release holds the raw electron-microscope images, the boundaries of the cortical layers, the cell bodies (about 16,000 neurons and 32,000 glia), two versions of the computer-traced cells, 104 cells checked by hand, and a table of synapses. All of it is free to use with credit (CC BY 4.0). Charith approved a plan with three tests, and downloaded a small third-party extraction when the official sites could not be reached.</p>
+</div>
+
+<!-- ============================================================ P4 -->
+<h2 id="p4"><span class="n">P4</span>The experiment on human cortex</h2>
+<p class="lede">Three tests, each repeated with three random seeds: what the rules learn, whether axons converge, and whether the wiring can hold a memory.</p>
+
+<p><b>First, is the data sound?</b> The extraction has 16,087 neurons, 10,531 excitatory and 4,688 inhibitory, matching the published counts. Two things do not carry over. Among neuron pairs 75.9% of connections are single synapses, against 96.49% in the paper, probably because the paper counts every fragment of axon. And only 0.43% of a neuron’s inputs come from other neurons in the table. The rest arrive on axons cut off at the edge.</p>
+
+<h3 class="br">Test 1 · What the rules learn</h3>
+<div class="tw"><table>
+  <thead><tr><th>Rule</th><th>What happened</th></tr></thead>
+  <tbody>
+    <tr><td>Plain Hebb</td><td>Grew without limit, at the rate theory predicts: 0.0211 against 0.0212 powers of ten per step.</td></tr>
+    <tr><td>Oja</td><td>Found the main pattern of its input almost exactly (a match of 0.99) and held its size.</td></tr>
+    <tr><td>Oja, with and without a reach</td><td>With the H01 reach, the learned fields were about 18 µm wide; without it, about 62 µm, and the leading patterns were nearly tied, so the rule had no single answer to settle on.</td></tr>
+    <tr><td>No competition between cells</td><td>Every cell learned the same field.</td></tr>
+    <tr><td>BCM with a reach</td><td>The only one to become selective, with cells tuned to orientation (kurtosis 4.4, against 0.9 for Oja). Plain BCM blew up; the version that worked is Law and Cooper’s.</td></tr>
+  </tbody>
+</table></div>
+
+<h3 class="br">Test 2 · Do axons that fire together end up together?</h3>
+<p>With a fixed reach, the map sharpened but the wiring stayed put. With a reach that learns, neighbouring axons converged on shared targets, as the argument says. <b>But a control spoiled the easy reading.</b> The growing axons also piled up extra synapses when all inputs fired at once, and even when there was no input at all. So finding many synapses between two cells does not prove that Hebbian learning put them there. Only the sharpening of the map needed inputs that were correlated in the right way.</p>
+<p>The real tissue is also more lopsided than the model. In the model at most 17 synapses joined one pair. In H01’s neuron pairs, 5.3% have four or more, and one has 89.</p>
+
+<h3 class="br">Test 3 · Can this wiring hold a memory?</h3>
+<p>As reconstructed, no. Each cell keeps only 4.7 excitatory inputs, and the network recalled nothing. When the missing inputs were filled in, up to 200 a cell, the result went against closeness:</p>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 170" role="img" aria-label="Patterns stored: 100 with random wiring, 30 with wiring that follows H01’s distance rule, 0 with the wiring as reconstructed.">
+  <text class="it" x="16" y="42">Random wiring, any distance</text><rect x="250" y="26" width="420" height="24" rx="4" fill="var(--kh)"/><text class="it" x="680" y="43">100</text>
+  <text class="it" x="16" y="88">Wiring by H01’s distance rule</text><rect x="250" y="72" width="126" height="24" rx="4" fill="var(--pl)"/><text class="it" x="386" y="89">30</text>
+  <text class="it" x="16" y="134">H01 as reconstructed</text><line x1="250" y1="118" x2="250" y2="142" stroke="var(--ink-3)" stroke-width="2"/><text class="it" x="260" y="135">0</text>
+</svg></div><figcaption>Patterns stored and recalled from a partial cue. The first two networks had 200 inputs a cell; the third had 4.7.</figcaption></figure>
+
+<div class="box gold"><h4>What the experiment says</h4>
+  <p><b>Closeness is what makes a sensory map. It is not what makes a good memory.</b> The local reach gave the learning rule something definite to find. For storing patterns, links from anywhere beat links from nearby by about three to one. That fits the hubs of <a href="01-the-red-rose-and-the-shared-membrane.html#h8">chat 1</a>, which gather inputs from far apart.</p>
+</div>
+
+<!-- ============================================================ P5 -->
+<h2 id="p5"><span class="n">P5</span>Transformers, bodies and many babies</h2>
+<p class="lede">What kind of thing the network is, and where it could go next.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 7</span><span class="st">“So does this neural network behave like a transformer?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No.</b> Each synapse here learns only from the activity on its own two sides, and the wiring comes from tissue. A transformer has no fixed wiring of this kind, is trained by one error signal sent back through the whole network, and works by attention, in which every token weighs every other. The nearest link is the memory test: recall from a partial cue is a Hopfield memory, and the modern form of that is mathematically the same as attention (Ramsauer et al. 2020). This is the older, sparse kind.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 8</span><span class="st">“Can we use this in a 3D simulated body, and see its learning and behaviour?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, and the body exists.</b> MIMo is a free simulated infant with 82 joints’ worth of movement, eyes, touch over the whole skin, and a sense of balance; its second version grows from birth to 24 months. The network would need three additions: something that moves the body, such as twitches or babbling; a forward model linking each command to what is felt next; and a signal that says when to learn.</p>
+  <p>You would see a body map form from the skin, visual fields form as in Test 1, and touches sorted into “me” and “not me”. You would not see reaching or walking, which need goals.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTIONS — 9 AND 10</span><span class="st">“Can we do this in Gymnasium environments, to speed up or scale up?” “Can you do it?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>It scales up; it does not speed up one baby.</b> Gymnasium is a standard way of connecting a learner to a world. It lets many babies run side by side, but each still lives its life one step at a time. The rules of the womb stage hold: each baby learns only from its own stream, the true answers stay out of its reach, and there is no reward.</p>
+  <p>Charith chose a first slice: the simple womb in Gymnasium, then a MIMo newborn behind the same interface. The conversation stops there with no result. The womb was in the end run by another route, told in <a href="05-the-womb-the-nursery-and-the-gap.html">chat 5</a>, and MIMo has not been built.</p>
+</div>
+
+<div class="box baby"><h4>For CHARITH</h4>
+  <p>Use a BCM rule with a reach, not plain Hebb or Oja. Make units compete, or they all learn the same thing. Test any wiring that grows against silent and strobe controls. Take H01’s statistics, not its raw wiring. And give the word memory long-range links.</p>
+</div>
+
+<!-- ============================================================ back matter -->
+<h2 id="todo"><span class="n">P6</span>What remains to do</h2>
+<p class="lede">What the conversation left open.</p>
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Ask H01 itself.</b><span>Do its multi-synapse connections join neighbouring axons more often than its single ones do? That would test convergence on real tissue instead of in a model.</span></div><div class="v ok">To test</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Repeat on the official files.</b><span>The wiring came from a third-party extraction. Google’s own synapse table should be used before anything rests on these numbers.</span></div><div class="v ok">To check</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Give the learner to a body.</b><span>Whether the BCM rule with a reach should replace the womb’s present body-map learner, tested against silent and strobe controls.</span></div><div class="v mid">Charith’s call</div></div>
+
+<div class="foot" id="sources">
+  <h4>Books in the neuro folder, as cited in the chat</h4>
+  <ul>
+    <li>Dayan, P. and Abbott, L. F. <i>Theoretical Neuroscience</i>. pp. 282–300.</li>
+    <li>Wang, X.-J. 2025. <i>Theoretical Neuroscience: Understanding Cognition</i>. pp. 117–28.</li>
+    <li>Trappenberg, T. 2023. <i>Fundamentals of Computational Neuroscience</i>. pp. 133, 158–62.</li>
+    <li>Cooper, L. N. et al. 2004. <i>Theory of Cortical Plasticity</i>. pp. 131–37, 145.</li>
+    <li>O’Reilly, R. C. and Munakata, Y. 2000. <i>Computational Explorations in Cognitive Neuroscience</i>. pp. 124–30.</li>
+    <li>Braitenberg, V. and Schüz, A. <i>Cortex: Statistics and Geometry of Neuronal Connectivity</i>. pp. 103–11.</li>
+    <li>Schmidt, J. T. <i>Self-Organizing Neural Maps</i>. pp. 32, 316–17, 357–58.</li>
+  </ul>
+  <h4 style="margin-top:22px">Papers, looked up on OpenAlex on 27 December 2026</h4>
+  <ul class="doi">
+    <li>Bartol et al. 2015. <i>eLife</i>. <a href="https://doi.org/10.7554/eLife.10778">doi:10.7554/eLife.10778</a></li>
+    <li>Harvey &amp; Svoboda 2007. <i>Nature</i>. <a href="https://doi.org/10.1038/nature06416">doi:10.1038/nature06416</a></li>
+    <li>Lappalainen et al. 2024. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07939-3">doi:10.1038/s41586-024-07939-3</a></li>
+    <li>Loomba et al. 2022. <i>Science</i>. <a href="https://doi.org/10.1126/science.abo0924">doi:10.1126/science.abo0924</a></li>
+    <li>Poirazi &amp; Mel 2001. <i>Neuron</i>. <a href="https://doi.org/10.1016/S0896-6273(01)00252-5">doi:10.1016/S0896-6273(01)00252-5</a></li>
+    <li>Shapson-Coe et al. 2024. <i>Science</i>. <a href="https://doi.org/10.1126/science.adk4858">doi:10.1126/science.adk4858</a></li>
+    <li>Shiu et al. 2024. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07763-9">doi:10.1038/s41586-024-07763-9</a></li>
+    <li>Toni et al. 1999. <i>Nature</i>. <a href="https://doi.org/10.1038/46574">doi:10.1038/46574</a></li>
+  </ul>
+  <h4 style="margin-top:22px">Online, and reported</h4>
+  <ul>
+    <li>The H01 release (<a href="https://h01-release.storage.googleapis.com/data.html">h01-release.storage.googleapis.com</a>), and the extraction used here (<a href="https://huggingface.co/NathanRoll/h01-cortex-snn">huggingface.co/NathanRoll/h01-cortex-snn</a>).</li>
+    <li>MIMo (<a href="https://github.com/trieschlab/MIMo">github.com/trieschlab/MIMo</a>); Ramsauer, H. et al. 2020 (<a href="https://arxiv.org/abs/2008.02217">arXiv:2008.02217</a>).</li>
+    <li><span class="rep">reported</span> Mel, B. W. 1992, the “clusteron”, in <i>NIPS</i> 4; Hebb 1949, as quoted by Wang.</li>
+    <li>The experiment’s own report found 138 of its 144 cited numbers matched to their source; the other six are settings, such as step counts.</li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>The questions are Charith’s, and so is the argument the experiment tests, that axons which fire together should end up close together on the same cell. The answers, the equations of level 2 and the experiment were worked out with Claude on 7 December 2026. This page condenses the conversation; its organisation is Claude’s, from 27 December 2026.</p>
+</div>
+
+</div>
+</body>
+</html>

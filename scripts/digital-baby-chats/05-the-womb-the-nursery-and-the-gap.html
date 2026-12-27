@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Womb, the Nursery and the Gap — building CHARITH, and why the path was closed</title>
+<meta name="description" content="What happened when the digital baby was built: the womb’s held-out test, a nursery with a language model as parent, the first words, a face to talk to, and the gap that closed the path.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* evidence labels, as the chat used them */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  /* layered figures */
+  .fig .lay{stroke-width:1.4}
+  .fig .lay.w{fill:var(--vl-bg);stroke:var(--vl)}
+  .fig .lay.b{fill:var(--rule-2);stroke:var(--ink-3)}
+  .fig .lay.r{fill:var(--kh-bg);stroke:var(--kh)}
+  .fig .lay.e{fill:var(--panel);stroke:var(--ink-3);stroke-dasharray:6 5}
+  .fig .it{font-size:12.5px;font-weight:700;fill:var(--ink)}
+  .fig .i{font-size:12px;fill:var(--ink-2)}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+  .fig .ar.d{stroke-dasharray:4 4}
+  .fig .al{font-size:11px;font-weight:600;fill:var(--ink-3)}
+  .fig .ahp{fill:var(--ink-3)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">CHARITH</span> <span class="ch">Research chat · 5</span> <span class="nm">The Womb, the Nursery and the Gap</span></h1>
+  <p class="sub">What happened when the digital baby was built: the womb’s final test, a nursery with a language model as the parent, the first words, a face to talk to, and the question that closed the path.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">CHARITH learned part of its body in a simulated womb, and then, in a nursery, its first few words. The two were never joined. The baby that learned the words had been born blank. When Charith asked why the womb’s learning was not used, there was no good reason, and the path was closed.</p>
+  <p>The page covers the building work of 9 to 17 December 2026. Unlike the other pages it draws on several conversations and on the project’s own records, because the work ran in parallel. It takes up where <a href="02-from-game-agent-to-digital-baby.html#todo">chat 2</a> stopped, with the womb’s decisive test still to run. Rules for judging each result were written down before the runs, and the tests that failed are reported beside those that passed.</p>
+  <p><b>Citations.</b> Results are from the project’s logs and reports in its public repository, <a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH">DIGITAL_BABY_CHARITH</a>; nothing was re-run for this page. Papers with a DOI under Sources were looked up on OpenAlex on 27 December 2026. Charith’s questions are his, with spelling corrected and shortened where marked.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> CHARITH does not understand language. It holds a handful of words for toys in one small room, learned from letters rather than sound. It cannot say them, and hearing one does not yet make it look at the toy. The path that produced them is closed, and its results are kept as a record.</div>
+
+<div class="reads">
+  <a class="rc" href="02-from-game-agent-to-digital-baby.html#b6"><span class="rk">Read first</span><span class="rt">From Game Agent to Digital Baby</span><span class="rd">Why there is a womb at all, how it was designed, and how its first test failed.</span></a>
+  <a class="rc" href="04-growing-a-brain.html#g6"><span class="rk">The idea behind it</span><span class="rt">Growing a Brain</span><span class="rd">Genes, the brain’s own activity, and experience: the three layers of growth.</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The work</div>
+  <ol>
+    <li><a href="#n1"><b>N1</b>Making the womb honest</a></li>
+    <li><a href="#n2"><b>N2</b>What the womb taught</a></li>
+    <li><a href="#n3"><b>N3</b>The nursery</a></li>
+    <li><a href="#n4"><b>N4</b>First words</a></li>
+    <li><a href="#n5"><b>N5</b>A face, and a question about age</a></li>
+    <li><a href="#n6"><b>N6</b>The gap</a></li>
+    <li><a href="#n7"><b>N7</b>Should CHARITH begin as an embryo?</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol>
+    <li><a href="#todo"><b>N8</b>What remains to do</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ N1 -->
+<h2 id="n1"><span class="n">N1</span>Making the womb honest</h2>
+<p class="lede">Before the final test, the simulated womb had to behave like a womb.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 1</span><span class="st">“Let’s assume we correctly train the neural network, and at the end its connections resemble a true human fetal brain’s. Then are our learning principles correct?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Not quite. Many different routes can end at the same wiring.</b> Much of a fetal brain’s wiring is laid down by genes and not learned at all, and for living fetuses only region-to-region MRI maps exist to compare with. A stronger test has three parts: CHARITH passes the tests infants pass, its inner states match a baby’s, and removing a learning rule breaks the ability it is meant to explain.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 2</span><span class="st">“If we compare in parallel with a human infant, what is the learning mechanism at CHARITH’s stage? It is Hebbian, right?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly.</b> The body map is Hebbian, with competition. The forward model, which predicts what a movement will feel like, learns from its own errors. And a gate decides when to learn at all. Whether CHARITH’s connections resemble a baby’s has not been compared.</p>
+</div>
+
+<p>Seven targets had been set for how the womb should behave, such as how often the fetus moves and how much it is touched. One was missed badly. When the body lay still, the skin of the back should have gone quiet, as skin does under steady pressure. It did so on only 13% of still moments, against a bar of 90%.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 3</span><span class="st">“If we proceed without fixing this, would it affect the baby’s future learning and, once grown, its reasoning?” And then: “Fix T7.”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, this one could.</b> A back that never stops reporting touch drowns the brief touches that teach the body map. The cause was the womb tightening with age, which slowly raised the resting pressure. The fix gave the skin a slow sense of what is normal, over about 30 seconds, beneath its fast half-second response. <b>It then went quiet on 99.3% of still moments, on all three test seeds.</b> Three smaller misses turned out to be chance once three more seeds were run, and were left alone.</p>
+</div>
+
+<!-- ============================================================ N2 -->
+<h2 id="n2"><span class="n">N2</span>What the womb taught</h2>
+<p class="lede">The question chat 2 left open: does life in the womb teach the body map anything that spontaneous activity alone does not?</p>
+
+<p>The test ran on twenty random seeds that had never been used, under six conditions, 120 lives in all. The body map scores how many of its units answer to one part of the body only.</p>
+
+<div class="box gold"><h4>The result</h4>
+  <p><b>The womb does teach. But the body map missed its own pass mark by one seed.</b> It beat chance on 15 of 20 seeds, and the mark set in advance was 16. By that rule it fails, and it is recorded as a failure. The comparisons below say what the learning depended on.</p>
+</div>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 330" role="img" aria-label="How much the body map loses when each part of womb life is removed, with 95% intervals. Movement, skin that adapts and the timing of touch matter; a head start and the mother’s day are not shown to.">
+  <text class="h" x="16" y="26">Take away…</text><text class="h" x="318" y="26">…and the body map loses</text>
+  <g stroke="var(--rule)"><line x1="433" y1="42" x2="433" y2="268"/><line x1="518" y1="42" x2="518" y2="268"/><line x1="603" y1="42" x2="603" y2="268"/><line x1="688" y1="42" x2="688" y2="268"/></g>
+  <line x1="348" y1="42" x2="348" y2="268" stroke="var(--ink-3)" stroke-width="1.6"/>
+  <text class="it" x="16" y="70">Womb life after the first waves</text><line x1="540.1" y1="65" x2="688" y2="65" stroke="var(--br)" stroke-width="3"/><circle cx="613.2" cy="65" r="6.5" fill="var(--br)"/><text class="it" x="702" y="70">0.156</text>
+  <text class="it" x="16" y="114">Skin that gets used to pressure</text><line x1="400.7" y1="109" x2="572.4" y2="109" stroke="var(--br)" stroke-width="3"/><circle cx="485.7" cy="109" r="6.5" fill="var(--br)"/><text class="it" x="702" y="114">0.081</text>
+  <text class="it" x="16" y="158">The right timing of touch</text><line x1="380.3" y1="153" x2="519.7" y2="153" stroke="var(--br)" stroke-width="3"/><circle cx="450" cy="153" r="6.5" fill="var(--br)"/><text class="it" x="702" y="158">0.060</text>
+  <text class="it" x="16" y="202">The mother’s day and night</text><line x1="307.2" y1="197" x2="511.2" y2="197" stroke="var(--ink-3)" stroke-width="3"/><circle cx="409.2" cy="197" r="6.5" fill="var(--panel)" stroke="var(--ink-3)" stroke-width="2.4"/><text class="it" x="702" y="202">0.036</text>
+  <text class="it" x="16" y="246">The head start for touch</text><line x1="337.8" y1="241" x2="436.4" y2="241" stroke="var(--ink-3)" stroke-width="3"/><circle cx="387.1" cy="241" r="6.5" fill="var(--panel)" stroke="var(--ink-3)" stroke-width="2.4"/><text class="it" x="702" y="246">0.023</text>
+  <g class="lbls"><text class="s" x="348" y="288" text-anchor="middle">0</text><text class="s" x="433" y="288" text-anchor="middle">0.05</text><text class="s" x="518" y="288" text-anchor="middle">0.10</text><text class="s" x="603" y="288" text-anchor="middle">0.15</text><text class="s" x="688" y="288" text-anchor="middle">0.20</text></g>
+  <circle cx="24" cy="314" r="6" fill="var(--br)"/><text class="s" x="36" y="318">Effect shown</text><circle cx="140" cy="314" r="5.5" fill="var(--panel)" stroke="var(--ink-3)" stroke-width="2.4"/><text class="s" x="152" y="318">Not settled: the interval includes zero</text>
+</svg></div><figcaption>Loss in the share of units that answer to one body part, as the average over twenty seeds with a 95% interval. The full womb scored 0.234. The mark for chance was 0.181, the level that 95% of shuffled maps stay below.</figcaption></figure>
+
+<p><b>So the open question has an answer: the womb adds to what the first waves lay down,</b> and it matters that touch arrives at the moment the body moves. Two hopes were not borne out. There was no sign that the fetus learned to expect a touch before it came. And the head learned nothing.</p>
+
+<h3 class="br">The head that felt nothing</h3>
+<p>Units came to stand for the left arm (4.9 on average), the torso (3.4), the right arm (2.6) and each leg (2.1). For the head there were none, in any run. The head is touched only by the forearms, and so lightly that it barely crosses the threshold, 30 to 80 times less often than other parts. Several repairs were tried. One raised the time a hand rested on the face from 39% to 84%, and still no unit answered to the head in seven pilot runs. The repairs were switched off, and the limit was written down instead of being tuned away.</p>
+
+<!-- ============================================================ N3 -->
+<h2 id="n3"><span class="n">N3</span>The nursery</h2>
+<p class="lede">Milestone 1: a small world, a caregiver, and a record of what each attends to and says.</p>
+
+<p>The nursery is a grid seven squares by five, with a ball, a cup, a duck, two blocks and a box. The caregiver is a language model running on Charith’s own computer. It sees the room and where CHARITH is looking, and it speaks and hands over toys. CHARITH hears its words as a string of letters with no gaps, since speech has none, and sees shapes and colours as codes. It is never given a name.</p>
+
+<div class="tw"><table>
+  <thead><tr><th>What went wrong</th><th>What was done</th></tr></thead>
+  <tbody>
+    <tr><td>The first model said “Block block.” 43 times, and sometimes spoke nonsense</td><td>A check on its speech, and a stronger model, qwen3:14b</td></tr>
+    <tr><td>Both models did something to a toy on 99 turns out of 100, so CHARITH never had time to look</td><td>A limit on actions: from 99 in a session to 13. CHARITH then shifted its gaze on 52% of turns, up from 6%</td></tr>
+  </tbody>
+</table></div>
+
+<p><b>The loop then closed.</b> Over five sessions with the stronger model, CHARITH and the caregiver attended to the same thing on 96% of turns, against 92% with a scripted caregiver. Moments good enough to learn a word from came 28 times a session. When the same speech was simply played back, there were none, because a recording cannot follow a baby’s gaze. One weakness stayed: the model answered what CHARITH had just done on only 38% of turns, against 70% for the script.</p>
+
+<!-- ============================================================ N4 -->
+<h2 id="n4"><span class="n">N4</span>First words</h2>
+<p class="lede">First find where the words are. Then tie them to things.</p>
+
+<h3 class="br">Finding words in a stream of letters</h3>
+<p>Infants of eight months can find words in unbroken speech from statistics alone (Saffran et al. 1996). CHARITH’s learner passed a version of that experiment. In the caregiver’s speech it did well above chance: a score of 0.67 on scripted speech, where guessing gives 0.22, and 0.54 on the language model’s, where guessing gives 0.20. It was never shown to notice the small words such as <i>the</i> and <i>a</i>.</p>
+<p>Five changes were then tested, each with its rule for success declared first and each on speech not used before:</p>
+<div class="tw"><table>
+  <thead><tr><th>Change</th><th>Score on the model’s speech</th><th>Decision</th></tr></thead>
+  <tbody>
+    <tr><td>Drop the rule that two cues must agree</td><td>.447 to .576</td><td><b>Rejected:</b> it made scripted speech worse, which the declared rule did not allow</td></tr>
+    <tr><td>Hear syllables instead of letters</td><td>.590 to .032</td><td><b>Rejected</b></td></tr>
+    <tr><td>Drop the backward-looking cue</td><td>.580 to .677</td><td>Adopted, though scripted speech fell from .667 to .55</td></tr>
+    <tr><td>Use the pauses at the ends of utterances</td><td>.568 to .620</td><td>Adopted</td></tr>
+    <tr><td>Keep known words whole, and have the caregiver sometimes say a word on its own</td><td>.635 to .724</td><td>Adopted</td></tr>
+  </tbody>
+</table></div>
+
+<h3 class="br">Tying words to things</h3>
+<p>A word is stored with a thing only when three conditions hold together: the thing dominates CHARITH’s attention, the caregiver is attending to it too, and the exchange responds to what CHARITH just did. This is the three-factor gate that came out of <a href="01-the-red-rose-and-the-shared-membrane.html#h10">chat 1</a>.</p>
+<ul>
+  <li><b>The gate keeps the lexicon clean.</b> With it, 99% of stored pairs were right. Without it, 64%. This was with the scripted caregiver, in an exploratory run.</li>
+  <li><b>One condition does the work.</b> Attending together matters. Removing either of the other two left the lexicon as clean, so by the project’s own rule they have not yet earned their place.</li>
+  <li><b>With the language model as parent,</b> <i>ball</i>, <i>duck</i> and <i>box</i> were learned with no wrong pairs.</li>
+  <li><b>Colours were harder.</b> At first the meaning of <i>red</i> was tied to fragments such as “re” and “dba”, because the learner cut “red ball” in the wrong places. Once the caregiver said some words alone, CHARITH knew five shape words and two colours, <i>red</i> and <i>blue</i>.</li>
+</ul>
+
+<div class="box"><h4>The benchmark that failed</h4>
+  <p>The project’s central claim is that a live, responsive caregiver teaches better than the same speech replayed. <b>That was not shown.</b> The live caregiver gave more word pairs, 167 against 73, but the words were known equally well in both cases.</p>
+</div>
+
+<!-- ============================================================ N5 -->
+<h2 id="n5"><span class="n">N5</span>A face, and a question about age</h2>
+<p class="lede">Someone to talk to, and an honest account of who is there.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 4</span><span class="st">“If we create a face that simulates the relevant age, can I interact with it?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes. A three-dimensional baby’s head now runs in a browser, and the person at the keyboard takes the caregiver’s part.</b> It was built by Codex from a written specification, and shows only what is really happening inside CHARITH. Its one expression, a lift of the brows, appears when a word has just been stored.</p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>What you see</th><th>Learned or built in</th></tr></thead>
+  <tbody>
+    <tr><td>Where it looks</td><td>Built in: movement, novelty and the caregiver’s cues draw its eyes</td></tr>
+    <tr><td>Reaching, shaking, dropping, babbling</td><td>Built in and random. It does not say words</td></tr>
+    <tr><td>How it cuts up what you say</td><td><b>Learned,</b> and it goes on learning as you talk</td></tr>
+    <tr><td>Which words go with which things</td><td><b>Learned</b></td></tr>
+  </tbody>
+</table></div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 5</span><span class="st">“How old is the baby’s neural network?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>There are two ages, and it is not a neural network.</b> CHARITH was staged to act like a baby of about nine months. What it has actually lived is four sessions of 150 turns: 596 utterances, 5,870 letters and 129 word–thing pairs. By a rough estimate that is an hour or two of a real infant’s listening. And the learner is two sets of counts, about 52 kilobytes, with no neurons in it.</p>
+</div>
+
+<!-- ============================================================ N6 -->
+<h2 id="n6"><span class="n">N6</span>The gap</h2>
+<p class="lede">One question from Charith, on 17 December, and the path it closed.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 6</span><span class="st">“So we did not use the weights trained in the womb? Why?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>No. Partly they do not overlap, and partly it is a gap that was never closed.</b> The womb taught a body map from touch, a forward model, and a sense of which touches are one’s own. The nursery baby has no skin. Its body is a pair of hands that reach a square on a grid, so there was nowhere to plug the womb’s learning in.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 7</span><span class="st">“But you explained that there is a reason the training is important: prenatal experience conditions the baby’s brain?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, and the nursery broke the design.</b> The womb was meant to give CHARITH a body map, an early forward model, and familiarity with its caregiver’s voice and the rhythm of the language. Nothing was to be reset at birth. In fact the womb’s hearing was never built, and the nursery started a fresh learner on letters, with hand-set habits where learned ones should have been. Nobody decided this. Each part was built on its own path.</p>
+</div>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 300" role="img" aria-label="As designed, one learner runs from womb to nursery. As built, the womb’s learning stops at birth and a blank learner starts in the nursery.">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ahp" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <text class="s" x="226" y="22" text-anchor="middle">Womb</text><text class="s" x="400" y="22" text-anchor="middle">Birth</text><text class="s" x="590" y="22" text-anchor="middle">Nursery</text>
+  <line x1="400" y1="32" x2="400" y2="286" stroke="var(--ink-3)" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text class="h" x="14" y="82">As designed</text>
+  <rect class="lay r" x="126" y="44" width="590" height="76" rx="9"/>
+  <text class="it" x="142" y="70">Touch: body map</text><text class="it" x="142" y="98">Hearing: voice and rhythm</text>
+  <path class="ar" d="M300 66 H448" marker-end="url(#ah)"/><path class="ar" d="M322 94 H448" marker-end="url(#ah)"/>
+  <text class="it" x="460" y="70">The same body, reaching</text><text class="it" x="460" y="98">The same ears, finding words</text>
+  <text class="h" x="14" y="198">As built</text>
+  <rect class="lay w" x="126" y="152" width="214" height="44" rx="9"/><text class="it" x="142" y="179">Touch: body map</text>
+  <rect class="lay e" x="126" y="208" width="214" height="44" rx="9"/><text class="i" x="142" y="235">Hearing: never built</text>
+  <path class="ar d" d="M344 174 H376"/><path d="M380 166 L392 182 M392 166 L380 182" stroke="var(--neg)" stroke-width="2.6"/>
+  <rect class="lay b" x="446" y="152" width="270" height="108" rx="9"/><text class="it" x="462" y="180">A blank learner</text><text class="i" x="462" y="204">Letters instead of sound</text><text class="i" x="462" y="224">Hands without skin</text><text class="i" x="462" y="244">Hand-set habits of looking</text>
+</svg></div><figcaption>One learner was meant to run through birth without a reset. Two were built instead.</figcaption></figure>
+
+<p><b>Why it matters.</b> Newborns prefer their mother’s voice (DeCasper &amp; Fifer 1980) and their own language (Moon et al. 1993), and a word heard often before birth leaves a trace in the newborn’s brain (Partanen et al. 2013). Babies born very early, who miss part of the womb, score lower on language tests as children (van Noort-van der Spek et al. 2012), though illness plays a part in that. Preterm babies who were played their mother’s voice and heartbeat had a thicker hearing cortex than those who were not (Webb et al. 2015).</p>
+
+<div class="pull">“That’s a real gap, and we should abandon this pathway. Mention this gap and close this path.” — Charith, 17 December 2026</div>
+
+<p>The path was closed that day and nothing was deleted. The womb, the nursery’s world, the word learner and its results, the way of saving a mind, and the face are all kept. The decision also set conditions for whatever comes next:</p>
+<div class="chain">
+  <div class="lk"><div class="t">One learner, never reset</div><div class="d">The same learner, with the same weights, must run from the womb into the nursery.</div></div>
+  <div class="lk"><div class="t">Sound, not letters</div><div class="d">CHARITH hears a voice through the wall of the womb, muffled as it really is, and goes on hearing sound after birth.</div></div>
+  <div class="lk"><div class="t">One body</div><div class="d">The body map learned in the womb is the body used in the nursery, or the two are plainly said to be separate.</div></div>
+  <div class="lk"><div class="t">Proof that it matters</div><div class="d">A CHARITH shaped by the womb must beat one born blank, on the tests infants are given.</div></div>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 8</span><span class="st">“So in the previous tests, apart from hearing, what other problems did we have?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Six worth carrying forward.</b> The head learned nothing. The womb missed its pass mark by a seed. A live caregiver was not shown to beat a recording. Two of the three conditions in the gate have not earned their place. CHARITH’s looking and reaching never learn. And everything was tried in one flat body and one room, so nothing shows that it would work anywhere else.</p>
+</div>
+
+<!-- ============================================================ N7 -->
+<h2 id="n7"><span class="n">N7</span>Should CHARITH begin as an embryo?</h2>
+<p class="lede">If skipping the womb was a mistake, should the start be earlier still? A review written the same day.</p>
+
+<div class="ans">
+  <span class="who">The verdict</span>
+  <p><b>No. Do not build a virtual embryo. Start CHARITH as a ready-made late fetus, at about 22 to 24 weeks of pregnancy, and let life in the womb tune it.</b></p>
+  <p>The reviewer had helped to build the womb and says so, since that makes its agreement with the present design worth less.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>The reason</th><th>The evidence</th></tr></thead>
+  <tbody>
+    <tr><td>An embryo mostly solves problems a computer does not have</td><td>Mouse cortex forms its regions without input from the senses’ relay (Miyashita-Lin et al. 1999), and assembles its layers and synapses even when no signals pass between cells (Verhage et al. 2000). A program can write that end state directly.</td></tr>
+    <tr><td>Early movement shapes the body more than the mind</td><td>Joints need moving muscles to form (Kahn et al. 2009). But people with amyoplasia, who moved little in the womb, have normal intelligence (Hall et al. 1983).</td></tr>
+    <tr><td>History starts to count when movement reaches the brain</td><td>In babies born at 29 to 31 weeks, a movement of the hand or foot sets off a burst in the matching part of the cortex (Milh et al. 2007). In rats, twitches in sleep tune the reflexes (Petersson et al. 2003).</td></tr>
+    <tr><td>Some early activity does matter</td><td>In mice, waves from the thalamus before birth are needed for the map of the whiskers (Antón-Bolaños et al. 2019). The late-fetus start keeps such waves.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="tw"><table>
+  <thead><tr><th>Give CHARITH at the start</th><th>Let it learn</th></tr></thead>
+  <tbody>
+    <tr><td>A body plan and how it grows; rough maps; twitches and waves; the learning rules; a timetable; sleep and waking</td><td>An exact map of its own body; what its movements will feel like; which touches are its own; the sound of a voice. After birth: things, causes and words</td></tr>
+  </tbody>
+</table></div>
+
+<h3 class="br">Five experiments that could prove it wrong</h3>
+<div class="chain">
+  <div class="lk"><div class="t">Does the loop matter?</div><div class="d">Compare touch that follows CHARITH’s own movements with the same touch at the wrong times, or taken from another baby. If nothing differs, stop.</div></div>
+  <div class="lk"><div class="t">Can the past be skipped?</div><div class="d">Compare babies grown from an earlier stage with babies generated at 22 weeks. If they learn equally well, never simulate earlier.</div></div>
+  <div class="lk"><div class="t">Does the head start give the answer away?</div><div class="d">Take away the inherited rough map, or scramble it, and see whether experience can make up for it.</div></div>
+  <div class="lk"><div class="t">Does growing up beat plain training?</div><div class="d">Give the same network the same amount of computing on shuffled experience. If it does as well, drop development altogether.</div></div>
+  <div class="lk"><div class="t">Does it hold in another body?</div><div class="d">Repeat all four in MIMo, the three-dimensional infant. A result counts only if it holds in both.</div></div>
+</div>
+
+<!-- ============================================================ back matter -->
+<h2 id="todo"><span class="n">N8</span>What remains to do</h2>
+<p class="lede">Where the work stood on 17 December.</p>
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Choose the next path.</b><span>It must meet the four conditions in N6. The review’s late fetus, generated at 22 to 24 weeks, is a proposal and has not been adopted.</span></div><div class="v mid">Charith’s call</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Build the womb’s hearing.</b><span>A voice, muffled by the womb, heard by the same learner that will later look for words. This is the largest missing piece.</span></div><div class="v ok">To build</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Show that a live parent matters.</b><span>The comparison with a recording is the project’s central benchmark, and it was not met.</span></div><div class="v ok">To test</div></div>
+<div class="gstrip"><div class="n">4</div><div class="t"><b>Try a second body and a second room.</b><span>MIMo has not been built, and the nursery has one layout.</span></div><div class="v ok">To build</div></div>
+
+<div class="foot" id="sources">
+  <h4>The project’s records, in the public repository</h4>
+  <ul>
+    <li>The womb: <a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH/blob/main/docs/results/stage0_changelog.md">the change log of Stage 0</a>, which lists every target and rule declared before its runs, and <a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH/blob/main/docs/results/stage0_r2_step4.md">the calibration report</a>.</li>
+    <li>The nursery and first words: <a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH/blob/main/docs/nursery.md">nursery</a>, <a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH/blob/main/docs/stageA.md">Stage A</a> and <a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH/blob/main/docs/stageB.md">Stage B</a>.</li>
+    <li>The last word test (<a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH/pull/7">pull request 7</a>), the face and the record of the closed path (<a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH/pull/8">pull request 8</a>), and the archive of all runs (<a href="https://github.com/CharithL/DIGITAL_BABY_CHARITH/pull/9">pull request 9</a>) were open and not merged on 27 December 2026.</li>
+    <li>“Independent review: should CHARITH begin as a virtual embryo?”, 17 December 2026, summarised here and not reproduced. Its own note says that 50 of its 54 references were matched to their records, the other four having been checked earlier.</li>
+  </ul>
+  <h4 style="margin-top:22px">Papers, looked up on OpenAlex on 27 December 2026</h4>
+  <ul class="doi">
+    <li>Antón-Bolaños et al. 2019. <i>Science</i>. <a href="https://doi.org/10.1126/science.aav7617">doi:10.1126/science.aav7617</a></li>
+    <li>DeCasper &amp; Fifer 1980. <i>Science</i>. <a href="https://doi.org/10.1126/science.7375928">doi:10.1126/science.7375928</a></li>
+    <li>Hall, Reed &amp; Driscoll 1983. <i>American Journal of Medical Genetics</i>. <a href="https://doi.org/10.1002/ajmg.1320150407">doi:10.1002/ajmg.1320150407</a></li>
+    <li>Kahn et al. 2009. <i>Developmental Cell</i>. <a href="https://doi.org/10.1016/j.devcel.2009.04.013">doi:10.1016/j.devcel.2009.04.013</a></li>
+    <li>Milh et al. 2007. <i>Cerebral Cortex</i>. <a href="https://doi.org/10.1093/cercor/bhl069">doi:10.1093/cercor/bhl069</a></li>
+    <li>Miyashita-Lin et al. 1999. <i>Science</i>. <a href="https://doi.org/10.1126/science.285.5429.906">doi:10.1126/science.285.5429.906</a></li>
+    <li>Moon, Cooper &amp; Fifer 1993. <i>Infant Behavior and Development</i>. <a href="https://doi.org/10.1016/0163-6383(93)80007-U">doi:10.1016/0163-6383(93)80007-U</a></li>
+    <li>Partanen et al. 2013. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1302159110">doi:10.1073/pnas.1302159110</a></li>
+    <li>Petersson et al. 2003. <i>Nature</i>. <a href="https://doi.org/10.1038/nature01719">doi:10.1038/nature01719</a></li>
+    <li>Saffran, Aslin &amp; Newport 1996. <i>Science</i>. <a href="https://doi.org/10.1126/science.274.5294.1926">doi:10.1126/science.274.5294.1926</a></li>
+    <li>van Noort-van der Spek et al. 2012. <i>Pediatrics</i>. <a href="https://doi.org/10.1542/peds.2011-1728">doi:10.1542/peds.2011-1728</a></li>
+    <li>Verhage et al. 2000. <i>Science</i>. <a href="https://doi.org/10.1126/science.287.5454.864">doi:10.1126/science.287.5454.864</a></li>
+    <li>Webb et al. 2015. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.1414924112">doi:10.1073/pnas.1414924112</a></li>
+  </ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>The questions are Charith’s, and so are the two that turned the work: whether the womb’s learning was used, and the decision to close the path when it was not (N6). The code, the experiments and the review were made with Claude, and the face by Codex, between 9 and 17 December 2026. This page condenses several conversations and the project’s records; its organisation is Claude’s, from 27 December 2026.</p>
+</div>
+
+</div>
+</body>
+</html>

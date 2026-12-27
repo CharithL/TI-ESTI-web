@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Growing a Brain — the virtual fly, the monkey and the rules of growth</title>
+<meta name="description" content="Charith’s questions on copying brains: the virtual fruit fly, predicting a bee’s wiring, mapping a monkey’s brain, and whether to model the rules that grow a brain instead.">
+<style>
+  :root{
+    --bg:#faf8f3; --panel:#fffefa; --ink:#16140f; --ink-2:#4b4438; --ink-3:#7d7566;
+    --rule:#e6dfd0; --rule-2:#f2ecdf;
+    --br:#2c5a4c; --br-bg:#edf4f0;
+    --vl:#7a3b1f; --vl-bg:#f9efe8;
+    --kh:#3f4a86; --kh-bg:#eef0f9;
+    --pl:#7a5c17; --pl-bg:#f9f2dd;
+    --wf:#6b3878; --wf-bg:#f4ecf6;
+    --bs:#8a2f4a; --bs-bg:#fbecf0;
+    --fi:#116a75; --fi-bg:#e9f3f5;
+    --ir:#55661a; --ir-bg:#f2f4e4;
+    --neg:#9a3535; --neg-bg:#fbecea;
+    --on:#fffefa;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  }
+  :root[data-theme="dark"]{ color-scheme:dark; --on:#121110;
+      --bg:#121110; --panel:#1a1816; --ink:#f0eee8; --ink-2:#b9b3a5; --ink-3:#8b8375;
+      --rule:#332f28; --rule-2:#23211d;
+      --br:#8ac4b0; --br-bg:#14201c; --vl:#dd9a76; --vl-bg:#241a14;
+      --kh:#95a2e0; --kh-bg:#181a26; --pl:#d3b166; --pl-bg:#221d11;
+      --wf:#c99ad6; --wf-bg:#1f1524; --bs:#e695ac; --bs-bg:#26141a;
+      --fi:#6fc9d6; --fi-bg:#0f1e21; --ir:#b7c96a; --ir-bg:#1d2011;
+      --neg:#e08a86; --neg-bg:#251515; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:17.5px/1.66 Charter,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 26px 110px}
+  p{margin:0 0 14px}
+  a{color:var(--br)}
+  a:focus-visible{outline:2px solid var(--br);outline-offset:2px;border-radius:2px}
+
+  /* title */
+  .title{padding:84px 0 34px;text-align:center;border-bottom:2px solid var(--rule)}
+  .title h1.book{font-size:2.15rem;line-height:1.14;margin:0 0 20px;font-weight:600;letter-spacing:-.03em}
+  .title h1.book>span{display:block}
+  .title h1.book .ch{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 12px;
+    font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--br)}
+  .title h1.book .ch::before,.title h1.book .ch::after{content:"";width:28px;height:1px;background:currentColor;opacity:.6}
+  .title .sub{font-size:1.16rem;color:var(--ink-2);font-style:italic;margin:0 auto;max-width:44em}
+  .title h1,h2,h3,.lk .t{text-wrap:balance}
+
+  /* front matter */
+  .aim{margin:40px 0 0;padding:28px 32px;background:var(--panel);border:2px solid var(--pl);border-radius:14px}
+  .aim .lbl{font:600 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);margin-bottom:13px;text-align:center}
+  .aim .big{font-size:1.22rem;line-height:1.48;margin:0 0 13px;font-weight:600;letter-spacing:-.016em;text-align:center}
+  .aim p{margin:0 0 11px;font-size:15.9px;color:var(--ink-2)}
+  .aim p:last-child{margin:0}
+  .cav{margin:22px 0;padding:15px 21px;background:var(--neg-bg);border-radius:10px;font:400 14.7px/1.62 var(--sans);color:var(--ink-2)}
+  .cav b{color:var(--neg)}
+  nav.toc{margin:30px 0 0;padding:23px 28px;background:var(--panel);border:1px solid var(--rule);border-radius:11px}
+  nav.toc .pl{font:600 10.4px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);
+    margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--rule-2)}
+  nav.toc .pl:first-child{margin-top:0;padding-top:0;border-top:none}
+  nav.toc ol{margin:0;padding-left:0;list-style:none;font:14.8px/1.85 var(--sans)}
+  nav.toc ol b{display:inline-block;min-width:2.6em;color:var(--ink-3);font-weight:700}
+  nav.toc a{color:var(--ink-2);text-decoration:none} nav.toc a:hover{color:var(--br)}
+  .reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:16px 0 8px}
+  .reads .rc{display:block;padding:14px 16px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--br);border-radius:9px;text-decoration:none;color:var(--ink)}
+  .reads a.rc:hover{border-color:var(--br)}
+  .reads .rk{display:block;font:700 9.6px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:7px}
+  .reads .rt{display:block;font:600 14.6px/1.34 var(--sans);letter-spacing:-.01em;margin-bottom:4px}
+  .reads .rd{display:block;font:400 13.1px/1.5 var(--sans);color:var(--ink-2)}
+  .reads .rc.bk{border-left-color:var(--pl)} .reads .rc.bk .rk{color:var(--pl)}
+  .reads .rc.nx{border-left-color:var(--kh)} .reads .rc.nx .rk{color:var(--kh)}
+
+  /* structure */
+  h2{font-size:1.52rem;line-height:1.22;margin:66px 0 6px;font-weight:600;letter-spacing:-.022em;scroll-margin-top:16px}
+  h2 .n{color:var(--ink-3);font:600 .66em/1 var(--sans);margin-right:.6em}
+  h3{font:600 1.04rem/1.4 var(--sans);margin:30px 0 10px;letter-spacing:-.01em}
+  h3.br{color:var(--br)} h3.kh{color:var(--kh)} h3.pl{color:var(--pl)}
+  .lede{color:var(--ink-2);font-size:1rem;margin:0 0 19px}
+  .pg{font-family:var(--mono);font-size:.79em;background:var(--rule-2);padding:2px 6px;border-radius:4px;
+    color:var(--ink-2);white-space:nowrap;font-weight:600}
+
+  /* question and answer */
+  .ax{margin:14px 0;padding:14px 18px;background:var(--panel);border:1px dashed var(--ink-3);border-radius:9px}
+  .ax .lb{display:inline-block;font:700 12px/1 var(--mono);background:var(--vl);color:var(--on);padding:5px 8px;border-radius:4px;margin-right:9px}
+  .ax .st{font:400 15.2px/1.58 var(--sans);color:var(--ink-2)}
+  .ans{margin:-4px 0 18px;padding:14px 18px;border-left:3px solid var(--br);background:var(--br-bg);
+    border-radius:0 9px 9px 0;font:400 15.1px/1.6 var(--sans);color:var(--ink-2)}
+  .ans p{margin:0 0 9px} .ans p:last-child{margin:0}
+  .ans ol,.ans ul{margin:0 0 9px;padding-left:22px} .ans li{margin-bottom:5px}
+  .ans .who{display:block;font:700 10.2px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--br);margin-bottom:8px}
+
+  /* evidence labels, as the chat used them */
+  .ev{display:inline-block;font:700 9.4px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+    padding:3px 6px;border-radius:4px;vertical-align:1px;white-space:nowrap}
+  .ev.e{background:var(--fi-bg);color:var(--fi)}
+  .ev.s{background:var(--br-bg);color:var(--br);box-shadow:inset 0 0 0 1px var(--br)}
+  .ev.p{background:var(--wf-bg);color:var(--wf)}
+  .ev.o{background:var(--neg-bg);color:var(--neg)}
+  .ev.c{background:var(--pl-bg);color:var(--pl)}
+  .ans .ev.s{background:var(--panel)}
+
+  /* evidence panel */
+  .tx{margin:16px 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+  .tx .tn{display:block;background:var(--bs);color:var(--on);padding:9px 16px;margin:0;
+    font:700 10.6px/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase}
+  .tx .q{margin:0;padding:15px 18px 8px;background:var(--bs-bg);font-size:15.2px;line-height:1.56;font-style:italic}
+  .tx .src{padding:0 18px 14px;background:var(--bs-bg);font:400 12.1px/1.42 var(--sans);color:var(--ink-3)}
+  .tx .why{margin:0;padding:13px 18px 15px;border-top:1px solid var(--rule);
+    font:400 14.2px/1.56 var(--sans);color:var(--ink-2);background:var(--panel)}
+
+  /* tables */
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin:19px 0;font:14.2px/1.55 var(--sans)}
+  th{text-align:left;padding:0 11px 9px 0;border-bottom:1.5px solid var(--rule);
+    font:600 10.3px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);vertical-align:bottom}
+  td{padding:10px 11px 10px 0;border-bottom:1px solid var(--rule-2);vertical-align:top;color:var(--ink-2)}
+  td:first-child{font-weight:600;color:var(--ink)}
+  tr:last-child td{border-bottom:none}
+  td.nw{white-space:nowrap}
+  @media(max-width:700px){ table{font-size:12.7px;table-layout:fixed} th,td{padding-right:8px;overflow-wrap:anywhere} .pg{white-space:normal} }
+
+  /* boxes */
+  .box{margin:24px 0;padding:19px 23px;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  .box h4{margin:0 0 9px;font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3)}
+  .box p{margin:0 0 10px;font-size:15.4px}
+  .box p:last-child{margin:0}
+  .box.gold{background:var(--pl-bg);border-color:transparent} .box.gold h4{color:var(--pl)}
+  .box.baby{background:var(--kh-bg);border-color:transparent;border-left:4px solid var(--kh)} .box.baby h4{color:var(--kh)}
+  .pull{margin:22px auto;max-width:40em;font:600 1.12rem/1.45 Charter,Georgia,serif;letter-spacing:-.012em;color:var(--ink);text-align:center}
+  .pull::before,.pull::after{content:"";display:block;width:46px;height:2px;background:var(--pl);margin:12px auto}
+  .card{margin:0 0 12px;padding:16px 20px;background:var(--panel);border:1px solid var(--rule);
+    border-left:4px solid var(--kh);border-radius:10px}
+  .card .tag{font:600 10.3px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;margin-bottom:7px;color:var(--kh)}
+  .card p{font-size:15.4px;margin:0 0 10px;color:var(--ink-2)} .card p:last-child{margin:0}
+
+  /* numbered steps */
+  .chain{counter-reset:c;margin:20px 0}
+  .lk{counter-increment:c;position:relative;padding:15px 19px 15px 56px;margin-bottom:9px;
+    background:var(--panel);border:1px solid var(--rule);border-radius:10px}
+  .lk::before{content:counter(c);position:absolute;left:17px;top:14px;width:27px;height:27px;
+    background:var(--kh);color:var(--on);border-radius:50%;font:700 13.5px/27px var(--sans);text-align:center}
+  .lk .t{font:600 15.8px/1.36 var(--sans);margin-bottom:5px;letter-spacing:-.012em}
+  .lk .t i{font-style:normal;font-weight:500;color:var(--ink-3)}
+  .lk .d{font:400 15px/1.6 var(--sans);color:var(--ink-2)}
+
+  /* timeline */
+  .tl{margin:18px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--panel)}
+  .tl .r{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--rule-2)}
+  .tl .r:first-child{border-top:none}
+  .tl .w{padding:12px 14px;background:var(--kh-bg);color:var(--kh);font:700 12.6px/1.4 var(--sans)}
+  .tl .x{padding:12px 16px;font:400 14.6px/1.56 var(--sans);color:var(--ink-2)}
+  @media(max-width:600px){ .tl .r{grid-template-columns:1fr} }
+
+  /* remaining work */
+  .gstrip{display:grid;grid-template-columns:50px 1fr 172px;border:1px solid var(--rule);
+    border-radius:8px;overflow:hidden;margin-bottom:9px;background:var(--panel)}
+  .gstrip .n{background:var(--br);color:var(--on);font:700 17px/1 var(--sans);display:flex;align-items:center;justify-content:center}
+  .gstrip .t{padding:13px 16px}
+  .gstrip .t b{display:block;font:600 15.1px/1.32 var(--sans);letter-spacing:-.012em;margin-bottom:4px}
+  .gstrip .t span{font:400 13.5px/1.5 var(--sans);color:var(--ink-2)}
+  .gstrip .v{padding:13px 14px;border-left:1px solid var(--rule);display:flex;align-items:center;
+    font:700 10.8px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+  .gstrip .v.ok{background:var(--fi-bg);color:var(--fi)} .gstrip .v.mid{background:var(--pl-bg);color:var(--pl)}
+  @media(max-width:760px){ .gstrip{grid-template-columns:44px 1fr} .gstrip .v{grid-column:1/-1;border-left:none;border-top:1px solid var(--rule)} }
+
+  /* figure */
+  figure.fig{margin:22px 0 26px}
+  .fig .tw{border:1px solid var(--rule);border-radius:11px;background:var(--panel);padding:8px 6px}
+  .fig svg{display:block;width:100%;min-width:640px;height:auto}
+  .fig figcaption{margin-top:9px;font:400 13px/1.55 var(--sans);color:var(--ink-3)}
+  .fig text{font-family:var(--sans);fill:var(--ink-2)}
+  .fig .h{font-size:13.5px;font-weight:700;fill:var(--ink)}
+  .fig .s{font-size:12px;fill:var(--ink-3)}
+  .fig .area{fill:var(--rule-2);stroke:var(--ink-3);stroke-width:1.2}
+  .fig .hub{fill:var(--pl-bg);stroke:var(--pl);stroke-width:2.2}
+  .fig .relay{fill:var(--kh-bg);stroke:var(--kh);stroke-width:1.6}
+  .fig .r1{fill:none;stroke:var(--pl);stroke-width:2.4}
+  .fig .r2{fill:none;stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:5 5}
+  .fig .r3{fill:none;stroke:var(--kh);stroke-width:1.8}
+  .fig .k1{font-size:12.5px;font-weight:700;fill:var(--pl)}
+  .fig .k2{font-size:12.5px;font-weight:700;fill:var(--ink-3)}
+  .fig .k3{font-size:12.5px;font-weight:700;fill:var(--kh)}
+
+  /* sources */
+  .rep{font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);
+    border:1px solid var(--rule);border-radius:4px;padding:2px 5px;margin-left:4px;white-space:nowrap;vertical-align:1px}
+  .rep.pm{color:var(--br);border-color:var(--br)}
+  .foot{margin-top:90px;padding-top:26px;border-top:2px solid var(--rule);font:14.4px/1.7 var(--sans);color:var(--ink-2)}
+  .foot h4{font:600 11px/1 var(--sans);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+  .foot ul{margin:0;padding-left:20px} .foot li{margin-bottom:7px}
+  .foot ul.doi li{margin-bottom:4px}
+  .foot ul.doi a{color:var(--br);text-decoration:none;word-break:break-all}
+
+  @media(max-width:560px){ .wrap{padding:0 16px 80px} .title{padding:54px 0 26px} .title h1.book{font-size:1.72rem}
+    .aim,.box{padding:18px 16px} .ans{padding:12px 14px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{
+    @page{size:A4;margin:22mm 20mm 20mm 20mm}
+    :root,:root[data-theme="dark"]{ --bg:#fff; --panel:#fff; --ink:#111; --ink-2:#333; --ink-3:#666; --rule:#c6bfb1; --rule-2:#ece6db; }
+    html,body{background:#fff !important}
+    body{font-size:10.3pt;line-height:1.5}
+    .wrap{max-width:none;margin:0;padding:0}
+    a{color:inherit;text-decoration:none}
+    .title{padding:40mm 0 0;border-bottom:none;break-after:page}
+    nav.toc{break-before:page;break-inside:avoid}
+    h2{break-after:avoid} h3{break-after:avoid}
+    .ax,.ans,.box,.tx,.lk,.gstrip,.card,figure,.tl .r{break-inside:avoid}
+    thead{display:table-header-group} tr{break-inside:avoid}
+    .fig svg{min-width:0}
+  }
+
+  /* layered figures */
+  .fig .lay{stroke-width:1.4}
+  .fig .lay.w{fill:var(--vl-bg);stroke:var(--vl)}
+  .fig .lay.b{fill:var(--rule-2);stroke:var(--ink-3)}
+  .fig .lay.r{fill:var(--kh-bg);stroke:var(--kh)}
+  .fig .lay.e{fill:var(--panel);stroke:var(--ink-3);stroke-dasharray:6 5}
+  .fig .it{font-size:12.5px;font-weight:700;fill:var(--ink)}
+  .fig .i{font-size:12px;fill:var(--ink-2)}
+  .fig .ar{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+  .fig .ar.d{stroke-dasharray:4 4}
+  .fig .al{font-size:11px;font-weight:600;fill:var(--ink-3)}
+  .fig .ahp{fill:var(--ink-3)}
+  code{font-family:var(--mono);font-size:.86em;background:var(--rule-2);padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<style>
+.baby-banner{position:relative;display:block;width:100%;height:clamp(190px,27vw,320px);
+margin:0 0 28px;overflow:hidden;background:#1f130a;isolation:isolate}
+.baby-banner img{border:0;max-width:none}
+.baby-banner .baby-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+filter:blur(2px) saturate(1.1) brightness(.5)}
+.baby-banner .baby-fg{position:absolute;top:0;bottom:0;right:clamp(14px,7vw,110px);height:100%;width:auto;
+max-width:52%;object-fit:contain;box-shadow:0 0 48px rgba(0,0,0,.55)}
+.baby-banner .baby-shade{position:absolute;inset:0;
+background:linear-gradient(90deg,rgba(20,11,4,.82),rgba(20,11,4,.16) 58%),
+linear-gradient(0deg,rgba(20,11,4,.5),transparent 42%)}
+.baby-banner .baby-home{position:absolute;z-index:2;left:clamp(16px,4.5vw,52px);top:50%;transform:translateY(-50%);
+font:700 clamp(2rem,4.8vw,3.5rem)/1 Constantia,"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+color:#fbf2e3;text-decoration:none;text-shadow:0 2px 26px rgba(0,0,0,.65)}
+.baby-banner .baby-home span{color:#e8b27a;font-weight:400}
+.baby-banner .baby-home:hover{color:#e8b27a}
+.baby-banner .baby-cap{position:absolute;z-index:2;right:14px;bottom:9px;margin:0;max-width:62%;text-align:right;
+font:400 10.5px/1.45 ui-sans-serif,system-ui,"Segoe UI",sans-serif;letter-spacing:.04em;color:rgba(247,236,218,.7)}
+@media (max-width:640px){
+.baby-banner{height:clamp(150px,42vw,210px)}
+.baby-banner .baby-fg{max-width:60%;right:10px}
+.baby-banner .baby-home{font-size:1.75rem;left:15px}
+.baby-banner .baby-cap{display:none}}
+@media print{.baby-banner{display:none}}
+</style>
+<div class="baby-banner">
+  <img class="baby-bg" src="assets/banner-bg.jpg" alt="" aria-hidden="true">
+  <img class="baby-fg" src="assets/banner/04-growing-a-brain.jpg" alt="God as Architect of the World, frontispiece of the Bible moralisée, Codex Vindobonensis 2554, c. 1220–30">
+  <div class="baby-shade"></div>
+  <a class="baby-home" href="./" title="Digital Baby — all pages">Digital <span>Baby</span></a>
+  <p class="baby-cap">God as Architect of the World, frontispiece of the Bible moralisée, Codex Vindobonensis 2554, c. 1220–30</p>
+</div>
+<div class="wrap">
+
+<header class="title">
+  <h1 class="book"><span class="bk">CHARITH</span> <span class="ch">Research chat · 4</span> <span class="nm">Growing a Brain</span></h1>
+  <p class="sub">Charith’s questions on copying brains: what the virtual fly can do, whether a bee’s or a monkey’s brain could be mapped, and whether it would be better to find the rules by which a brain grows.</p>
+</header>
+
+<div class="aim">
+  <div class="lbl">What this page shows</div>
+  <p class="big">A fly’s brain has been copied in full, and the copy predicts what the fly does. No one can do that for a monkey. So Charith turned the question round: do not copy the finished brain, find the smallest early stage and the rules that grow it. Those rules come in three layers: the genes, the brain’s own activity, and experience.</p>
+  <p>The page records questions from 8 and 9 December 2026, asked while the site’s section on digital twins was being planned. They run from the virtual fly to more advanced insects, then to monkeys, and end on how a brain builds itself. The last answer is the one CHARITH uses: its three layers match the project’s core systems, womb and nursery.</p>
+  <p><b>Citations.</b> Papers with a DOI under Sources were looked up on OpenAlex on 27 December 2026, and all were found. Some were read only as abstracts; those are marked. The books on development were read from their contents, introductions and a few key sections, not in full. Charith’s questions are his, with spelling corrected.</p>
+</div>
+
+<div class="cav"><b>What the page does not claim.</b> Nobody has grown a working brain in a computer, and nothing here was built. Several of the newest results are preprints. The storage estimates for a monkey’s map are rough sums made in the conversation, not published figures.</div>
+
+<div class="reads">
+  <a class="rc" href="03-near-enough-to-excite.html"><span class="rk">The chat before</span><span class="rt">Near Enough to Excite</span><span class="rd">Hebbian learning run on a piece of human cortex.</span></a>
+  <a class="rc" href="05-the-womb-the-nursery-and-the-gap.html"><span class="rk">The next chat</span><span class="rt">The Womb, the Nursery and the Gap</span><span class="rd">What happened when CHARITH’s own growth was put to the test.</span></a>
+</div>
+
+<nav class="toc" aria-label="Contents">
+  <div class="pl">The questions</div>
+  <ol>
+    <li><a href="#g1"><b>G1</b>The virtual fly</a></li>
+    <li><a href="#g2"><b>G2</b>Can a copied brain learn?</a></li>
+    <li><a href="#g3"><b>G3</b>Predicting a more advanced insect</a></li>
+    <li><a href="#g4"><b>G4</b>A monkey’s brain</a></li>
+    <li><a href="#g5"><b>G5</b>Start small and find the rules</a></li>
+    <li><a href="#g6"><b>G6</b>Genes, activity and experience</a></li>
+  </ol>
+  <div class="pl">Back matter</div>
+  <ol>
+    <li><a href="#todo"><b>G7</b>What remains to do</a></li>
+    <li><a href="#sources"><b>·</b>Sources</a></li>
+  </ol>
+</nav>
+
+<!-- ============================================================ G1 -->
+<h2 id="g1"><span class="n">G1</span>The virtual fly</h2>
+<p class="lede">The one animal whose brain has been mapped whole and set running.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTIONS — 1 TO 3</span><span class="st">“Did we discuss a digital twin of the fruit fly?” “Who is doing the virtual fly brain, and what is the paper?” “What did they make first? A neural network?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, a network of simple spiking neurons, wired exactly as the fly is.</b> Philip Shiu and colleagues (2024) took the published map of an adult fly’s brain and gave each of about 127,400 neurons the same plain model of a cell. Synapse counts set the strengths. Only one number was left free, and nothing was trained. It worked out the circuits for feeding and for cleaning the antennae, and of 164 predictions that could be tested in real flies, 91% held. Its weights were measured, not learned, which is why it needs no training and also why it can learn nothing new.</p>
+  <p>A company, Eon Systems, has since put this model into a simulated body that walks, cleans itself and stops to feed. That is known from news reports, not from a paper.</p>
+</div>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTIONS — 5 AND 6</span><span class="st">“So is FlyWire the neuronal model?” “Where is the official Shiu model?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>FlyWire is the map; Shiu’s is the model that runs on it.</b> The map, made by a large consortium, has 139,255 neurons (Dorkenwald et al. 2024). The model’s code is open, at <a href="https://github.com/philshiu/Drosophila_brain_model">github.com/philshiu/Drosophila_brain_model</a>.</p>
+</div>
+
+<!-- ============================================================ G2 -->
+<h2 id="g2"><span class="n">G2</span>Can a copied brain learn?</h2>
+<p class="lede">Shiu’s fly acts, but nothing it does changes it.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 4</span><span class="st">“Are there models like this that can learn and adapt?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>There are pieces, but nobody has put them together:</b> the whole map, the fly’s own learning rules, and a body.</p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Work</th><th>What learns</th><th>What is missing</th></tr></thead>
+  <tbody>
+    <tr><td>Asis 2026 <span class="rep">preprint</span></td><td>Shiu’s whole-brain model, with changeable connections in the learning centre. Pairing a smell with punishment cut the “approach” response from 11.3 to 0.3 spikes a second, and the change could be undone</td><td>Independent review; the author chose the learning rules and the punishment signal by hand</td></tr>
+    <tr><td>Eschbach et al. 2020</td><td>The learning centre of the fly larva, with feedback that adjusts its own teaching signal</td><td>The rest of the brain</td></tr>
+    <tr><td>Lappalainen et al. 2024</td><td>The fly’s visual system, tuned to detect motion; it then predicts real recordings</td><td>The fly’s own learning rule; it was tuned by gradient descent</td></tr>
+    <tr><td>Jin et al. 2026 <span class="rep">preprint</span></td><td>A network with the fly’s wiring learns to walk and fly a simulated body</td><td>The fly’s own learning rule</td></tr>
+    <tr><td>Cho et al. 2026 <span class="rep">preprint</span></td><td>A network with the fly’s wiring learns tasks designed for people: 92.77% on addition, against 67.93% when the same wiring was scrambled</td><td>The fly’s own learning rule, and a body</td></tr>
+  </tbody>
+</table></div>
+
+<!-- ============================================================ G3 -->
+<h2 id="g3"><span class="n">G3</span>Predicting a more advanced insect</h2>
+<p class="lede">If the fly is known, how much of the bee comes free?</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 7</span><span class="st">“Can we predict the connectome of a more evolutionarily advanced insect?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Partly. The circuits all insects share can be guessed well. What makes a bee a bee cannot.</b></p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Part of the brain</th><th>How well the fly predicts it</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>The compass, which tracks heading</td><td>Very well</td><td>Cell counts nearly match in the bumblebee: 69 and 74 in one group of cells, 188 and 190 in another (Sayre et al. 2021). A 2026 preprint finds the circuit conserved in bees, ants and flies. Small differences still matter: a locust’s compass behaves differently from a fly’s (Pisokas et al. 2020).</td></tr>
+    <tr><td>The mushroom body, which learns</td><td>Poorly</td><td>It grew large first in parasitic wasps, about 90 million years before any insect lived in societies (Farris &amp; Schulmeister 2010), so “more advanced” is not one ladder. Its general design may still follow a rule: about seven inputs a cell is close to the best for telling smells apart (Litwin-Kumar et al. 2017).</td></tr>
+    <tr><td>Wiring that sets a species apart</td><td>Not at all</td><td>In two sister species of fly, a shift in inhibition turns the same scent from “court” to “do not court” (Seeholzer et al. 2018). A fly that lives on noni fruit gives one noni smell 3.19% of its connections, against at most 1.02% in its relatives (Ellis et al. 2024).</td></tr>
+  </tbody>
+</table></div>
+<p>A workable route has five steps: copy the shared core from the fly; build the random-like parts from wiring rules and the bee’s own cell counts; treat its inputs, outputs, new cell types and balance of inhibition as unknown; simulate to see which unknowns change behaviour; and image only those. What comes out is a hypothesis about the bee’s brain, not a map of it.</p>
+
+<!-- ============================================================ G4 -->
+<h2 id="g4"><span class="n">G4</span>A monkey’s brain</h2>
+<p class="lede">The jump in scale, and what exists instead.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 8</span><span class="st">“Is there any chance of mapping or modelling a primate, at least a monkey?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Not synapse by synapse in the near future. Region by region, it has been done.</b></p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>Brain</th><th>Neurons</th><th>Compared with the fly</th><th>Raw images to store it</th></tr></thead>
+  <tbody>
+    <tr><td>Fruit fly</td><td>139,255</td><td>1</td><td>Done</td></tr>
+    <tr><td>Marmoset, 7.8 g</td><td>About 636 million</td><td>About 4,600 times</td><td>About 10 exabytes</td></tr>
+    <tr><td>Macaque, 87 g</td><td>About 6.4 billion</td><td>About 46,000 times</td><td>About 120 exabytes</td></tr>
+  </tbody>
+</table></div>
+<p>The neuron counts are from Herculano-Houzel et al. (2007). The storage figures are the chat’s own rough sums. An exabyte is a million terabytes.</p>
+<p><b>What exists today.</b> Tracer studies show which areas connect in the marmoset, from 143 injections in 55 of its 116 cortical areas (Majka et al. 2020), and the macaque’s map covers 40 of 91. In the macaque, the full branching of 2,231 single neurons has been followed out of the prefrontal cortex (Gou et al. 2025). And a working model of the macaque’s visual cortex runs 32 areas with 4.13 million neurons and 24.2 billion synapses (Schmidt et al. 2018). Working memory has been modelled across the cortex of both monkeys (Magrou et al. 2026).</p>
+
+<!-- ============================================================ G5 -->
+<h2 id="g5"><span class="n">G5</span>Start small and find the rules</h2>
+<p class="lede">Charith’s turn: if the finished brain is too big to copy, copy the way it begins.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 9</span><span class="st">“During any period of primate development, from zygote to fully developed brain, what is the minimal number of neurons and connections? Can’t we map or model that stage, then identify the mechanism that grows it into a complex brain, and model that too?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>The minimum is zero, and that is the difficulty. An early brain is a construction site, not a small brain.</b> In the macaque, the neurons of the visual cortex are born between about day 45 and day 102 after conception (Rakic 1974). Synapses appear from about day 50, reach their peak around the third month after birth, and then fall by about 40% at puberty (Bourgeois &amp; Rakic 1993). Both papers were read as abstracts. So at the stage with the fewest cells there is almost no circuit to copy, and most of what makes the brain work is added later.</p>
+  <p><b>But the second half of the idea, finding the rules of growth, is sound, and people are doing it.</b></p>
+</div>
+<div class="tl">
+  <div class="r"><div class="w">In a real animal</div><div class="x">Eight worms were mapped at different ages. Synapses rose from about 1,300 to about 8,000, along a plan that all shared, yet around half the connections differed between individuals (Witvliet et al. 2021).</div></div>
+  <div class="r"><div class="w">In a computer</div><div class="x">Cortical layers have been grown from one simulated precursor cell following an artificial genome (Zubler et al. 2013), and so has a small working circuit of 250 neurons (Bauer et al. 2014).</div></div>
+  <div class="r"><div class="w">In the genome</div><div class="x">A genome holds about a billion bits; listing a brain’s wiring would take about a million times more. Forcing a network through a genome-sized bottleneck kept most of its ability (Shuvaev et al. 2024). The rules must be short.</div></div>
+  <div class="r"><div class="w">Between species</div><div class="x">One change of timing helps to make a human brain larger than an ape’s: the founder cells change shape later, and the gene ZEB2 controls when (Benito-Kwiecinski et al. 2021).</div></div>
+</div>
+<p><b>Three catches remain.</b> A growing brain needs a body and a world to grow in. The rules give a type of brain, never one particular individual. And the scale returns at the end, because a grown monkey’s brain is as large as a copied one.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 10</span><span class="st">“What do the books on development say?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>They split into two families: books that describe how brains grow, and books that model it.</b> The first includes <i>Building Brains</i>, <i>Development of the Nervous System</i> and an atlas of the human brain in the first trimester. The second includes van Ooyen’s <i>Modeling Neural Development</i> and Miikkulainen and colleagues’ <i>Computational Maps in the Visual Cortex</i>. That last one is the most useful for CHARITH, since its model is trained first on the brain’s own spontaneous activity and only then on images. The books on neurons born in the adult brain answer a different question.</p>
+</div>
+
+<!-- ============================================================ G6 -->
+<h2 id="g6"><span class="n">G6</span>Genes, activity and experience</h2>
+<p class="lede">The division that connects all this to CHARITH.</p>
+
+<div class="ax"><span class="lb">CHARITH’S QUESTION — 11</span><span class="st">“So there are certain types of growth determined by genetics, and others by external input, such as Hebbian learning?”</span></div>
+<div class="ans">
+  <span class="who">The answer</span>
+  <p><b>Yes, with a third layer between them: the activity the brain makes for itself before the senses work.</b></p>
+</div>
+
+<figure class="fig"><div class="tw"><svg viewBox="0 0 760 290" role="img" aria-label="Three overlapping layers of growth, the genetic program, the brain’s own activity and experience, matched to CHARITH’s core systems, womb and nursery.">
+  <text class="s" x="150" y="24">Conception</text><text class="s" x="452" y="24" text-anchor="middle">Birth</text><text class="s" x="560" y="24" text-anchor="end">Childhood</text>
+  <text class="h" x="664" y="24" text-anchor="middle">In CHARITH</text>
+  <line x1="452" y1="34" x2="452" y2="252" stroke="var(--ink-3)" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text class="it" x="14" y="70">The genes</text><rect class="lay b" x="150" y="48" width="410" height="54" rx="8"/><text class="i" x="164" y="72">Cell types, regions, rough paths,</text><text class="i" x="164" y="90">and the learning rules themselves</text>
+  <text class="it" x="14" y="142">Own activity</text><rect class="lay w" x="250" y="120" width="250" height="54" rx="8"/><text class="i" x="264" y="144">Waves and twitches sharpen</text><text class="i" x="264" y="162">the rough maps</text>
+  <text class="it" x="14" y="214">Experience</text><rect class="lay r" x="360" y="192" width="200" height="54" rx="8"/><text class="i" x="374" y="216">Senses and people tune</text><text class="i" x="374" y="234">what is left open</text>
+  <path class="ar" d="M566 75 H590"/><path class="ar" d="M506 147 H590"/><path class="ar" d="M566 219 H590"/>
+  <rect class="hub" x="596" y="48" width="140" height="54" rx="8"/><text class="it" x="666" y="80" text-anchor="middle">Core systems</text>
+  <rect class="hub" x="596" y="120" width="140" height="54" rx="8"/><text class="it" x="666" y="152" text-anchor="middle">The womb</text>
+  <rect class="hub" x="596" y="192" width="140" height="54" rx="8"/><text class="it" x="666" y="224" text-anchor="middle">The nursery</text>
+  <text class="s" x="150" y="278">The layers overlap: hearing starts to teach before birth, and genes go on acting after it. Not to scale.</text>
+</svg></div><figcaption>Three layers of growth, and the stage of CHARITH that stands for each.</figcaption></figure>
+
+<p><b>Two cautions.</b> The layers are not rivals, because the genes also build the machinery that learns. And not every rule driven by activity is Hebbian: scaling, pruning and learning from error also use activity.</p>
+
+<div class="box baby"><h4>For CHARITH</h4>
+  <p>This gives a reason for the order of the project: core systems first, then a womb in which its own movements teach it, then a nursery. It also gives a warning. <b>If the middle layer is skipped, or its results are thrown away at birth, the plan loses one of its three parts.</b> Eight days later that turned out to have happened, as <a href="05-the-womb-the-nursery-and-the-gap.html#n6">chat 5</a> tells.</p>
+</div>
+
+<!-- ============================================================ back matter -->
+<h2 id="todo"><span class="n">G7</span>What remains to do</h2>
+<p class="lede">What these questions left open.</p>
+<div class="gstrip"><div class="n">1</div><div class="t"><b>Read the modelling books properly.</b><span><i>Computational Maps in the Visual Cortex</i> and <i>Modeling Neural Development</i> were judged from their introductions and a few sections. The first bears directly on how the womb should train CHARITH.</span></div><div class="v ok">To read</div></div>
+<div class="gstrip"><div class="n">2</div><div class="t"><b>Decide how much CHARITH should grow.</b><span>Whether to simulate growth itself, or to start from a ready-made late fetus. <a href="05-the-womb-the-nursery-and-the-gap.html#n7">Chat 5</a> carries the review that answers this.</span></div><div class="v mid">Charith’s call</div></div>
+<div class="gstrip"><div class="n">3</div><div class="t"><b>Watch for the missing fly.</b><span>A whole-brain fly with a body that learns by the fly’s own rules had not been built when this was written.</span></div><div class="v ok">To follow</div></div>
+
+<div class="foot" id="sources">
+  <h4>Papers, looked up on OpenAlex on 27 December 2026</h4>
+  <ul class="doi">
+    <li>Asis 2026. <i>arXiv <span class="rep">preprint</span></i>. <a href="https://doi.org/10.48550/arXiv.2611.09930">doi:10.48550/arXiv.2611.09930</a></li>
+    <li>Bauer et al. 2014. <i>PLoS Computational Biology</i>. <a href="https://doi.org/10.1371/journal.pcbi.1003994">doi:10.1371/journal.pcbi.1003994</a></li>
+    <li>Benito-Kwiecinski et al. 2021, abstract. <i>Cell</i>. <a href="https://doi.org/10.1016/j.cell.2021.02.050">doi:10.1016/j.cell.2021.02.050</a></li>
+    <li>Bourgeois &amp; Rakic 1993, abstract. <i>Journal of Neuroscience</i>. <a href="https://doi.org/10.1523/JNEUROSCI.13-07-02801.1993">doi:10.1523/JNEUROSCI.13-07-02801.1993</a></li>
+    <li>Cho, Kang &amp; Kim 2026. <i>arXiv <span class="rep">preprint</span></i>. <a href="https://doi.org/10.48550/arXiv.2610.10014">doi:10.48550/arXiv.2610.10014</a></li>
+    <li>Dorkenwald et al. 2024, in part. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07558-y">doi:10.1038/s41586-024-07558-y</a></li>
+    <li>Ellis et al. 2024. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-024-48839-4">doi:10.1038/s41467-024-48839-4</a></li>
+    <li>Eschbach et al. 2020. <i>Nature Neuroscience</i>. <a href="https://doi.org/10.1038/s41593-020-0607-9">doi:10.1038/s41593-020-0607-9</a></li>
+    <li>Farris &amp; Schulmeister 2010. <i>Proceedings of the Royal Society B</i>. <a href="https://doi.org/10.1098/rspb.2010.2161">doi:10.1098/rspb.2010.2161</a></li>
+    <li>Gou et al. 2025, in part. <i>Cell</i>. <a href="https://doi.org/10.1016/j.cell.2025.06.005">doi:10.1016/j.cell.2025.06.005</a></li>
+    <li>Herculano-Houzel et al. 2007. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.0611396104">doi:10.1073/pnas.0611396104</a></li>
+    <li>Jin et al. 2026. <i>arXiv <span class="rep">preprint</span></i>. <a href="https://doi.org/10.48550/arXiv.2602.17997">doi:10.48550/arXiv.2602.17997</a></li>
+    <li>Lappalainen et al. 2024. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07939-3">doi:10.1038/s41586-024-07939-3</a></li>
+    <li>Litwin-Kumar et al. 2017. <i>Neuron</i>. <a href="https://doi.org/10.1016/j.neuron.2017.01.030">doi:10.1016/j.neuron.2017.01.030</a></li>
+    <li>Magrou et al. 2026. <i>Cell Reports</i>. <a href="https://doi.org/10.1016/j.celrep.2025.116847">doi:10.1016/j.celrep.2025.116847</a></li>
+    <li>Majka et al. 2020. <i>Nature Communications</i>. <a href="https://doi.org/10.1038/s41467-020-14858-0">doi:10.1038/s41467-020-14858-0</a></li>
+    <li>Pisokas, Heinze &amp; Webb 2020. <i>eLife</i>. <a href="https://doi.org/10.7554/eLife.53985">doi:10.7554/eLife.53985</a></li>
+    <li>Rakic 1974, abstract. <i>Science</i>. <a href="https://doi.org/10.1126/science.183.4123.425">doi:10.1126/science.183.4123.425</a></li>
+    <li>Sayre et al. 2021. <i>eLife</i>. <a href="https://doi.org/10.7554/eLife.68911">doi:10.7554/eLife.68911</a></li>
+    <li>Sayre et al. 2026. <i>bioRxiv <span class="rep">preprint</span></i>. <a href="https://doi.org/10.64898/2026.07.26.740564">doi:10.64898/2026.07.26.740564</a></li>
+    <li>Schmidt et al. 2018. <i>PLoS Computational Biology</i>. <a href="https://doi.org/10.1371/journal.pcbi.1006359">doi:10.1371/journal.pcbi.1006359</a></li>
+    <li>Seeholzer et al. 2018. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-018-0322-9">doi:10.1038/s41586-018-0322-9</a></li>
+    <li>Shiu et al. 2024. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-024-07763-9">doi:10.1038/s41586-024-07763-9</a></li>
+    <li>Shuvaev et al. 2024. <i>PNAS</i>. <a href="https://doi.org/10.1073/pnas.2409160121">doi:10.1073/pnas.2409160121</a></li>
+    <li>Witvliet et al. 2021. <i>Nature</i>. <a href="https://doi.org/10.1038/s41586-021-03778-8">doi:10.1038/s41586-021-03778-8</a></li>
+    <li>Zubler et al. 2013. <i>PLoS Computational Biology</i>. <a href="https://doi.org/10.1371/journal.pcbi.1003173">doi:10.1371/journal.pcbi.1003173</a></li>
+  </ul>
+  <h4 style="margin-top:22px">Books, read from their contents, introductions and a few key sections</h4>
+  <ul>
+    <li>Price, D. et al. <i>Building Brains</i>; Sanes, D. H. et al. <i>Development of the Nervous System</i>; Bayer, S. A. and Altman, J. <i>The Human Brain during the First Trimester</i>.</li>
+    <li>van Ooyen, A. (ed.) 2003. <i>Modeling Neural Development</i>; Miikkulainen, R. et al. 2005. <i>Computational Maps in the Visual Cortex</i>.</li>
+    <li>Also looked at: <i>From Development to Degeneration and Regeneration of the Nervous System</i>; <i>Adult Neurogenesis</i>; <i>Neurogenesis and Neural Plasticity</i>; <i>The Rewiring Brain</i>.</li>
+  </ul>
+  <h4 style="margin-top:22px">Reported, not checked</h4>
+  <ul><li><span class="rep">reported</span> The Eon Systems body for the fly model, from news reports.</li></ul>
+  <h4 style="margin-top:22px">Attribution</h4>
+  <p>The questions are Charith’s, including the proposal to find the smallest stage of a primate’s brain and the mechanism that grows it (G5), and the division into genetic growth and growth from input (G6). The answers were worked out with Claude on 8 and 9 December 2026. This page condenses the conversation; its organisation is Claude’s, from 27 December 2026.</p>
+</div>
+
+</div>
+<script>
+(function () {
+  try {
+    var q = location.search;
+    if (/[?&]notes=on(&|$)/.test(q)) localStorage.setItem('lyceum-notes', 'on');
+    if (/[?&]notes=off(&|$)/.test(q)) localStorage.removeItem('lyceum-notes');
+    if (localStorage.getItem('lyceum-notes') !== 'on') return;
+  } catch (e) { return; }
+  var c = document.createElement('script');
+  c.type = 'application/json'; c.className = 'js-hypothesis-config';
+  c.textContent = JSON.stringify({ openSidebar: false, showHighlights: 'always' });
+  document.head.appendChild(c);
+  var s = document.createElement('script');
+  s.src = 'https://hypothes.is/embed.js'; s.async = true;
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

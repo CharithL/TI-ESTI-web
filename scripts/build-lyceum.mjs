@@ -83,7 +83,7 @@ const SITES = [
     line: 'What a small mind can know',
     blurb: 'A long run of simulations on how much a very simple learner can find out about its world and itself: what watching cannot teach, when learning is worth having, and whether an agent can know that its memory may be false.',
     img: 'card-world-model.jpg',
-    credit: 'Jean Siméon Chardin, Soap Bubbles, about 1733–34',
+    credit: 'David Yakerson, Suprematist composition (walking robot), 1920',
   },
   {
     href: 'virtual-mouse-embryo/', key: 'virtual-mouse-embryo',
@@ -225,7 +225,7 @@ function render() {
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
   <p><b lang="grc">ΛΥΚΕΙΟΝ</b> &middot; The Lyceum. Generated ${new Date().toISOString().slice(0, 10)}. Quotations throughout are made for scholarly comment and criticism, and each is attributed with its page.</p>
-  <p>Card images: Raphael, <i>The School of Athens</i> (1509&ndash;1511); Frans Hals, <i>Portrait of Ren&eacute; Descartes</i>; Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766); Antonio Muzzi, <i>Galvani&rsquo;s experiments with the electrostatic machine</i> (1862), detail; Michelangelo, <i>The Creation of Adam</i> (about 1512), detail; Mary Cassatt, <i>The Child&rsquo;s Bath</i> (1893), detail; Jean Sim&eacute;on Chardin, <i>Soap Bubbles</i> (about 1733&ndash;34), detail; and Lodewik Susi, <i>Still Life with Mice</i> (1619), detail &mdash; all public domain, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, except the Chardin, via <a href="https://www.metmuseum.org/art/collection/search/435888">The Met Open Access</a>, and the Susi, via the <a href="https://www.slam.org/collection/objects/37349/">Saint Louis Art Museum</a>.</p>
+  <p>Card images: Raphael, <i>The School of Athens</i> (1509&ndash;1511); Frans Hals, <i>Portrait of Ren&eacute; Descartes</i>; Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766); Antonio Muzzi, <i>Galvani&rsquo;s experiments with the electrostatic machine</i> (1862), detail; Michelangelo, <i>The Creation of Adam</i> (about 1512), detail; Mary Cassatt, <i>The Child&rsquo;s Bath</i> (1893), detail; David Yakerson, <i>Suprematist composition (walking robot)</i> (1920); and Lodewik Susi, <i>Still Life with Mice</i> (1619), detail &mdash; all public domain, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, except the Susi, via the <a href="https://www.slam.org/collection/objects/37349/">Saint Louis Art Museum</a>. The photograph of the Yakerson is by <a href="https://commons.wikimedia.org/wiki/File:David_Iakerson_-_Composition_supr%C3%A9matiste_(robot_marchant),_1920.jpg">Zyth&egrave;me</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, set on a wider ground.</p>
 </div></footer>
 
 </body>

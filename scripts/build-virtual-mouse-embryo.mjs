@@ -244,6 +244,10 @@ height:min(84%,660px);width:auto;max-width:46%;object-fit:contain;box-shadow:0 0
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
 linear-gradient(90deg,rgba(20,11,4,.92) 0%,rgba(20,11,4,.6) 42%,rgba(20,11,4,.08) 72%),
 linear-gradient(0deg,rgba(18,10,4,.9) 0%,rgba(18,10,4,0) 46%)}
+/* the mice sit low in a dark painting: keep the lower shade off them on wide screens */
+@media (min-width:821px){.hero::before{background:
+linear-gradient(90deg,rgba(20,11,4,.92) 0%,rgba(20,11,4,.6) 42%,rgba(20,11,4,0) 62%),
+linear-gradient(0deg,rgba(18,10,4,.8) 0%,rgba(18,10,4,0) 22%)}}
 .hero-in{position:relative;width:100%;max-width:1100px;margin:0 auto;padding:0 32px 68px}
 .hero h1{margin:0;font:700 clamp(3.4rem,10vw,8.4rem)/.92 var(--serif);letter-spacing:-.005em;
 color:#fbf2e3;text-shadow:0 4px 44px rgba(0,0,0,.6)}

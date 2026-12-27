@@ -1,18 +1,22 @@
 {
  "01-the-whisker-and-the-lip": {
-  "caption": "Rembrandt, The Anatomy Lesson of Dr Nicolaes Tulp, 1632",
-  "source": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg"
+  "caption": "Jean Bernard, Mouse, Facing Left, 1775–1833 (detail)",
+  "source": "https://www.rijksmuseum.nl/en/collection/object/Muis-naar-links--a11f8876968746f0dda5ef0a31735cb9",
+  "collection": "Rijksmuseum, Amsterdam"
  },
  "02-only-where-it-has-a-branch": {
-  "caption": "William Blake, Newton, 1795",
-  "source": "https://commons.wikimedia.org/wiki/File:Newton-WilliamBlake.jpg"
+  "caption": "Unidentified artist, formerly attributed to Mao I, Mouse Eating Lichee Fruit, Song dynasty (?), 960–1279 (detail)",
+  "source": "https://www.metmuseum.org/art/collection/search/51687",
+  "collection": "The Metropolitan Museum of Art, New York"
  },
  "03-score-once": {
-  "caption": "Quentin Massys, The Moneylender and His Wife, 1514",
-  "source": "https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg"
+  "caption": "Shibata Zeshin, Mouse, from Album of Paintings by the Venerable Zeshin, 1847 (detail)",
+  "source": "https://www.clevelandart.org/art/1990.130.l",
+  "collection": "The Cleveland Museum of Art"
  },
  "reading-order": {
-  "caption": "Attributed to Jacopo de’ Barbari, Portrait of Luca Pacioli, 1495",
-  "source": "https://commons.wikimedia.org/wiki/File:Pacioli.jpg"
+  "caption": "Herman Henstenburgh, Still Life with Flowers, Fruit, a Great Tit and a Mouse, c. 1700–1710 (detail)",
+  "source": "https://www.rijksmuseum.nl/en/collection/RP-T-1991-43",
+  "collection": "Rijksmuseum, Amsterdam"
  }
 }

@@ -65,7 +65,7 @@ const ART = existsSync(ART_FILE) ? JSON.parse(readFileSync(ART_FILE, 'utf8')) : 
 const artFor = slug => (ART[slug] && existsSync(join(ASSETS, 'art', slug + '.jpg')) ? ART[slug] : null);
 
 /* The banner added to the top of each published document: the document's own
- * artwork shown whole, over a band of Vermeer's The Geographer, darkened and blurred,
+ * artwork shown whole, over a band of Susi's Still Life with Mice, darkened and blurred,
  * the same backdrop on every page. The library copies are never touched. */
 const BANNER_CSS = `<style>
 .mouse-banner{position:relative;display:block;width:100%;height:clamp(190px,27vw,320px);
@@ -204,8 +204,8 @@ function collect() {
 }
 
 /* The index, in the catalogue style of the other corpora: parchment, copper
- * serif heads and bookplate cards. The hero shows Vermeer's painting whole, over a
- * darkened copy of itself, because the painting is taller than any hero is wide. */
+ * serif heads and bookplate cards. The hero shows the mice in Susi's still life, over a
+ * darkened copy of the painting, so that they stay large enough to see. */
 const CSS = `
 :root{
 --bg:#f1e6d2;--panel:rgba(255,250,241,.8);--panel-solid:#fbf5ea;
@@ -234,7 +234,7 @@ radial-gradient(900px 760px at 100% 55%,rgba(133,59,11,.08),transparent 60%);
 font:17px/1.66 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
 
-/* hero — the plate whole on the right, a darkened copy of it behind */
+/* hero — the plate on the right, a darkened copy of the painting behind */
 .hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;
 min-height:clamp(560px,86vh,800px);background:var(--umber);color:#f7ecda}
 .hero-bg{position:absolute;inset:-24px;z-index:-3;background:#2a1c10 url("assets/hero-bg.jpg") 50% 50%/cover no-repeat;
@@ -345,7 +345,7 @@ function render(items) {
   const total = items.length;
   const notes = items.filter(it => !it.guide).length;
   const credits = items.map(it => artFor(it.slug)).filter(Boolean);
-  const HERO = 'Johannes Vermeer, The Geographer, 1669';
+  const HERO = 'Lodewik Susi, Still Life with Mice, 1619 (detail)';
 
   const card = it => `
       <article class="card">
@@ -379,7 +379,7 @@ function render(items) {
 
 <header class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
-  <img class="hero-fig" src="assets/hero-fig.jpg" alt="${esc(HERO)}" width="571" height="640">
+  <img class="hero-fig" src="assets/hero-fig.jpg" alt="${esc(HERO)}" width="1100" height="1088">
   <div class="hero-in">
     <h1>Virtual <span>Mouse</span> <span>Embryo</span></h1>
     <p class="gloss">Mus musculus <i>before birth</i></p>
@@ -411,11 +411,11 @@ ${live.map(groupHtml).join('\n\n')}
 <footer class="site-foot"><div class="in">
   <p><b>Virtual Mouse Embryo</b> &middot; research notes from the project&rsquo;s <a href="https://github.com/CharithL/Virtual-Mouse-embryo">public repository</a>. Generated ${new Date().toISOString().slice(0, 10)} &middot; ${total} page${total === 1 ? '' : 's'}. Findings from the literature are reported for scholarly comment, and each is attributed to its paper.</p>
   <p>Also here: <a href="../plato/"><b lang="grc">τί ἐστι;</b></a>, <a href="../descartes/">Cogito?</a>, <a href="../anatomy/">Anatomy</a>, <a href="../la-masson-2002/">La Masson 2002</a>, <a href="../active-inference/">Active Inference</a>, <a href="../digital-baby/">Digital Baby</a>, <a href="../world-model/">World Model</a>, and <a href="../">the Lyceum</a>.</p>
-  <p>Banner: ${esc(HERO)}, St&auml;del Museum, Frankfurt &mdash; public domain, via <a href="https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg">Wikimedia Commons</a>. Behind the banner on every page: a band of the same painting, darkened and blurred.</p>
+  <p>Banner: ${esc(HERO)}, Saint Louis Art Museum &mdash; public domain, via <a href="https://www.slam.org/collection/objects/37349/">the museum&rsquo;s collection page</a>. Behind the banner on every page: a band of the same painting, darkened and blurred.</p>
   ${credits.length ? `<details>
     <summary>Card artwork &mdash; ${credits.length} public-domain work${credits.length === 1 ? '' : 's'}</summary>
     <ul>${credits.map(c => `
-      <li>${esc(c.caption)} &mdash; <a href="${esc(c.source)}">Commons</a></li>`).join('')}
+      <li>${esc(c.caption)} &mdash; <a href="${esc(c.source)}">${esc(c.collection)}</a></li>`).join('')}
     </ul>
   </details>` : ''}
 </div></footer>

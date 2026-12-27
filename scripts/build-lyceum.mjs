@@ -91,7 +91,7 @@ const SITES = [
     line: 'A brain grown from rules',
     blurb: 'Growing a small piece of a mouse’s brain wiring from one rule, and testing the rule on mice it was never tuned on: why the lip takes over the whiskers’ space if they are lost before birth and not at birth, three rival explanations, and predictions frozen before the score.',
     img: 'card-virtual-mouse-embryo.jpg',
-    credit: 'Johannes Vermeer, The Geographer, 1669',
+    credit: 'Lodewik Susi, Still Life with Mice, 1619',
   },
 ];
 
@@ -225,7 +225,7 @@ function render() {
 <div class="meander" aria-hidden="true"></div>
 <footer class="site-foot"><div class="in">
   <p><b lang="grc">ΛΥΚΕΙΟΝ</b> &middot; The Lyceum. Generated ${new Date().toISOString().slice(0, 10)}. Quotations throughout are made for scholarly comment and criticism, and each is attributed with its page.</p>
-  <p>Card images: Raphael, <i>The School of Athens</i> (1509&ndash;1511); Frans Hals, <i>Portrait of Ren&eacute; Descartes</i>; Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766); Antonio Muzzi, <i>Galvani&rsquo;s experiments with the electrostatic machine</i> (1862), detail; Michelangelo, <i>The Creation of Adam</i> (about 1512), detail; Mary Cassatt, <i>The Child&rsquo;s Bath</i> (1893), detail; Jean Sim&eacute;on Chardin, <i>Soap Bubbles</i> (about 1733&ndash;34), detail; and Johannes Vermeer, <i>The Geographer</i> (1669), detail &mdash; all public domain, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, except the Chardin, via <a href="https://www.metmuseum.org/art/collection/search/435888">The Met Open Access</a>.</p>
+  <p>Card images: Raphael, <i>The School of Athens</i> (1509&ndash;1511); Frans Hals, <i>Portrait of Ren&eacute; Descartes</i>; Joseph Wright of Derby, <i>A Philosopher Lecturing on the Orrery</i> (1766); Antonio Muzzi, <i>Galvani&rsquo;s experiments with the electrostatic machine</i> (1862), detail; Michelangelo, <i>The Creation of Adam</i> (about 1512), detail; Mary Cassatt, <i>The Child&rsquo;s Bath</i> (1893), detail; Jean Sim&eacute;on Chardin, <i>Soap Bubbles</i> (about 1733&ndash;34), detail; and Lodewik Susi, <i>Still Life with Mice</i> (1619), detail &mdash; all public domain, via <a href="https://commons.wikimedia.org/">Wikimedia Commons</a>, except the Chardin, via <a href="https://www.metmuseum.org/art/collection/search/435888">The Met Open Access</a>, and the Susi, via the <a href="https://www.slam.org/collection/objects/37349/">Saint Louis Art Museum</a>.</p>
 </div></footer>
 
 </body>
